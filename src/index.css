@@ -71,9 +71,8 @@ nav.scrolled {
     list-style: none;
 }
 .nav-links a {
-    font-family: "Space Mono", monospace;
+    font-family: "Pretendard", sans-serif;
     font-size: 12px;
-    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--gray-4);
     text-decoration: none;
@@ -230,14 +229,13 @@ nav.scrolled {
         transform: translateY(-50%) translateX(0);
     }
     100% {
-        transform: translateY(-50%) translateX(-160px);
+        transform: translateY(-50%) translateX(-150%);
     }
 }
 
 .hero-content {
     position: relative;
     z-index: 10;
-    padding: 0 60px;
     max-width: 760px;
 }
 
@@ -247,18 +245,17 @@ nav.scrolled {
     letter-spacing: 4px;
     color: var(--blue-light);
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin-bottom: 2.5rem;
     opacity: 0;
     animation: fadeUp 0.8s 0.3s forwards;
 }
 
 .hero-title {
-    font-family: "Pretendard", sans-serif;
+    font-family: "Noto Sans KR", sans-serif;
     font-size: clamp(56px, 8vw, 96px);
     font-weight: bold;
-    line-height: 0.95;
+    line-height: 1.2;
     color: var(--white);
-    letter-spacing: 2px;
     margin-bottom: 30px;
     opacity: 0;
     animation: fadeUp 0.8s 0.5s forwards;
@@ -384,13 +381,12 @@ section {
     letter-spacing: 1px;
     line-height: 1;
     color: var(--black);
-    margin-bottom: 20px;
+    margin-bottom: 2rem;
 }
 .section-sub {
     font-size: 15px;
     line-height: 1.8;
     color: var(--gray-3);
-    max-width: 560px;
     font-weight: 300;
 }
 .divider {
@@ -466,7 +462,7 @@ section {
 }
 
 .tech-num {
-    font-family: "Space Mono", monospace;
+    font-family: "Pretendard", sans-serif;
     font-size: 10px;
     letter-spacing: 3px;
     color: var(--gray-3);
@@ -477,7 +473,6 @@ section {
     font-family: "Pretendard", sans-serif;
     font-weight: bold;
     font-size: 28px;
-    letter-spacing: 2px;
     color: var(--black);
     margin-bottom: 12px;
 }

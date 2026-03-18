@@ -1,28 +1,29 @@
 import "./App.css";
 import "@fontsource/pretendard";
+import logo from "./assets/logo.png";
 
 function App() {
   return (
     <>
       <nav id="navbar">
         <a className="nav-logo" href="#hero">
-          PM<span>F</span>
+          <img src={logo} style={{ width: "2.5rem" }} alt="logo" />
         </a>
         <ul className="nav-links">
           <li>
-            <a href="#core-tech">Technology</a>
+            <a href="#core-tech">핵심 기술</a>
           </li>
           <li>
-            <a href="#solutions">Solutions</a>
+            <a href="#solutions">산업 솔루션</a>
           </li>
           <li>
-            <a href="#products">Products</a>
+            <a href="#products">제품</a>
           </li>
           <li>
-            <a href="#applications">Applications</a>
+            <a href="#applications">적용 분야</a>
           </li>
           <li>
-            <a href="#about">About</a>
+            <a href="#about">회사 소개</a>
           </li>
           <li>
             <a href="#notice">공지사항</a>
@@ -43,19 +44,17 @@ function App() {
         </div>
 
         <div className="hero-content">
-          <p className="hero-label">주식회사 피엠에프 · Since 2015</p>
+          <p className="hero-label">주식회사 프리모 로보틱스 · Since 2023</p>
           <h1 className="hero-title">
-            NEXT
+            지능형
             <br />
-            <span className="accent">GENERATION</span>
+            <span className="accent">이송시스템의</span>
             <br />
-            LINEAR
-            <br />
-            TRANSPORT
+            새로운 주자
           </h1>
           <p className="hero-desc">
-            PMF는 PMMS·PMXT 기반의 정밀 이송 시스템과 스마트팩토리 솔루션으로
-            제조 산업의 미래를 선도합니다.
+            프리모 로보틱스는 PMMS·PMXT 기반의 정밀 이송 시스템과
+            <br /> 스마트팩토리 솔루션으로 제조 산업의 미래를 선도합니다.
           </p>
           <div className="hero-btns">
             <a className="btn-primary" href="#core-tech">
@@ -69,11 +68,11 @@ function App() {
 
         <div className="hero-stats">
           <div className="stat-item">
-            <div className="stat-num">15+</div>
+            <div className="stat-num">3+</div>
             <div className="stat-label">Years Experience</div>
           </div>
           <div className="stat-item">
-            <div className="stat-num">200+</div>
+            <div className="stat-num">4+</div>
             <div className="stat-label">Projects Delivered</div>
           </div>
           <div className="stat-item">
@@ -81,7 +80,7 @@ function App() {
             <div className="stat-label">System Uptime</div>
           </div>
           <div className="stat-item">
-            <div className="stat-num">0.01mm</div>
+            <div className="stat-num">0.1mm</div>
             <div className="stat-label">Precision Accuracy</div>
           </div>
         </div>
@@ -89,11 +88,10 @@ function App() {
 
       {/* 2. CORE TECHNOLOGY */}
       <section id="core-tech">
-        <p className="section-label">02 · Core Technology</p>
         <h2 className="section-title">핵심 기술</h2>
-        <div className="divider"></div>
         <p className="section-sub">
-          PMF의 독자 기술로 구현된 고정밀 리니어 이송 솔루션입니다.
+          고객이 구현하고자 하는 것에만 집중할 수 있도록, IT 제품 기반의 모션과
+          제어 시스템, 소프트웨어를 통합한 융합 기술을 개발하였습니다.
         </p>
 
         <div className="tech-grid">
@@ -106,11 +104,11 @@ function App() {
                 <circle cx="16" cy="12" r="1" fill="currentColor" />
               </svg>
             </div>
-            <div className="tech-num">T-01</div>
-            <div className="tech-name">PMMS</div>
+            <div className="tech-num">01</div>
+            <div className="tech-name">제품의 노코딩 구현</div>
             <div className="tech-desc">
-              Permanent Magnet Motor System. 비접촉 자기 구동으로 무마찰·저소음
-              정밀 이송을 실현합니다.
+              IT 기반의 모션·제어 시스템과 소프트웨어를 통합한 융합 기술을 통해,
+              별도의 복잡한 프로그램 없이도 효율적인 운영이 가능합니다.
             </div>
           </div>
           <div className="tech-card">
@@ -119,11 +117,12 @@ function App() {
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </div>
-            <div className="tech-num">T-02</div>
-            <div className="tech-name">PMXT</div>
+            <div className="tech-num">02</div>
+            <div className="tech-name">쉽고 빠른 셋업</div>
             <div className="tech-desc">
-              PMF eXtended Transport. 복합 경로와 분기 이송을 지원하는 확장형
-              플랫폼입니다.
+              어려운 셋업 없이 누구나 쉽게 사용할 수 있는 Control Network 기반의
+              모듈형 선형 로봇 시스템 PMMS(PMF Moving Magnet Solution)를
+              개발하였습니다.
             </div>
           </div>
           <div className="tech-card">
@@ -133,10 +132,12 @@ function App() {
                 <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
               </svg>
             </div>
-            <div className="tech-num">T-03</div>
-            <div className="tech-name">Motion Control</div>
+            <div className="tech-num">03</div>
+            <div className="tech-name">더욱 높은 운영 효율</div>
             <div className="tech-desc">
-              고속 실시간 제어 알고리즘으로 μm 단위의 위치 정밀도를 달성합니다.
+              고속 모션 제어를 기반으로 한 모듈형 로봇 시스템을 합리적인
+              비용으로 제공하며, 전력 사용량 절감과 다중 채널 통신, 재사용
+              가능한 모듈 구조를 통해 운영 효율을 극대화합니다.
             </div>
           </div>
           <div className="tech-card">
@@ -145,11 +146,12 @@ function App() {
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
               </svg>
             </div>
-            <div className="tech-num">T-04</div>
-            <div className="tech-name">Precision Transport</div>
+            <div className="tech-num">04</div>
+            <div className="tech-name">커스텀 솔루션</div>
             <div className="tech-desc">
-              반복 정밀도 ±0.01mm 이하의 초정밀 이송으로 고품질 생산 공정을
-              지원합니다.
+              프리모 로보틱스에서 개발한 다축·다중 헤드 기반의 로봇 모션 제어
+              기술은 조립과 확장이 가능한 구조로 설계되어, 다양한 산업 환경에
+              유연하게 적용 가능합니다.
             </div>
           </div>
         </div>
@@ -157,11 +159,11 @@ function App() {
 
       {/* 3. SOLUTIONS */}
       <section id="solutions">
-        <p className="section-label ">03 · Solutions</p>
         <h2 className="section-title ">산업 솔루션</h2>
-        <div className="divider "></div>
         <p className="section-sub ">
-          다양한 산업군에 최적화된 PMF의 이송 솔루션을 경험하세요.
+          프리모 로보틱스의 PMMS(PMF Moving Magnet Solution) 와 PMXT 기술은 기존
+          컨베이어 시스템을 대체하여 스마트 제조 환경에 최적화된 솔루션을
+          제공합니다
         </p>
 
         <div className="solutions-layout">
@@ -172,9 +174,9 @@ function App() {
             >
               <div className="solution-item-num">01</div>
               <div className="solution-item-info">
-                <div className="solution-item-name">Battery</div>
+                <div className="solution-item-name">고속 이송 기술</div>
                 <div className="solution-item-desc">
-                  2차전지 제조 공정 이송 솔루션
+                  고속 정밀 모션 제어 기술 기반의 이송 시스템
                 </div>
               </div>
             </div>
@@ -184,9 +186,9 @@ function App() {
             >
               <div className="solution-item-num">02</div>
               <div className="solution-item-info">
-                <div className="solution-item-name">Electronics</div>
+                <div className="solution-item-name">초정밀 위치 제어</div>
                 <div className="solution-item-desc">
-                  반도체·디스플레이 공정 솔루션
+                  μm 단위의 정밀 위치 제어
                 </div>
               </div>
             </div>
@@ -196,9 +198,9 @@ function App() {
             >
               <div className="solution-item-num">03</div>
               <div className="solution-item-info">
-                <div className="solution-item-name">Smart Factory</div>
+                <div className="solution-item-name">유연한 생산 라인</div>
                 <div className="solution-item-desc">
-                  지능형 스마트팩토리 통합 솔루션
+                  생산 환경 변화에 맞춰 라인 확장 및 재구성
                 </div>
               </div>
             </div>
@@ -208,9 +210,10 @@ function App() {
             >
               <div className="solution-item-num">04</div>
               <div className="solution-item-info">
-                <div className="solution-item-name">Automation</div>
+                <div className="solution-item-name">지능형 자동화 시스템</div>
                 <div className="solution-item-desc">
-                  공장 자동화 통합 구축 솔루션
+                  PLC 기반 제어와 통합 모션 제어 기술을 통해 기존 생산 설비와
+                  쉽게 연동
                 </div>
               </div>
             </div>
@@ -221,7 +224,7 @@ function App() {
                 🔋
               </span>
               <div className="sol-vis-label" id="sol-name">
-                BATTERY
+                이차전지 생산 공정
               </div>
               <p
                 id="sol-desc"
@@ -244,95 +247,107 @@ function App() {
 
       {/* 4. PRODUCTS */}
       <section id="products">
-        <p className="section-label ">04 · Products</p>
         <h2 className="section-title ">제품 라인업</h2>
-        <div className="divider "></div>
         <p className="section-sub ">
           PMF의 핵심 제품군으로 최적의 이송 시스템을 구성하세요.
         </p>
 
         <div className="products-grid ">
           <div className="product-card">
-            <span className="product-tag">P-01</span>
-            <div className="product-name">Transport Modules</div>
+            <span className="product-tag">01</span>
+            <div className="product-name">PMMS</div>
             <div className="product-desc">
-              PMMS 기반의 고정밀 이송 모듈. 독립 제어 가능한 다축 구성으로
-              유연한 라인 설계를 지원합니다. 반복 정밀도 ±0.01mm 이하.
+              PMMS는 PMF의 핵심 기술이 적용된 무빙 마그넷 기반 선형 이송
+              시스템입니다. <br />
+              기존 컨베이어 시스템을 대체하여 고속·정밀·유연한 생산 공정을
+              구현합니다.
             </div>
-            <div className="product-arrow">→</div>
           </div>
           <div className="product-card">
-            <span className="product-tag">P-02</span>
-            <div className="product-name">Controllers</div>
+            <span className="product-tag">02</span>
+            <div className="product-name">PMXT</div>
             <div className="product-desc">
-              실시간 다축 모션 컨트롤러. 고속 EtherCAT 통신 기반으로 복잡한 이송
-              시퀀스를 정확하고 안정적으로 제어합니다.
+              PMXT는 소형 제품 생산 공정을 위해 설계된 고속 정밀 이송
+              시스템입니다.
+              <br />
+              초정밀 위치 제어와 빠른 캐리어 이동을 통해 생산 효율을
+              향상시킵니다.
             </div>
-            <div className="product-arrow">→</div>
           </div>
           <div className="product-card">
-            <span className="product-tag">P-03</span>
-            <div className="product-name">Software</div>
+            <span className="product-tag">03</span>
+            <div className="product-name">모션 제어 시스템</div>
             <div className="product-desc">
-              직관적인 이송 시스템 통합 소프트웨어. 실시간 모니터링, 파라미터
-              튜닝, MES/ERP 연동을 단일 플랫폼에서 제공합니다.
+              PMF의 모션 제어 시스템은 선형 로봇과 이송 시스템을 통합 제어하여
+              안정적인 자동화 공정 운영을 지원합니다.
             </div>
-            <div className="product-arrow">→</div>
+          </div>
+          <div className="product-card">
+            <span className="product-tag">04</span>
+            <div className="product-name">모듈형 이송 시스템</div>
+            <div className="product-desc">
+              PMF의 모듈형 이송 시스템은 다양한 생산 환경에 맞게 확장 가능한
+              자동화 라인 구축을 가능하게 합니다.
+            </div>
           </div>
         </div>
       </section>
 
       {/* 5. APPLICATIONS */}
       <section id="applications">
-        <p className="section-label ">05 · Applications</p>
         <h2 className="section-title ">적용 분야</h2>
-        <div className="divider "></div>
         <p className="section-sub ">
-          PMF 이송 시스템이 적용되는 핵심 공정 분야를 확인하세요.
+          PMF는 고객의 공정 요구사항에 맞는 맞춤형 자동화 솔루션을 제공하며
+          다양한 산업 환경에 적용 가능합니다.
         </p>
 
         <div className="app-grid ">
           <div className="app-card">
             <div className="app-thumb">🏗️</div>
             <div className="app-body">
-              <div className="app-cat">Application</div>
-              <div className="app-name">Production Line</div>
+              <div className="app-name">이차전지 생산 공정</div>
               <div className="app-desc">
-                고속 연속 생산 라인의 워크피스 이송. 사이클 타임 최소화와 라인
-                밸런싱을 동시에 구현합니다.
+                이차전지 제조 공정은 고속 생산과 정밀한 공정 제어가 요구됩니다.
+                <br />
+                PMF의 선형 이송 시스템은 배터리 생산라인에서 안정적인 공정
+                이송과 고속 생산 환경을 지원합니다
               </div>
             </div>
           </div>
           <div className="app-card">
             <div className="app-thumb">🔩</div>
             <div className="app-body">
-              <div className="app-cat">Application</div>
-              <div className="app-name">Assembly</div>
+              <div className="app-name">전자부품 제조</div>
               <div className="app-desc">
-                정밀 조립 공정의 부품 이송 및 포지셔닝. 조립 정밀도를 높이고
-                불량률을 대폭 절감합니다.
+                전자 및 정밀부품 생산 공정에서는 높은 정밀도와 빠른 공정 처리
+                속도가 필요합니다.
+                <br />
+                프리모 로보틱스의 고정밀 이송 시스템은 전자 제품 생산라인에서
+                안정적인 자동화를 구현합니다.
               </div>
             </div>
           </div>
           <div className="app-card">
             <div className="app-thumb">🔬</div>
             <div className="app-body">
-              <div className="app-cat">Application</div>
-              <div className="app-name">Inspection</div>
+              <div className="app-name">스마트팩토리</div>
               <div className="app-desc">
-                비전·레이저 검사 시스템과 연동된 정밀 이송. 진동 없는 정지
-                정밀도로 검사 품질을 향상시킵니다.
+                프리모 로보틱스의 지능형 이송 시스템은 스마트팩토리 환경에서
+                유연한 생산라인 구축을 가능하게 합니다.
+                <br /> 모듈형 설계를 통해 다양한 생산 시나리오에 대응할 수
+                있습니다.
               </div>
             </div>
           </div>
           <div className="app-card">
             <div className="app-thumb">📦</div>
             <div className="app-body">
-              <div className="app-cat">Application</div>
-              <div className="app-name">Logistics</div>
+              <div className="app-name">공정 물류 및 자동 이송</div>
               <div className="app-desc">
-                물류·패키징 자동화 라인의 효율적 이송. 유연한 경로 변경과 분기로
-                다품종 소량 생산을 지원합니다.
+                프리모 로보틱스의 선형 이송 시스템은 공정 내 물류 자동화에도
+                적용할 수 있습니다.
+                <br /> 생산 라인 간 부품 이동 및 자동 물류 시스템 구축을
+                지원합니다.
               </div>
             </div>
           </div>
@@ -342,64 +357,15 @@ function App() {
       {/* 6. ABOUT */}
       <section id="about">
         <div className="about-layout">
-          <div className="about-card-grid ">
-            <div className="about-card">
-              <div className="about-card-title">VISION 2030</div>
-              <div className="about-card-body">
-                글로벌 리니어 이송 시스템 Top 3 기업으로의 도약. 독자 기술력으로
-                제조 혁신을 이끕니다.
-              </div>
-            </div>
-            <div className="about-card">
-              <div
-                className="about-card-title"
-                style={{ color: "var(--black)" }}
-              >
-                설립
-              </div>
-              <div className="about-card-body">
-                2015년 창립 이후 10년간 정밀 이송 기술의 최전선을
-                개척해왔습니다.
-              </div>
-            </div>
-            <div className="about-card">
-              <div
-                className="about-card-title"
-                style={{ color: "var(--black)" }}
-              >
-                특허
-              </div>
-              <div className="about-card-body">
-                국내외 30+ 특허 보유. PMF의 기술 경쟁력을 인정받고 있습니다.
-              </div>
-            </div>
-            <div className="about-card">
-              <div
-                className="about-card-title"
-                style={{ color: "var(--black)" }}
-              >
-                인증
-              </div>
-              <div className="about-card-body">
-                ISO 9001·14001 인증 취득. 품질과 환경 경영 시스템을 갖추고
-                있습니다.
-              </div>
-            </div>
-          </div>
-
           <div className="about-text-content ">
-            <p className="section-label">06 · About PMF</p>
-            <h2 className="section-title">
-              주식회사
-              <br />
-              피엠에프
-            </h2>
+            <p className="section-label">ABOUT US</p>
+            <h2 className="section-title">프리모 로보틱스</h2>
             <div className="divider"></div>
             <p className="about-detail">
-              PMF는 2015년 설립 이후 PMMS(영구자석 모터 시스템) 기반의 리니어
-              이송 기술 전문기업으로 성장해왔습니다. 배터리, 반도체, 디스플레이
-              등 첨단 제조 산업의 정밀 이송 자동화를 선도하며, 스마트팩토리
-              시대의 핵심 파트너로 자리매김하고 있습니다.
+              세계 최고 수준의 네트워크 병렬 컴퓨터 기술을 보유한 프리모
+              로보틱스의 기술진은, 어려운 셋업이 필요없는, 사용이 쉽고, 유연한
+              확장이 가능한, Control Network 기반의 모듈형의 선형 로봇 시스템
+              PMMS (PMF Moving Magnet Solution) 를 개발하였습니다.
             </p>
             <div className="team-row">
               <div className="team-card">
@@ -419,6 +385,50 @@ function App() {
               </div>
             </div>
           </div>
+          <div className="about-card-grid ">
+            <div className="about-card">
+              <div className="about-card-title">VISION</div>
+              <div className="about-card-body">
+                피엠에프는 더 이상 고객이 모션 시스템에 대해 걱정하지 않고,
+                간단하게 사용할 수 있는 선형 로봇을 개발하여, 고객들이 원하는
+                모션을, 쉽고 빠르게 구현할 수 있도록, 최선을 다하겠습니다
+              </div>
+            </div>
+            <div className="about-card">
+              <div
+                className="about-card-title"
+                style={{ color: "var(--black)" }}
+              >
+                설립
+              </div>
+              <div className="about-card-body">
+                2023년 창립 이후 정밀 이송기술을 개척해왔습니다.
+              </div>
+            </div>
+            <div className="about-card">
+              <div
+                className="about-card-title"
+                style={{ color: "var(--black)" }}
+              >
+                특허
+              </div>
+              <div className="about-card-body">
+                이송 시스템 관련 특허 출원과 SW 지적 재산권 등록을 마쳤습니다
+              </div>
+            </div>
+            <div className="about-card">
+              <div
+                className="about-card-title"
+                style={{ color: "var(--black)" }}
+              >
+                인증
+              </div>
+              <div className="about-card-body">
+                23년 8월 30일자로, 피엠에프는 혁신 성장 유형의 벤처 기업으로
+                확인 되었습니다.
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -426,11 +436,11 @@ function App() {
       <section id="notice">
         <div className="notice-header-row">
           <div className="notice-header-left">
-            <p className="section-label ">08 · Notice Board</p>
+            <p className="section-label ">Notice Board</p>
             <h2 className="section-title ">주주총회 공지사항</h2>
             <div className="divider "></div>
             <p className="section-sub ">
-              주식회사 피엠에프의 주주총회 관련 공식 공지사항입니다.
+              주식회사 프리모 로보틱스의 주주총회 관련 공식 공지사항입니다.
             </p>
           </div>
           <button
@@ -619,11 +629,11 @@ function App() {
       {/* 7. CONTACT */}
 
       <section id="contact">
-        <p className="section-label">07 · Contact</p>
+        <p className="section-label">Contact</p>
         <h2 className="section-title">프로젝트를 시작하세요</h2>
         <div className="divider"></div>
         <p className="section-sub">
-          PMF의 전문가가 최적의 이송 솔루션을 제안해드립니다.
+          프리모 로보틱스의 전문가가 최적의 이송 솔루션을 제안해드립니다.
         </p>
 
         <div className="contact-form">
@@ -646,37 +656,28 @@ function App() {
         <div className="contact-info-row">
           <div className="contact-info-item">
             <div className="contact-info-label">Email</div>
-            <div className="contact-info-val">
-              <a
-                href="/cdn-cgi/l/email-protection"
-                className="__cf_email__"
-                data-cfemail="d3babdb5bc93a3beb5fdb0bcfdb8a1"
-              >
-                [email&#160;protected]
-              </a>
-            </div>
+            <div className="contact-info-val">pmf@pmotionf.com</div>
           </div>
           <div className="contact-info-item">
             <div className="contact-info-label">Phone</div>
-            <div className="contact-info-val">+82-31-000-0000</div>
+            <div className="contact-info-val">+82 031-8067-6652</div>
           </div>
           <div className="contact-info-item">
             <div className="contact-info-label">Location</div>
-            <div className="contact-info-val">경기도 성남시</div>
+            <div className="contact-info-val">
+              경기도 의왕시 경수대로 257, 대영골든밸리 1006호, 16074 <br />
+              경기도 수원시 권선구 산업로 198, 제 832호 (델타원지식산업센터),
+              16648
+            </div>
           </div>
         </div>
       </section>
 
       {/*  FOOTER */}
       <footer>
-        <div className="footer-logo">PMF</div>
+        <div className="footer-logo">PREMO ROBOTICS</div>
         <div className="footer-copy">
-          © 2025 주식회사 피엠에프. All rights reserved.
-        </div>
-        <div className="footer-links">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
-          <a href="#">Sitemap</a>
+          © 2025 주식회사 프리모 로보틱스. All rights reserved.
         </div>
       </footer>
     </>
