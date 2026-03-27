@@ -1,58 +1,111 @@
-export function WriteModal() {
+import { IconX } from "@tabler/icons-solidjs";
+import { createSignal } from "solid-js";
+
+export function WriteModal(props: {
+  onClose?: () => void;
+  onSubmit?: (
+    title: string,
+    description: string,
+    date: string,
+    kind: string,
+    isPinTop: boolean,
+  ) => void;
+}) {
+  const [title, setTitle] = createSignal<string>("");
+  const [description, setDescription] = createSignal<string>("");
+  const [date, setDate] = createSignal<string>("");
+  const [kind, setKind] = createSignal<string>("");
+  const [isPinTop, setIsPinTop] = createSignal<boolean>(false);
+
   return (
-    <div class="modal-overlay" id="write-modal">
-      <div class="modal-box write-modal-box">
-        <button class="modal-close" onclick="closeWriteModal()">
-          ✕
-        </button>
-        <div class="modal-title">공지사항 등록</div>
-        <p class="modal-sub">주주총회 관련 공식 공지를 작성합니다.</p>
+    <div>
+      <button class="modal-close" onClick={() => props.onClose?.()}>
+        <IconX />
+      </button>
+      <div class="modal-title">공지사항 등록</div>
+      <p class="modal-sub">주주총회 관련 공식 공지를 작성합니다.</p>
 
-        <div class="modal-row" style={{ marginBottom: "20px" }}>
-          <div>
-            <label class="modal-field-label">분류</label>
-            <select class="modal-select" id="w-cat">
-              <option value="주주총회">주주총회</option>
-              <option value="임시주주총회">임시주주총회</option>
-              <option value="배당공지">배당공지</option>
-              <option value="공시">공시</option>
-              <option value="기타">기타</option>
-            </select>
-          </div>
-          <div>
-            <label class="modal-field-label">공지 날짜</label>
-            <input class="modal-input" type="date" id="w-date" />
-          </div>
+      <div class="modal-row" style={{ "margin-bottom": "20px" }}>
+        <div>
+          <label class="modal-field-label">분류</label>
+          <select
+            class="modal-select"
+            id="w-cat"
+            value={kind()}
+            onChange={(e) => setKind(e.currentTarget.value)}
+          >
+            <option value="주주총회">주주총회</option>
+            <option value="임시주주총회">임시주주총회</option>
+            <option value="배당공지">배당공지</option>
+            <option value="공시">공시</option>
+            <option value="기타">기타</option>
+          </select>
         </div>
+        <div>
+          <label class="modal-field-label">공지 날짜</label>
+          <input
+            class="modal-input"
+            type="date"
+            id="w-date"
+            value={date()}
+            onChange={(e) => setDate(e.currentTarget.value)}
+          />
+        </div>
+      </div>
 
-        <label class="modal-field-label">제목</label>
+      <label class="modal-field-label">제목</label>
+      <input
+        class="modal-input"
+        type="text"
+        id="w-title"
+        placeholder="공지사항 제목을 입력하세요"
+        value={title()}
+        onInput={(e) => setTitle(e.target.value)}
+      />
+
+      <label class="modal-field-label">내용</label>
+      <textarea
+        class="modal-textarea"
+        id="w-body"
+        placeholder="공지사항 내용을 입력하세요."
+        value={description()}
+        onInput={(e) => setDescription(e.target.value)}
+      ></textarea>
+
+      <div class="modal-pin-row">
         <input
-          class="modal-input"
-          type="text"
-          id="w-title"
-          placeholder="공지사항 제목을 입력하세요"
+          type="checkbox"
+          id="w-pin"
+          checked={isPinTop()}
+          onChange={(e) => setIsPinTop(e.currentTarget.checked)}
         />
+        <label>📌 상단 고정 (중요 공지)</label>
+      </div>
 
-        <label class="modal-field-label">내용</label>
-        <textarea
-          class="modal-textarea"
-          id="w-body"
-          placeholder="공지사항 내용을 입력하세요."
-        ></textarea>
-
-        <div class="modal-pin-row">
-          <input type="checkbox" id="w-pin" />
-          <label htmlFor="w-pin">📌 상단 고정 (중요 공지)</label>
-        </div>
-
-        <div class="modal-btn-row">
-          <button class="modal-btn-cancel" onclick="closeWriteModal()">
-            취소
-          </button>
-          <button class="modal-btn-post" onclick="submitNotice()">
-            공지 등록 →
-          </button>
-        </div>
+      <div class="modal-btn-row">
+        <button class="modal-btn-cancel" onClick={() => props.onClose?.()}>
+          취소
+        </button>
+        <button
+          class="modal-btn-post"
+          onClick={() => {
+            if (
+              (title().length === 0 && description().length === 0,
+              kind().length === 0 && date().length === 0)
+            ) {
+              return;
+            }
+            props.onSubmit?.(
+              title(),
+              description(),
+              date(),
+              kind(),
+              isPinTop(),
+            );
+          }}
+        >
+          공지 등록 →
+        </button>
       </div>
     </div>
   );
