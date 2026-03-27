@@ -2,8 +2,8 @@ import { render } from "solid-js/web";
 import "solid-devtools";
 import "./index.css";
 import App from "./App";
-
-import { TodoList } from "./todo-list";
+import { lazy } from "solid-js";
+import { Route, Router } from "@solidjs/router";
 
 const root = document.getElementById("root");
 
@@ -13,4 +13,13 @@ if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
   );
 }
 
-render(() => <App />, root!);
+const MainPage = lazy(() => import("./Pages/Main/MainPage"));
+
+render(
+  () => (
+    <Router root={App}>
+      <Route path="/main" component={MainPage} />
+    </Router>
+  ),
+  document.getElementById("root") as HTMLElement,
+);
