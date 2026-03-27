@@ -25,6 +25,7 @@
   "dependencies": {
     "@ark-ui/solid": "^5.35.0",
     "@fontsource/pretendard": "^5.2.5",
+    "@solidjs/router": "^0.16.1",
     "@tabler/icons-solidjs": "^3.41.0",
     "solid-js": "^1.9.5"
   }
