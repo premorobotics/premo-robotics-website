@@ -23,6 +23,7 @@
     "vitest": "^4.0.0"
   },
   "dependencies": {
+    "@ark-ui/solid": "^5.35.0",
     "@fontsource/pretendard": "^5.2.5",
     "solid-js": "^1.9.5"
   }
