@@ -96,6 +96,11 @@ nav.scrolled {
     width: 100%;
 }
 
+.nav-links a.active {
+    width: 100%;
+    color: var(--blue);
+}
+
 .nav-cta {
     background: var(--blue);
     color: #fff;
