@@ -18,6 +18,7 @@ const TechnologyPage = lazy(() => import("./Pages/Technology/TechnologyPage"));
 const NoticeBoardPage = lazy(
   () => import("./Pages/NoticeBoard/NoticeBoardPage"),
 );
+const ContactPage = lazy(() => import("./Pages/ContactPage"));
 
 render(
   () => (
@@ -26,6 +27,7 @@ render(
       <Route path="/main" component={MainPage} />
       <Route path="/technology" component={TechnologyPage} />
       <Route path="/noticeBoard" component={NoticeBoardPage} />
+      <Route path="/contact" component={ContactPage} />
     </Router>
   ),
   document.getElementById("root") as HTMLElement,
