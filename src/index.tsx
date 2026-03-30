@@ -18,6 +18,7 @@ const MainPage = lazy(() => import("./Pages/Main/MainPage"));
 render(
   () => (
     <Router root={App}>
+      <Route path="/" component={MainPage} />
       <Route path="/main" component={MainPage} />
     </Router>
   ),
