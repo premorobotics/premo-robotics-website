@@ -4,6 +4,7 @@ import "@fontsource/pretendard";
 import { NavBar } from "./Pages/NavBar";
 import { RouteSectionProps } from "@solidjs/router";
 import { useNavigate } from "@solidjs/router";
+import { page, setPage } from "./GlobalState";
 
 export function App(props: RouteSectionProps) {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ export function App(props: RouteSectionProps) {
         "overflow-y": "auto",
       }}
     >
-      <NavBar />
+      <NavBar page={page()} onNavigate={(page) => setPage(page)} />
       {props.children}
     </div>
   );
