@@ -15,6 +15,9 @@ if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
 
 const MainPage = lazy(() => import("./Pages/Main/MainPage"));
 const TechnologyPage = lazy(() => import("./Pages/Technology/TechnologyPage"));
+const NoticeBoardPage = lazy(
+  () => import("./Pages/NoticeBoard/NoticeBoardPage"),
+);
 
 render(
   () => (
@@ -22,6 +25,7 @@ render(
       <Route path="/" component={MainPage} />
       <Route path="/main" component={MainPage} />
       <Route path="/technology" component={TechnologyPage} />
+      <Route path="/noticeBoard" component={NoticeBoardPage} />
     </Router>
   ),
   document.getElementById("root") as HTMLElement,
