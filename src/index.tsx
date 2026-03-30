@@ -14,12 +14,14 @@ if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
 }
 
 const MainPage = lazy(() => import("./Pages/Main/MainPage"));
+const TechnologyPage = lazy(() => import("./Pages/Technology/TechnologyPage"));
 
 render(
   () => (
     <Router root={App}>
       <Route path="/" component={MainPage} />
       <Route path="/main" component={MainPage} />
+      <Route path="/technology" component={TechnologyPage} />
     </Router>
   ),
   document.getElementById("root") as HTMLElement,
