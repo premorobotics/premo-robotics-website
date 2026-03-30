@@ -18,7 +18,7 @@ export function NavBar(props: {
 
   return (
     <nav id="navbar">
-      <a class="nav-logo" href="#hero">
+      <a class="nav-logo" href="" onClick={() => props?.onNavigate("main")}>
         <img src="./public/logo.png" style="width: 2.5rem;" alt="logo" />
       </a>
       <ul class={"nav-links"}>
