@@ -8,6 +8,7 @@ import { page, setPage } from "./GlobalState";
 import { createEffect, on } from "solid-js";
 
 export function App(props: RouteSectionProps) {
+  let ref: HTMLDivElement | undefined;
   const navigate = useNavigate();
   navigate("/main", { replace: true });
 
@@ -16,12 +17,16 @@ export function App(props: RouteSectionProps) {
       () => page(),
       () => {
         navigate(`/${page()}`, { replace: true });
+        if (ref !== undefined) {
+          ref.scrollTo({ top: 0 });
+        }
       },
     ),
   );
 
   return (
     <div
+      ref={ref}
       style={{
         width: "100vw",
         height: `100vh`,
