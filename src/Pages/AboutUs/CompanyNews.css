@@ -1,0 +1,220 @@
+/* ── featured + grid layout ── */
+.news-layout {
+    margin-top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Top: featured card (wide) */
+.news-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--white);
+    border: 1px solid var(--gray-2);
+    border-radius: 20px;
+    overflow: hidden;
+    transition:
+        border-color 0.2s,
+        transform 0.15s;
+    text-decoration: none;
+    color: inherit;
+}
+.news-featured:hover {
+    border-color: rgba(0, 87, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.featured-visual {
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    min-height: 260px;
+}
+.featured-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    opacity: 0.08;
+}
+.featured-visual-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+.featured-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+.featured-icon svg {
+    width: 28px;
+    height: 28px;
+}
+.featured-event {
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+}
+.featured-event strong {
+    color: var(--blue-light);
+    display: block;
+    font-size: 16px;
+    margin-top: 6px;
+    letter-spacing: 0;
+}
+
+.featured-body {
+    padding: 36px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+.featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.news-outlet {
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-faint);
+    padding: 3px 10px;
+    border-radius: 100px;
+}
+.news-date {
+    font-size: 12px;
+    color: var(--gray-3);
+}
+.news-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--blue);
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-family: "Space Mono", monospace;
+    letter-spacing: 0.04em;
+}
+.featured-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.4;
+}
+.featured-desc {
+    font-size: 14px;
+    color: var(--gray-4);
+    line-height: 1.7;
+}
+.read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-top: 4px;
+    transition: gap 0.15s;
+}
+.read-link:hover {
+    gap: 10px;
+}
+.read-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Bottom: 3-column grid */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.news-card {
+    background: var(--white);
+    border: 1px solid var(--gray-2);
+    border-radius: 16px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition:
+        border-color 0.2s,
+        transform 0.15s;
+    text-decoration: none;
+    color: inherit;
+}
+.news-card:hover {
+    border-color: rgba(0, 87, 255, 0.25);
+    transform: translateY(-3px);
+}
+.news-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.news-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.45;
+    flex: 1;
+}
+.news-card-desc {
+    font-size: 13px;
+    color: var(--gray-4);
+    line-height: 1.65;
+}
+.news-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-2);
+}
+.news-card-outlet {
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    color: var(--gray-3);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.arrow-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue-faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.arrow-icon svg {
+    width: 12px;
+    height: 12px;
+}
