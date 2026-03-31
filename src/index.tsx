@@ -35,7 +35,7 @@ render(
       <Route path="/solution" component={SolutionPage} />
       <Route path="/product" component={ProductPage} />
       <Route path="/applications" component={ApplicationPage} />
-      <Route path = "/aboutUs" component={AboutUsPage}
+      <Route path="/aboutUs" component={AboutUsPage} />
       <Route path="/noticeBoard" component={NoticeBoardPage} />
       <Route path="/contact" component={ContactPage} />
     </Router>
