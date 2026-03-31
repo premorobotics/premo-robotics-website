@@ -18,6 +18,7 @@ const TechnologyPage = lazy(() => import("./Pages/Technology/TechnologyPage"));
 const NoticeBoardPage = lazy(
   () => import("./Pages/NoticeBoard/NoticeBoardPage"),
 );
+const ProductPage = lazy(() => import("./Pages/Product/ProductPage"));
 const ContactPage = lazy(() => import("./Pages/ContactPage"));
 const SolutionPage = lazy(() => import("./Pages/Solution/SolutionPage"));
 
@@ -28,6 +29,7 @@ render(
       <Route path="/main" component={MainPage} />
       <Route path="/technology" component={TechnologyPage} />
       <Route path="/solution" component={SolutionPage} />
+      <Route path="/product" component={ProductPage} />
       <Route path="/noticeBoard" component={NoticeBoardPage} />
       <Route path="/contact" component={ContactPage} />
     </Router>
