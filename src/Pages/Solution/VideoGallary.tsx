@@ -1,7 +1,7 @@
 import { For, onMount } from "solid-js";
 import "./VideoGallary.css";
 
-export function VideonGallary() {
+export function VideoGallary() {
   function playVideo(idx: number, videoId: string): void {
     const overlay = document.getElementById(
       `overlay${idx}`,
