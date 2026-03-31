@@ -1,0 +1,235 @@
+/* ── compare grid ── */
+.compare-wrap {
+    margin-top: 56px;
+}
+
+.compare-header {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 0;
+    margin-bottom: 0;
+}
+.col-empty {
+    background: transparent;
+}
+.col-head {
+    padding: 18px 28px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.col-head.competitor {
+    background: var(--gray-1);
+    border: 1px solid var(--gray-2);
+    border-bottom: none;
+}
+.col-head.primo {
+    background: var(--blue);
+    border: 1px solid var(--blue);
+}
+.col-head-label {
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+.col-head.competitor .col-head-label {
+    color: var(--gray-3);
+}
+.col-head.primo .col-head-label {
+    color: rgba(255, 255, 255, 0.65);
+}
+.col-head-name {
+    font-size: 18px;
+    font-weight: 700;
+}
+.col-head.competitor .col-head-name {
+    color: var(--gray-4);
+}
+.col-head.primo .col-head-name {
+    color: #fff;
+}
+
+/* rows */
+.compare-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.compare-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--gray-2);
+}
+.compare-row:last-child {
+    border-bottom: none;
+}
+.compare-row:hover .cell-label {
+    color: var(--blue);
+}
+
+.cell-label {
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-4);
+    border-right: 1px solid var(--gray-2);
+    transition: color 0.2s;
+}
+.cell-label svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--gray-3);
+}
+
+.cell-val {
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.cell-val.competitor {
+    background: var(--gray-1);
+    border-right: 1px solid var(--gray-2);
+    color: var(--gray-4);
+}
+.cell-val.primo {
+    background: var(--blue-faint);
+    color: var(--blue-dark);
+    font-weight: 600;
+}
+
+/* status indicators */
+.badge-bad {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--gray-2);
+    color: var(--gray-4);
+    padding: 3px 9px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.badge-good {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(0, 87, 255, 0.12);
+    color: var(--blue-dark);
+    padding: 3px 9px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.dot-bad {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gray-3);
+    flex-shrink: 0;
+}
+.dot-good {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+}
+
+/* borders for side cols */
+.competitor-border {
+    border: 1px solid var(--gray-2);
+    border-top: none;
+    border-bottom: none;
+}
+.primo-border {
+    border: 1px solid rgba(0, 87, 255, 0.2);
+    border-top: none;
+    border-bottom: none;
+}
+
+/* bottom caps */
+.compare-footer {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 0;
+}
+.foot-empty {
+}
+.foot-cap {
+    padding: 16px 28px;
+    border-radius: 0 0 16px 16px;
+}
+.foot-cap.competitor {
+    background: var(--gray-1);
+    border: 1px solid var(--gray-2);
+    border-top: none;
+}
+.foot-cap.primo {
+    background: var(--blue);
+    border: 1px solid var(--blue);
+}
+.foot-cap.primo p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+}
+.foot-cap.primo strong {
+    font-size: 13px;
+    color: #fff;
+    display: block;
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+/* summary strip */
+.summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+}
+.sum-card {
+    background: var(--blue);
+    border-radius: 14px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.sum-card-label {
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+.sum-card-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+}
+.sum-card-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.5;
+    margin-top: 2px;
+}
