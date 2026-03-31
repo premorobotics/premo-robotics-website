@@ -35,7 +35,6 @@ export function NavBar(props: {
         </For>
       </ul>
 
-      <hr></hr>
       <a onClick={() => props?.onNavigate("contact")} class="nav-cta" href="">
         {`Contact Us`}
       </a>
