@@ -1,13 +1,13 @@
 import { SolutionExplanation } from "./SolutionExplanation";
 import { Solutions } from "./Solutions";
-import { VideonGallary } from "./VideoGallary";
+import { VideoGallary } from "./VideoGallary";
 
 export function SolutionPage() {
   return (
     <>
       <Solutions />
       <SolutionExplanation />
-      <VideonGallary />
+      <VideoGallary />
     </>
   );
 }
