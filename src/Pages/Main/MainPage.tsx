@@ -6,11 +6,12 @@ import { Applications } from "./Applications";
 import { AboutUs } from "./AboutUs";
 import { NoticeBoard } from "../NoticeBoard/NoticeBoard";
 import { Contact } from "./Contact";
+import { MainVideo } from "./MainVideo";
 
 export function MainPage() {
   return (
     <div>
-      <Hero />
+      <MainVideo />
       <CoreTechnology />
       <Solutions />
       <Products />
