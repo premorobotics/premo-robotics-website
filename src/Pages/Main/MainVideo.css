@@ -91,6 +91,8 @@
     color: rgba(255, 255, 255, 0.6);
     letter-spacing: 2px;
     margin-top: 6px;
+    font-family: "Pretendard", sans-serif;
+    font-weight: bold;
 }
 .hero-sub {
     font-size: clamp(14px, 1.6vw, 17px);
@@ -99,6 +101,7 @@
     font-weight: 300;
     max-width: 540px;
     margin: 24px auto 40px;
+    font-family: "Pretendard", sans-serif;
 }
 
 .hero-ctas {
