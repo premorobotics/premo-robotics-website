@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
 import { Pages } from "./Pages";
+import logo from "../assets/logo.png";
 
 export function NavBar(props: {
   page: Pages;
@@ -26,7 +27,7 @@ export function NavBar(props: {
   return (
     <nav id="navbar">
       <a class="nav-logo" href="" onClick={() => handleNavigate("main")}>
-        <img src="./public/logo.png" style="width: 2.5rem;" alt="logo" />
+        <img src={logo} style="width: 2.5rem;" alt="logo" />
       </a>
 
       {/* 데스크탑 메뉴 */}
