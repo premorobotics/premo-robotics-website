@@ -36,6 +36,12 @@ export function App(props: RouteSectionProps) {
     >
       <NavBar page={page()} onNavigate={(page) => setPage(page)} />
       {props.children}
+      <footer>
+        <div class="footer-logo">PREMO ROBOTICS</div>
+        <div class="footer-copy">
+          © 2025 주식회사 프리모 로보틱스. All rights reserved.
+        </div>
+      </footer>
     </div>
   );
 }
