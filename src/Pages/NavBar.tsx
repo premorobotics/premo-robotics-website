@@ -1,10 +1,12 @@
-import { createEffect, For } from "solid-js";
+import { For, createSignal } from "solid-js";
 import { Pages } from "./Pages";
 
 export function NavBar(props: {
   page: Pages;
   onNavigate: (page: Pages) => void;
 }) {
+  const [menuOpen, setMenuOpen] = createSignal(false);
+
   const pageMeta: { page: Pages; label: string }[] = [
     { page: "technology", label: "핵심 기술" },
     { page: "solution", label: "산업솔루션" },
@@ -16,28 +18,62 @@ export function NavBar(props: {
 
   const currentPage = () => props.page;
 
+  const handleNavigate = (page: Pages) => {
+    props?.onNavigate(page);
+    setMenuOpen(false);
+  };
+
   return (
     <nav id="navbar">
-      <a class="nav-logo" href="" onClick={() => props?.onNavigate("main")}>
+      <a class="nav-logo" href="" onClick={() => handleNavigate("main")}>
         <img src="./public/logo.png" style="width: 2.5rem;" alt="logo" />
       </a>
-      <ul class={"nav-links"}>
+
+      {/* 데스크탑 메뉴 */}
+      <ul class="nav-links">
         <For each={pageMeta}>
-          {(meta) => {
-            return (
-              <li onClick={() => props?.onNavigate(meta.page)}>
-                <a class={currentPage() === meta.page ? "active" : ""} href="">
-                  {meta.label}
-                </a>
-              </li>
-            );
-          }}
+          {(meta) => (
+            <li onClick={() => props?.onNavigate(meta.page)}>
+              <a class={currentPage() === meta.page ? "active" : ""} href="">
+                {meta.label}
+              </a>
+            </li>
+          )}
         </For>
       </ul>
 
       <a onClick={() => props?.onNavigate("contact")} class="nav-cta" href="">
-        {`Contact Us`}
+        Contact Us
       </a>
+
+      {/* 햄버거 버튼 (모바일) */}
+      <button
+        class={`hamburger-btn${menuOpen() ? " open" : ""}`}
+        onClick={() => setMenuOpen((v) => !v)}
+        aria-label="메뉴 열기"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      {/* 모바일 드롭다운 메뉴 */}
+      <div class={`mobile-menu${menuOpen() ? " open" : ""}`}>
+        <ul>
+          <For each={pageMeta}>
+            {(meta) => (
+              <li onClick={() => handleNavigate(meta.page)}>
+                <a class={currentPage() === meta.page ? "active" : ""} href="">
+                  {meta.label}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <a onClick={() => handleNavigate("contact")} class="mobile-cta" href="">
+          Contact Us
+        </a>
+      </div>
     </nav>
   );
 }
