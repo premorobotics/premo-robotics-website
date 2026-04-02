@@ -12,19 +12,13 @@ export function MainPage() {
   return (
     <div>
       <MainVideo />
-      <CoreTechnology />
       <Solutions />
+      <CoreTechnology />
       <Products />
       <Applications />
       <AboutUs />
       <NoticeBoard />
       <Contact />
-      <footer>
-        <div class="footer-logo">PREMO ROBOTICS</div>
-        <div class="footer-copy">
-          © 2025 주식회사 프리모 로보틱스. All rights reserved.
-        </div>
-      </footer>
     </div>
   );
 }
