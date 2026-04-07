@@ -21,12 +21,16 @@ export function VideoGallary() {
   const VIDEO_ID_2 = "IfFuW7vJymE";
   const VIDEO_ID_3 = "CshP1-oaqYI";
   const VIDEO_ID_4 = "2oH-0V1KbOE";
+  const VIDEO_ID_5 = "1-1aK4NDvlc";
+  const VIDEO_ID_6 = "kqyvhHG2_pw";
 
   onMount(() => {
     playVideo(0, VIDEO_ID_1);
     playVideo(1, VIDEO_ID_2);
     playVideo(2, VIDEO_ID_3);
     playVideo(3, VIDEO_ID_4);
+    playVideo(4, VIDEO_ID_5);
+    playVideo(5, VIDEO_ID_6);
   });
 
   const videoMeta: {
@@ -62,6 +66,18 @@ export function VideoGallary() {
       description:
         "국내 유일한 동기식 그룹 이동을 지원 \n 5키로 이하의 제품 에 적합한 소형 이송 시스템 동영상, 이송 무버는 54mm 폭으로 구성됨\n개별 캐리어가 그룹으로 묶여서, 일정 간격으로 자유롭게 이동하는 기능을 선택하여 사용",
       videoId: VIDEO_ID_4,
+    },
+    {
+      tag: "제품소개",
+      title: "PMXT-XTS 제어기 데모 동영상",
+      description: "하이비젼시스템 데모장비 테스트 동영상",
+      videoId: VIDEO_ID_5,
+    },
+    {
+      tag: "제품소개",
+      title: " Video ScaleLess Linear Dual Synchronous Driving",
+      description: "",
+      videoId: VIDEO_ID_6,
     },
   ];
 
