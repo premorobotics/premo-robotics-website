@@ -7,16 +7,18 @@ import { AboutUs } from "./AboutUs";
 import { NoticeBoard } from "../NoticeBoard/NoticeBoard";
 import { Contact } from "./Contact";
 import { MainVideo } from "./MainVideo";
+import { VideoGallary } from "../Solution/VideoGallary";
+import { AboutPeople } from "./AboutPeople";
 
 export function MainPage() {
   return (
     <div>
       <MainVideo />
-      <Solutions />
-      <CoreTechnology />
+      <VideoGallary />
       <Products />
       <Applications />
       <AboutUs />
+      <AboutPeople />
       <NoticeBoard />
       <Contact />
     </div>

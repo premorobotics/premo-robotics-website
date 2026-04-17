@@ -32,7 +32,7 @@ export function MainVideo() {
         <div class="hero-stats">
           <div class="hero-stat">
             <div class="stat-value">
-              3<span>+</span>
+              10<span>+</span>
             </div>
             <div class="stat-label">년 R&D 연구개발</div>
           </div>
