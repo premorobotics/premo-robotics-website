@@ -10,7 +10,6 @@ export function NavBar(props: {
 
   const pageMeta: { page: Pages; label: string }[] = [
     { page: "technology", label: "핵심 기술" },
-    { page: "solution", label: "산업솔루션" },
     { page: "product", label: "제품" },
     { page: "applications", label: "적용분야" },
     { page: "aboutUs", label: "회사 소개" },

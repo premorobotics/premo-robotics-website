@@ -14,13 +14,10 @@ export function MainPage() {
   return (
     <div>
       <MainVideo />
-      <VideoGallary />
+      <AboutUs />
       <Products />
       <Applications />
-      <AboutUs />
-      <AboutPeople />
-      <NoticeBoard />
-      <Contact />
+      <VideoGallary />
     </div>
   );
 }
