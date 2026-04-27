@@ -55,7 +55,7 @@ nav.scrolled {
 
 .nav-logo {
     font-family: "Pretendard", sans-serif;
-    font-size: 28px;
+    font-size: 16px;
     font-weight: bolder;
     letter-spacing: 3px;
     color: var(--blue);
@@ -72,7 +72,7 @@ nav.scrolled {
 }
 .nav-links a {
     font-family: "Pretendard", sans-serif;
-    font-size: 12px;
+    font-size: 16px;
     text-transform: uppercase;
     color: var(--gray-4);
     text-decoration: none;
@@ -107,7 +107,7 @@ nav.scrolled {
     padding: 10px 24px;
     border-radius: 4px;
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 16px;
     letter-spacing: 1px;
     text-decoration: none;
     transition:
@@ -127,7 +127,7 @@ section {
 }
 .section-label {
     font-family: "Space Mono", monospace;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--blue);
@@ -143,7 +143,7 @@ section {
     margin-bottom: 2rem;
 }
 .section-sub {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.8;
     color: var(--gray-3);
     font-weight: 300;
@@ -231,7 +231,7 @@ section {
     display: block;
     padding: 13px 32px;
     font-family: "Pretendard", sans-serif;
-    font-size: 13px;
+    font-size: 16px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--gray-4);
@@ -325,7 +325,7 @@ section {
 
 .tech-num {
     font-family: "Pretendard", sans-serif;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 3px;
     color: var(--gray-3);
     text-transform: uppercase;
@@ -339,7 +339,7 @@ section {
     margin-bottom: 12px;
 }
 .tech-desc {
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--gray-3);
     font-weight: 300;
@@ -403,7 +403,7 @@ section {
     margin-bottom: 4px;
 }
 .solution-item-desc {
-    font-size: 13px;
+    font-size: 16px;
     color: var(--gray-3);
     font-weight: 300;
 }
@@ -488,7 +488,7 @@ section {
 
 .product-tag {
     font-family: "Space Mono", monospace;
-    font-size: 10px;
+    font-size: 16px;
     letter-spacing: 3px;
     color: var(--blue-light);
     text-transform: uppercase;
@@ -504,7 +504,7 @@ section {
     margin-bottom: 16px;
 }
 .product-desc {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.8;
     color: rgba(255, 255, 255, 0.35);
     font-weight: 300;
@@ -585,7 +585,7 @@ section {
 }
 .app-cat {
     font-family: "Space Mono", monospace;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 3px;
     color: var(--blue);
     text-transform: uppercase;
@@ -645,7 +645,7 @@ section {
     color: #fff;
 }
 .about-card-body {
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--gray-3);
     font-weight: 300;
@@ -688,13 +688,13 @@ section {
     font-size: 22px;
 }
 .team-name {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--black);
     margin-bottom: 4px;
 }
 .team-role {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--gray-3);
     font-family: "Space Mono", monospace;
     letter-spacing: 1px;
@@ -741,7 +741,7 @@ section {
     border-radius: 6px;
     padding: 16px 20px;
     font-family: "Noto Sans KR", sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     color: #fff;
     outline: none;
     transition:
@@ -770,7 +770,7 @@ section {
     padding: 18px 48px;
     border-radius: 6px;
     font-family: "Space Mono", monospace;
-    font-size: 13px;
+    font-size: 16px;
     letter-spacing: 2px;
     text-transform: uppercase;
     font-weight: 700;
@@ -796,14 +796,14 @@ section {
 }
 .contact-info-label {
     font-family: "Space Mono", monospace;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 3px;
     color: rgba(255, 255, 255, 0.5);
     text-transform: uppercase;
     margin-bottom: 8px;
 }
 .contact-info-val {
-    font-size: 15px;
+    font-size: 16px;
     color: rgba(255, 255, 255, 0.85);
     font-weight: 500;
 }
@@ -825,7 +825,7 @@ footer {
 }
 .footer-copy {
     font-family: "Space Mono", monospace;
-    font-size: 11px;
+    font-size: 12px;
     color: rgba(255, 255, 255, 0.25);
     letter-spacing: 1px;
 }
@@ -835,7 +835,7 @@ footer {
 }
 .footer-links a {
     font-family: "Space Mono", monospace;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1.5px;
     color: rgba(255, 255, 255, 0.3);
     text-decoration: none;
@@ -915,7 +915,7 @@ footer {
     padding: 12px 24px;
     border-radius: 6px;
     font-family: "Space Mono", monospace;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     transition:
@@ -951,7 +951,7 @@ footer {
 .notice-table thead th {
     padding: 16px 20px;
     font-family: "Space Mono", monospace;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.5);
@@ -986,7 +986,7 @@ footer {
 
 .notice-table td {
     padding: 18px 20px;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--text);
     vertical-align: middle;
 }
@@ -1004,7 +1004,7 @@ footer {
     background: var(--blue);
     color: #fff;
     font-family: "Space Mono", monospace;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 1px;
     padding: 3px 8px;
     border-radius: 3px;
@@ -1021,7 +1021,7 @@ footer {
     background: var(--blue-faint);
     color: var(--blue);
     font-family: "Space Mono", monospace;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 1px;
     padding: 3px 8px;
     border-radius: 3px;
@@ -1034,7 +1034,7 @@ footer {
 }
 .notice-date {
     font-family: "Space Mono", monospace;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--gray-3);
 }
 
@@ -1042,7 +1042,7 @@ footer {
     text-align: center;
     padding: 80px 20px;
     color: var(--gray-3);
-    font-size: 14px;
+    font-size: 16px;
 }
 .notice-empty-icon {
     font-size: 40px;
@@ -1144,7 +1144,7 @@ footer {
     margin-bottom: 8px;
 }
 .modal-sub {
-    font-size: 13px;
+    font-size: 16px;
     color: var(--gray-3);
     margin-bottom: 32px;
     font-weight: 300;
@@ -1161,7 +1161,7 @@ footer {
     border-radius: 6px;
     padding: 14px 48px 14px 16px;
     font-family: "Noto Sans KR", sans-serif;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--black);
     outline: none;
     transition: border-color 0.2s;
@@ -1214,7 +1214,7 @@ footer {
     padding: 16px;
     border-radius: 6px;
     font-family: "Space Mono", monospace;
-    font-size: 13px;
+    font-size: 16px;
     letter-spacing: 2px;
     text-transform: uppercase;
     transition: background 0.2s;
