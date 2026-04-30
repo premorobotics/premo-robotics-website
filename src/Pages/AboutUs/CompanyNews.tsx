@@ -6,7 +6,7 @@ export function CompanyNews() {
       <div class="section-label">PMF on the Media</div>
       <h2 class="section-title">언론 보도</h2>
       <p class="section-sub">
-        피엠에프의 최신 소식과 기술을 국내 주요 매체에서 확인하세요.
+        프리모 로보틱스의 최신 소식과 기술을 국내 주요 매체에서 확인하세요.
       </p>
       <div class="divider"></div>
 
@@ -46,15 +46,15 @@ export function CompanyNews() {
               <span class="news-date">2024. 10. 17</span>
             </div>
             <div class="featured-title">
-              피엠에프, '2024 로보월드' 참가
+              프리모 로보틱스, '2024 로보월드' 참가
               <br />
               지능형 이송 시스템 공개
             </div>
             <div class="featured-desc">
-              지능형 로봇 제어 및 이송 시스템 전문기업 피엠에프가 일산 킨텍스
-              '2024 로보월드'에 참가, PC 프로그램 없이 작동하는 PLC 기반 자체
-              분산제어 기술과 스마트 드라이버 LMD 1500을 선보였습니다. 해외 의존
-              기술의 국산화 성공 사례로 주목받았습니다.
+              지능형 로봇 제어 및 이송 시스템 전문기업 프리모 로보틱스가 일산
+              킨텍스 '2024 로보월드'에 참가, PC 프로그램 없이 작동하는 PLC 기반
+              자체 분산제어 기술과 스마트 드라이버 LMD 1500을 선보였습니다. 해외
+              의존 기술의 국산화 성공 사례로 주목받았습니다.
             </div>
             <span class="read-link">
               기사 보기
@@ -85,7 +85,7 @@ export function CompanyNews() {
               <span class="news-date">2024. 10. 17</span>
             </div>
             <div class="news-card-title">
-              피엠에프, '2024 로보월드' 참가… '지능형 이송 시스템' 공개
+              프리모 로보틱스, '2024 로보월드' 참가… '지능형 이송 시스템' 공개
             </div>
             <div class="news-card-desc">
               국내 유일 PLC 기반 분산제어 기술 자체 개발, 수천 개
@@ -120,7 +120,7 @@ export function CompanyNews() {
               <span class="news-date">2024. 10. 17</span>
             </div>
             <div class="news-card-title">
-              피엠에프, '2024 로보월드'서 지능형 이송 시스템 공개
+              프리모 로보틱스, '2024 로보월드'서 지능형 이송 시스템 공개
             </div>
             <div class="news-card-desc">
               '스마트 드라이버 LMD 1500' 물류 자동화 장비 적용 데모 시현.

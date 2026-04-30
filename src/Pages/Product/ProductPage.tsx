@@ -1,16 +1,16 @@
-import { VideoGallary } from "../Solution/VideoGallary";
+import Products from "../Solution/Products";
+import Specs from "../Solution/Specs";
+import Applications from "./Applications";
 import { ProductCompetitor } from "./ProductCompetitor";
 import { ProductExplanation } from "./ProductExplanation";
-import { Products } from "./Products";
 import { ProductTemplate } from "./ProductTemplate";
 
 export function ProductPage() {
   return (
     <>
-      <ProductExplanation />
-      <ProductCompetitor />
       <Products />
-      <ProductTemplate />
+      <Specs />
+      <Applications />
     </>
   );
 }
