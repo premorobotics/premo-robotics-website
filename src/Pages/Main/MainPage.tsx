@@ -17,7 +17,6 @@ export function MainPage() {
       <AboutUs />
       <Products />
       <Applications />
-      <VideoGallary />
     </div>
   );
 }
