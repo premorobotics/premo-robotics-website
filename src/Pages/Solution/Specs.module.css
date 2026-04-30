@@ -1,0 +1,90 @@
+/* src/components/Specs.module.css */
+
+.specsSection {
+  background: var(--black);
+  color: var(--white);
+}
+
+.specsLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 60px;
+  align-items: start;
+}
+
+.specsImg {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.specsImg img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+.specsTables {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.specTableWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.specCaption {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 0;
+}
+
+.specTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.specTable tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.specTable td {
+  padding: 12px 0;
+  vertical-align: top;
+}
+
+.specTable td:first-child {
+  color: rgba(255, 255, 255, 0.38);
+  width: 45%;
+  font-weight: 300;
+}
+
+.specTable td:last-child {
+  color: var(--white);
+  font-weight: 600;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .specsLayout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+}
