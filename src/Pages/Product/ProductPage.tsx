@@ -2,6 +2,7 @@ import { VideoGallary } from "../Solution/VideoGallary";
 import { ProductCompetitor } from "./ProductCompetitor";
 import { ProductExplanation } from "./ProductExplanation";
 import { Products } from "./Products";
+import { ProductTemplate } from "./ProductTemplate";
 
 export function ProductPage() {
   return (
@@ -9,7 +10,7 @@ export function ProductPage() {
       <ProductExplanation />
       <ProductCompetitor />
       <Products />
-      <VideoGallary />
+      <ProductTemplate />
     </>
   );
 }
