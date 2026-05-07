@@ -7,8 +7,8 @@ import { Contact } from "./Contact";
 import { MainVideo } from "./MainVideo";
 import { VideoGallary } from "../Solution/VideoGallary";
 import { AboutPeople } from "./AboutPeople";
-import Products from "../Solution/Products";
 import Applications from "../Product/Applications";
+import Products from "./Products";
 
 export function MainPage() {
   return (
@@ -16,7 +16,6 @@ export function MainPage() {
       <MainVideo />
       <AboutUs />
       <Products />
-      <Applications />
     </div>
   );
 }
