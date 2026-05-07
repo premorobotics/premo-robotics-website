@@ -23,6 +23,11 @@ export function TechnologyHistory() {
         },
         {
           label: "1분기",
+          title: "모션제어저작권 등록",
+          description: "모션제어 저작권 등록및 특허 출원",
+        },
+        {
+          label: "1분기",
           title: "PMMS 48(순환형 로봇 시스템)",
           description:
             "타사 마그넷 캐리어를 구동할 수 있는 48mm magnet pitch carrier 호환 시스템 개발 및 구현",
