@@ -18,6 +18,27 @@ export function CompanyHistory() {
       year: "2025",
       events: [
         {
+          month: "Nov",
+          tag: "납품",
+          title: "연구기관 평가설비",
+          desc: "연구기관 평가설비 수주",
+          highlight: false,
+        },
+        {
+          month: "Jul",
+          tag: "납품",
+          title: "식품분야설비",
+          desc: "식품분야설비 시제품 수주",
+          highlight: false,
+        },
+        {
+          month: "Jun",
+          tag: "납품",
+          title: "창업성장기술 개발 사업 과제",
+          desc: "창업성장기술 개발 사업 과제 종료",
+          highlight: false,
+        },
+        {
           month: "Mar",
           tag: "전시",
           title: "2025 AW 스마트공장·자동화산업전 참가",
@@ -106,7 +127,24 @@ export function CompanyHistory() {
           desc: "약 4억 5천만 원 자본 확보.",
         },
         {
-          month: "Early",
+          month: "May",
+          tag: "기술",
+          title: "모션제어 스마트 드라이버 데모",
+          desc: "모션제어 스마트 드라이버 데모 조립 완료.",
+        },
+        {
+          month: "Apr",
+          tag: "설립",
+          title: "수원 공장 개설",
+          desc: "수원에 공장 설립.",
+        },
+      ],
+    },
+    {
+      year: "2022",
+      events: [
+        {
+          month: "Sep",
           tag: "설립",
           title: "로봇 사업본부 설립",
           desc: "수원 고색동 사업장 구축.",
