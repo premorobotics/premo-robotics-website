@@ -1,7 +1,7 @@
 import "./MainVideo.css";
 
 export function MainVideo() {
-  const MAIN_VIDEO_ID = "hCDcgLwPNxM";
+  const MAIN_VIDEO_ID = "A47RzBHWjwo";
 
   return (
     <section id="hero" style={{ "margin-bottom": "75vh" }}>
