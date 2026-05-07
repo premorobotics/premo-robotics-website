@@ -26,7 +26,7 @@ export function NavBar(props: {
   return (
     <nav id="navbar">
       <a class="nav-logo" href="" onClick={() => handleNavigate("main")}>
-        <img src={logo} style="width: 2.5rem;" alt="logo" />
+        <img src={logo} style="width:8rem;" alt="logo" />
       </a>
 
       {/* 데스크탑 메뉴 */}
