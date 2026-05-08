@@ -4,6 +4,7 @@ import { products, Product } from "../data/content";
 import { IMGS } from "../../assets/images";
 import { useReveal } from "../hooks/useReveal";
 import styles from "./Products.module.css";
+import { setPage } from "../../GlobalState";
 
 interface ProductSlideProps {
   product: Product;
@@ -66,10 +67,23 @@ const Products: Component = () => {
         >
           정밀 선형 이송 시스템
         </h2>
+
         <div class="divider" />
         <p class="section-sub" style={{ color: "rgba(255,255,255,0.45)" }}>
           수량 및 모터 용량, 크기/형태/재질, Elevation, 가이드 형태, PLC/구동
           제어 시스템까지 고객 요구에 맞게 자유롭게 설계됩니다.
+        </p>
+        <p
+          class="section-label"
+          style={{
+            color: "var(--blue-light)",
+            "text-decoration": "underline",
+            "margin-top": "1rem",
+            cursor: "grab",
+          }}
+          onClick={() => setPage("product")}
+        >
+          {`View more`}
         </p>
       </div>
 
