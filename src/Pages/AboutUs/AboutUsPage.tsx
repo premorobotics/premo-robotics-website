@@ -2,6 +2,7 @@ import { AboutPeople } from "../Main/AboutPeople";
 import { AboutUs } from "../Main/AboutUs";
 import { CompanyHistory } from "./CompanyHistory";
 import { CompanyNews } from "./CompanyNews";
+import { Location } from "./Location";
 
 export function AboutUsPage() {
   return (
@@ -10,6 +11,7 @@ export function AboutUsPage() {
       <AboutPeople />
       <CompanyHistory />
       <CompanyNews />
+      <Location />
     </>
   );
 }
