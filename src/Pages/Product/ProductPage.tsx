@@ -1,5 +1,6 @@
 import Products from "../Solution/Products";
 import Specs from "../Solution/Specs";
+import { VideoGallary } from "../Solution/VideoGallary";
 import Applications from "./Applications";
 import { ProductCompetitor } from "./ProductCompetitor";
 import { ProductExplanation } from "./ProductExplanation";
@@ -11,6 +12,7 @@ export function ProductPage() {
       <Products />
       <Specs />
       <Applications />
+      <VideoGallary />
     </>
   );
 }
