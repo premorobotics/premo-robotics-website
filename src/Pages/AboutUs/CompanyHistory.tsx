@@ -15,6 +15,18 @@ type TimelineGroup = {
 export function CompanyHistory() {
   const timelineData: TimelineGroup[] = [
     {
+      year: "2026",
+      events: [
+        {
+          month: "Apr",
+          tag: "회사",
+          title: "프리모 로보틱스",
+          desc: "회사명 ‘피엠에프(PMF)’를 ‘프리모 로보틱스’로 변경",
+          highlight: false,
+        },
+      ],
+    },
+    {
       year: "2025",
       events: [
         {
@@ -97,21 +109,9 @@ export function CompanyHistory() {
         {
           month: "Nov",
           tag: "투자",
-          title: "제3자 배정 유상증자 약 12억 원 완료",
+          title: "제3자 배정 유상증자 약 완료",
           desc: "신규 인력 합류 및 시스템 개발 확대.",
           highlight: true,
-        },
-        {
-          month: "Oct",
-          tag: "인재",
-          title: "실리콘밸리 SW 전문가 John 합류",
-          desc: "제어기 SW 및 Firmware 개발 참여.",
-        },
-        {
-          month: "Sep",
-          tag: "경영",
-          title: "CFO 김문섭 합류",
-          desc: "금융 전문가 합류로 재무 구조 강화.",
         },
         {
           month: "Aug",
