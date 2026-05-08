@@ -9,6 +9,7 @@ import { VideoGallary } from "../Solution/VideoGallary";
 import { AboutPeople } from "./AboutPeople";
 import Applications from "../Product/Applications";
 import Products from "./Products";
+import { CompanyNews } from "../AboutUs/CompanyNews";
 
 export function MainPage() {
   return (
@@ -16,6 +17,7 @@ export function MainPage() {
       <MainVideo />
       <AboutUs />
       <Products />
+      <CompanyNews />
     </div>
   );
 }
