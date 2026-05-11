@@ -37,8 +37,8 @@ export function CoreTechnology() {
           <div class="tech-name">쉽고 빠른 셋업</div>
           <div class="tech-desc">
             어려운 셋업 없이 누구나 쉽게 사용할 수 있는 Control Network 기반의
-            모듈형 선형 로봇 시스템 PMMS(PMF Moving Magnet Solution)를
-            개발하였습니다.
+            모듈형 선형 로봇 시스템 PMMS(Premo Robotics Moving Magnet
+            Solution)를 개발하였습니다.
           </div>
         </div>
         <div class="tech-card">
