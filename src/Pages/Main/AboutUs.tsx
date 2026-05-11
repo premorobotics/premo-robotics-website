@@ -10,7 +10,7 @@ export function AboutUs() {
             세계 최고 수준의 네트워크 병렬 컴퓨터 기술을 보유한 프리모
             로보틱스의 기술진은, 어려운 셋업이 필요없는, 사용이 쉽고, 유연한
             확장이 가능한, Control Network 기반의 모듈형의 선형 로봇 시스템 PMMS
-            (PMF Moving Magnet Solution) 를 개발하였습니다.
+            (Premo Robotics Moving Magnet Solution) 를 개발하였습니다.
           </p>
           <div class="team-row">
             <div class="team-card">

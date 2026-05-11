@@ -3,7 +3,7 @@ import "./CompanyNews.css";
 export function CompanyNews() {
   return (
     <section>
-      <div class="section-label">PMF on the Media</div>
+      <div class="section-label">Premo Robotics on the Media</div>
       <h2 class="section-title">언론 보도</h2>
       <p class="section-sub">
         프리모 로보틱스의 최신 소식과 기술을 국내 주요 매체에서 확인하세요.
