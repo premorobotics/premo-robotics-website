@@ -8,15 +8,15 @@ import { MainVideo } from "./MainVideo";
 import { VideoGallary } from "../Solution/VideoGallary";
 import { AboutPeople } from "./AboutPeople";
 import Applications from "../Product/Applications";
-import Products from "./Products";
 import { CompanyNews } from "../AboutUs/CompanyNews";
+import ProductsPage from "./products/ProductsPage";
 
 export function MainPage() {
   return (
     <div>
       <MainVideo />
       <AboutUs />
-      <Products />
+      <ProductsPage />
       <CompanyNews />
     </div>
   );
