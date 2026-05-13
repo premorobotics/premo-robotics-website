@@ -4,12 +4,13 @@ import { VideoGallary } from "../Solution/VideoGallary";
 import Applications from "./Applications";
 import { ProductCompetitor } from "./ProductCompetitor";
 import { ProductExplanation } from "./ProductExplanation";
+import ProductsPage from "./ProductSection/ProductsPage";
 import { ProductTemplate } from "./ProductTemplate";
 
 export function ProductPage() {
   return (
     <>
-      <Products />
+      <ProductsPage />
       <Specs />
       <Applications />
       <VideoGallary />
