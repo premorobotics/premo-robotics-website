@@ -11,14 +11,6 @@
     color: var(--text, #1a202c);
 }
 
-.kakao-map {
-    width: 100%;
-    height: 100%;
-    min-height: 420px;
-    border-radius: 24px;
-    overflow: hidden;
-}
-
 .location-inner {
     display: grid;
     grid-template-columns: 420px 1fr;
@@ -55,7 +47,61 @@
     height: 3px;
     background: var(--blue, #0057ff);
     border-radius: 2px;
-    margin: 24px 0 36px;
+    margin: 24px 0 28px;
+}
+
+/* ─────────────────────────────────────────
+   Office Tabs
+───────────────────────────────────────── */
+.office-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.office-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 100px;
+    border: 1.5px solid var(--gray-2, #e8ecf2);
+    background: var(--white, #ffffff);
+    color: var(--gray-3, #9ba5b4);
+    font-family:
+        "Pretendard",
+        -apple-system,
+        sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        border-color 0.2s,
+        color 0.2s,
+        background 0.2s,
+        box-shadow 0.2s;
+    letter-spacing: 0.01em;
+}
+
+.office-tab:hover {
+    border-color: var(--blue, #0057ff);
+    color: var(--blue, #0057ff);
+}
+
+.office-tab.is-active {
+    background: var(--blue, #0057ff);
+    border-color: var(--blue, #0057ff);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 87, 255, 0.25);
+}
+
+.office-tab-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+    flex-shrink: 0;
 }
 
 /* ── Info rows ── */
@@ -182,13 +228,58 @@
     background: var(--gray-1, #f5f7fa);
 }
 
-.location-map iframe {
+/* ── 이미지 지도 ── */
+.map-image-wrap {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    border: none;
+}
+
+.map-screenshot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
+}
+
+/* 이미지가 없을 때 보이는 플레이스홀더 */
+.map-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: var(--gray-1, #f5f7fa);
+    color: var(--gray-3, #9ba5b4);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.7;
+    /* 실제 이미지가 로드되면 이 요소를 숨기고 싶다면
+       JS로 img.onload 시 처리하거나, img가 유효할 때
+       CSS만으로는 완전히 숨기기 어려우므로 z-index로 겹침 */
+    z-index: 0;
+}
+
+/* img가 실제로 로드되면 placeholder를 덮음 */
+.map-screenshot {
+    position: relative;
+    z-index: 1;
+}
+
+/* img가 깨졌을 때(src 없을 때)는 height:0이 되어 placeholder가 보임 */
+.map-screenshot[src="/images/map-uiwang.png"],
+.map-screenshot[src="/images/map-suwon.png"] {
+    /* 파일이 실제 존재하지 않으면 브라우저가 0px로 렌더링하므로 placeholder가 보임 */
+}
+
+.map-placeholder svg {
+    width: 56px;
+    height: 56px;
+    opacity: 0.35;
 }
 
 /* 지도 하단 레이블 */
@@ -239,6 +330,10 @@
 @media (max-width: 640px) {
     .location-section {
         padding: 80px 24px;
+    }
+
+    .office-tabs {
+        flex-wrap: wrap;
     }
 
     .location-ctas {
