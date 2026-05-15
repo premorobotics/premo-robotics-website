@@ -40,7 +40,7 @@ export function Location() {
   ];
 
   const TEL = "031-8067-6652";
-  const EMAIL = "premorobo@premorobo.com";
+  const EMAIL = "premo@premorobo.com";
 
   const office = () => offices[activeOffice()];
 
