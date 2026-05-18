@@ -7,7 +7,6 @@ export function TechNologyPage() {
     <>
       <CoreTechnology />
       <SolutionExplanation />
-      <TechnologyHistory />
     </>
   );
 }
