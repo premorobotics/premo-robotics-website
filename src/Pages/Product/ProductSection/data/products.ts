@@ -52,7 +52,7 @@ PMMS15(15 kg)·PMMS30(30 kg) 두 모델로 구성되며, 모듈 단위로 자유
       { label: "가이드 옵션", value: "롤러 / LM 가이드" },
     ],
     tags: ["CC-Link V2", "EtherCAT", "롤러 / LM 가이드", "모듈 확장"],
-    heroImg: "/images/pmxt-robots.png",
+    heroImg: "/images/pmxt-oval.png",
     drawingImg: "/images/pmxt-drawing.png",
     drawingFile: "/images/pmxt-drawing.png",
     drawingLabel: "PMXT 도면 다운로드",
