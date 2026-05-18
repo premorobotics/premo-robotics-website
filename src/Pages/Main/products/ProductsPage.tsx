@@ -15,9 +15,6 @@ const ProductsPage: Component = () => (
     <For each={PRODUCTS}>
       {(product) => <ProductFeatureRow product={product} />}
     </For>
-
-    {/* 5. CTA */}
-    <ProductCTA />
   </main>
 );
 
