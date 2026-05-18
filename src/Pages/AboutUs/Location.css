@@ -270,12 +270,6 @@
     z-index: 1;
 }
 
-/* img가 깨졌을 때(src 없을 때)는 height:0이 되어 placeholder가 보임 */
-.map-screenshot[src="/images/map-uiwang.png"],
-.map-screenshot[src="/images/map-suwon.png"] {
-    /* 파일이 실제 존재하지 않으면 브라우저가 0px로 렌더링하므로 placeholder가 보임 */
-}
-
 .map-placeholder svg {
     width: 56px;
     height: 56px;
