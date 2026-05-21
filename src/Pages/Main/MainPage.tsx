@@ -15,7 +15,6 @@ export function MainPage() {
   return (
     <div>
       <MainVideo />
-      <AboutUs />
       <ProductsPage />
       <CompanyNews />
     </div>
