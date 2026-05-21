@@ -30,24 +30,6 @@ const ProductIntro: Component = () => (
           </span>
         ))}
       </div>
-      <div class="intro-ctas">
-        <a href="#pmms" class="btn-p">
-          제품 자세히 보기 →
-        </a>
-        <a href="mailto:pmf@pmotionf.com" class="btn-g">
-          문의하기
-        </a>
-      </div>
-    </div>
-
-    <div class="intro-img-wrap">
-      <div class="intro-img-main">
-        <img src="/images/product-main.png" alt="PMMS 선형 이송 시스템" />
-      </div>
-      <div class="intro-img-badge">
-        <div class="iib-val">2.4 G</div>
-        <div class="iib-label">최대 가속도</div>
-      </div>
     </div>
   </section>
 );

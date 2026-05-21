@@ -10,8 +10,9 @@ import { ProductTemplate } from "./ProductTemplate";
 export function ProductPage() {
   return (
     <>
-      <ProductsPage />
       <Applications />
+      <ProductsPage />
+
       <VideoGallary />
     </>
   );

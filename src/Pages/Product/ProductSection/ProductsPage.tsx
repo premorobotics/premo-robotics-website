@@ -8,7 +8,6 @@ import { PRODUCTS, GALLERY_ITEMS, STATS } from "./data/products";
 
 const ProductsPage: Component = () => (
   <main>
-    <ProductIntro />
     <For each={PRODUCTS}>
       {(product) => <ProductDetail product={product} />}
     </For>
