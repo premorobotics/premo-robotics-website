@@ -7,7 +7,6 @@ import { Location } from "./Location";
 export function AboutUsPage() {
   return (
     <>
-      <AboutUs />
       <AboutPeople />
       <CompanyHistory />
       <CompanyNews />

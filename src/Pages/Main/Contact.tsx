@@ -24,7 +24,7 @@ export function Contact() {
       <div class="contact-info-row">
         <div class="contact-info-item">
           <div class="contact-info-label">Email</div>
-          <div class="contact-info-val">preomorobo@premorobo.com</div>
+          <div class="contact-info-val">premo@premorobo.com</div>
         </div>
         <div class="contact-info-item">
           <div class="contact-info-label">Phone</div>
