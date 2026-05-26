@@ -11,7 +11,7 @@ export function VideoGallary() {
     ) as HTMLIFrameElement | null;
 
     if (iframe && overlay) {
-      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&muted=1`;
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1`;
       iframe.style.display = "block";
       overlay.classList.add("hidden");
     }
