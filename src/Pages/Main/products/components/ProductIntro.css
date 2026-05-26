@@ -23,7 +23,7 @@
 }
 
 .intro-desc {
-    font-size: 15px;
+    font-size: 16px;
     color: var(--gray-4, #4a5568);
     line-height: 1.85;
     margin-bottom: 32px;
@@ -41,7 +41,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--blue-dark, #003acc);
     background: var(--blue-faint, #ebf1ff);
@@ -69,7 +69,7 @@
     gap: 8px;
     background: var(--blue, #0057ff);
     color: #fff;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     padding: 12px 26px;
     border-radius: 100px;
@@ -91,7 +91,7 @@
     background: var(--white, #fff);
     border: 1px solid var(--gray-2, #e8ecf2);
     color: var(--gray-4, #4a5568);
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 500;
     padding: 12px 26px;
     border-radius: 100px;

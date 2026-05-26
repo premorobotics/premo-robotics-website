@@ -127,7 +127,7 @@ section {
 }
 .section-label {
     font-family: "Space Mono", monospace;
-    font-size: 12px;
+    font-size: 16px;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--blue);
