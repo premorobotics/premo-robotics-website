@@ -12,14 +12,14 @@ const BADGES = [
 const ProductIntro: Component = () => (
   <section>
     <h1 class="intro-title">
-      국내 최초
-      <em>No Coding 이송 시스템</em>
+      지능형 이송시스템의
+      <em>새로운 표준 프리모 로보틱스</em>
     </h1>
     <div class="dv" />
-    <p class="intro-desc" style={{ "margin-top": "2rem" }}>
-      프리모 로보틱스의 선형 이송 시스템은 복잡한 제어 프로그램 없이,
-      속도·가속도·질량·거리만 입력하면 바로 동작합니다. 국내 최고 수준의
-      제어기와 모듈 방식 설계로 어떤 공정 요건에도 맞춤 대응이 가능합니다.
+    <p class="intro-desc">
+      (주)프리모 로보틱스는 세계 최고 수준의 분산 제어기술을 바탕으로 시장의
+      핵심 플레이어들에게 그 가치를 입증하여 지능형 자동화의 미래를 주도하고
+      있습니다.
     </p>
     <div class="intro-badges">
       {BADGES.map((b) => (
