@@ -105,7 +105,7 @@
 }
 .tl-month {
     font-family: "Space Mono", monospace;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--blue);
@@ -115,7 +115,7 @@
     text-transform: uppercase;
 }
 .tl-tag {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.03em;
     color: var(--gray-3);
@@ -124,14 +124,14 @@
     background: var(--gray-2);
 }
 .tl-event-title {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--black);
     line-height: 1.4;
     margin-bottom: 4px;
 }
 .tl-event-desc {
-    font-size: 13px;
+    font-size: 16px;
     color: var(--gray-4);
     line-height: 1.65;
 }
