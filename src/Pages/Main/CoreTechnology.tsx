@@ -23,8 +23,8 @@ export function CoreTechnology() {
           <div class="tech-num">01</div>
           <div class="tech-name">제품의 노코딩 구현</div>
           <div class="tech-desc">
-            IT 기반의 모션·제어 시스템과 소프트웨어를 통합한 융합 기술을 통해,
-            별도의 복잡한 프로그램 없이도 효율적인 운영이 가능합니다.
+            IT 기반의 모션·제어 시스템과 소프트웨어를 통합하여 복잡한 프로그램
+            없이 운영 가능
           </div>
         </div>
         <div class="tech-card">
@@ -36,9 +36,7 @@ export function CoreTechnology() {
           <div class="tech-num">02</div>
           <div class="tech-name">쉽고 빠른 셋업</div>
           <div class="tech-desc">
-            어려운 셋업 없이 누구나 쉽게 사용할 수 있는 Control Network 기반의
-            모듈형 선형 로봇 시스템 PMMS(Premo Robotics Moving Magnet
-            Solution)를 개발하였습니다.
+            Control Network 기반 모듈형 선형 로봇 시스템 PMMS로 누구나 쉽게 사용
           </div>
         </div>
         <div class="tech-card">
@@ -51,9 +49,7 @@ export function CoreTechnology() {
           <div class="tech-num">03</div>
           <div class="tech-name">더욱 높은 운영 효율</div>
           <div class="tech-desc">
-            고속 모션 제어를 기반으로 한 모듈형 로봇 시스템을 합리적인 비용으로
-            제공하며, 전력 사용량 절감과 다중 채널 통신, 재사용 가능한 모듈
-            구조를 통해 운영 효율을 극대화합니다.
+            전력 사용량 절감, 재사용 가능한 모듈 구조로 운영 효율 극대화
           </div>
         </div>
         <div class="tech-card">
@@ -65,9 +61,8 @@ export function CoreTechnology() {
           <div class="tech-num">04</div>
           <div class="tech-name">커스텀 솔루션</div>
           <div class="tech-desc">
-            프리모 로보틱스에서 개발한 다축·다중 헤드 기반의 로봇 모션 제어
-            기술은 조립과 확장이 가능한 구조로 설계되어, 다양한 산업 환경에
-            유연하게 적용 가능합니다.
+            다축 다중 헤드 기발 제어기술로 조립/확장이 용이하여 다양한 산업에
+            유연하게 작용
           </div>
         </div>
       </div>
