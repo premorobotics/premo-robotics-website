@@ -24,6 +24,13 @@ export function CompanyHistory() {
           desc: "회사명 ‘피엠에프(PMF)’를 ‘프리모 로보틱스’로 변경",
           highlight: false,
         },
+        {
+          month: "Mar",
+          tag: "회사",
+          title: "무빙 마그넷캐리어 특허 출원",
+          desc: "무빙 마그넷캐리어를 이용한 물품 이송 및 이송 시스템 특허 출원",
+          highlight: true,
+        },
       ],
     },
     {
