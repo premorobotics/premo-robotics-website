@@ -17,26 +17,20 @@ export function CompanyNews() {
           target="_blank"
           rel="noopener"
         >
-          <div class="featured-visual">
-            <div class="featured-visual-inner">
-              <div class="featured-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="rgba(255,255,255,.7)"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <polyline points="8 21 12 17 16 21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-              </div>
-              <div class="featured-event">
-                <span>2024 ROBOT WORLD</span>
-                <strong>스마트 드라이버 LMD 1500</strong>
-              </div>
+          <div /*class="featured-visual"*/>
+            <div
+            // class="featured-visual-inner"
+            >
+              <img
+                style={{
+                  width: "100%",
+                  height: "50%",
+                  "object-fit": "cover",
+                  display: "block",
+                  "object-position": "center",
+                }}
+                src={"/images/article-image.jpg"}
+              />
             </div>
           </div>
           <div class="featured-body">
