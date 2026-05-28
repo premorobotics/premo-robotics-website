@@ -9,43 +9,35 @@ export function AboutPeople() {
         <div class="section-label">Mission & Vision</div>
         <h2 class="section-title">우리가 나아가는 방향</h2>
         <p class="section-sub">
-          국내 유일 No Coding 기반 지능형 이송 시스템으로
-          <br />
-          한국 로봇 신산업에 공헌합니다.
+          ㈜프리모 로보틱스는 병렬 컴퓨팅 기반의 지능형 모션 제어 기술로 스마트
+          자동화의 새로운 기준을 만들어갑니다.
         </p>
 
         <div class="mission-grid">
           <div class="mission-card dark">
-            <div class="mc-eyebrow">Mission</div>
-            <div class="mc-title">
-              제어의 관점을 바꾸다
+            <div class="mc-title">미션</div>
+            <div class="mc-body" style={{ color: "#fff", opacity: "0.7" }}>
+              <a style={{ "font-weight": "bold" }}>TECHNOLOGY</a>
               <br />
-              모터가 아닌 'Mover' 중심 제어
-            </div>
-            <div class="mc-body">
-              프리모 로보틱스는 개별 모터를 제어하는 기존 방식에서 벗어납니다.{" "}
+              고속 통신·병렬 컴퓨팅·모션 제어 기술의 융합으로 차세대 모션
+              시스템을 구현합니다.
               <br />
-              이송되는 제품, 'Mover'를 기준으로 모든 시스템이 유기적으로
-              제어됩니다.
-              <br />이 철학의 전환이 최고의 정밀도와 효율성을 확보하는
-              핵심입니다.
+              <a style={{ "font-weight": "bold" }}>CUSTOMER VALUE</a>
+              <br />
+              누구나 쉽고 빠르게 사용할 수 있는 지능형 모션 솔루션을 제공합니다
             </div>
-            <span class="mc-accent">Mover </span>
+            <span class="mc-accent">차세대 모션시스템</span>
           </div>
           <div class="mission-card light">
-            <div class="mc-eyebrow">Vision</div>
-            <div class="mc-title">
-              스마트 팩토리의 핵심
-              <br />
-              프리모 로보틱스
-            </div>
+            <div class="mc-title">목표</div>
             <div class="mc-body">
-              프리모로보틱스는 단순한 부품회사가 아닌 4차 산업혁명을 완성할
+              <a style={{ "font-weight": "bold" }}>INDUSTRY EXPANSION</a>
               <br />
-              스마트팩토리의 중추신경계입니다.
+              물류·설비·자동화 산업 전반으로 스마트 솔루션을 확장합니다.
               <br />
-              셰계 최고 수준의 분산제어 기존 시장의 패러다임을 전환하고
-              있습니다.
+              <a style={{ "font-weight": "bold" }}>GLOBAL GROWTH</a>
+              <br />
+              세계 시장에서 신뢰받는 글로벌 스마트 모션 기업으로 성장합니다
             </div>
             <span class="mc-accent">국산화 · 글로벌 확장</span>
           </div>
