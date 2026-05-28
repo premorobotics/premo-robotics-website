@@ -3,7 +3,7 @@ import "solid-devtools";
 import "./index.css";
 import App from "./App";
 import { lazy } from "solid-js";
-import { Route, Router } from "@solidjs/router";
+import { HashRouter, Route } from "@solidjs/router";
 
 const root = document.getElementById("root");
 
@@ -28,7 +28,7 @@ const SolutionPage = lazy(() => import("./Pages/Solution/SolutionPage"));
 
 render(
   () => (
-    <Router root={App}>
+    <HashRouter root={App}>
       <Route path="/" component={MainPage} />
       <Route path="/main" component={MainPage} />
       <Route path="/technology" component={TechnologyPage} />
@@ -38,7 +38,7 @@ render(
       <Route path="/aboutUs" component={AboutUsPage} />
       <Route path="/noticeBoard" component={NoticeBoardPage} />
       <Route path="/contact" component={ContactPage} />
-    </Router>
+    </HashRouter>
   ),
   document.getElementById("root") as HTMLElement,
 );
