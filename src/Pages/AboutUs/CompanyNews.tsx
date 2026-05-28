@@ -70,23 +70,23 @@ export function CompanyNews() {
         <div class="news-grid">
           <a
             class="news-card"
-            href="https://www.newspim.com/news/view/20241017000156"
+            href="https://www.fnnews.com/news/202503100914403186"
             target="_blank"
             rel="noopener"
           >
             <div class="news-card-meta">
               <span class="news-outlet">뉴스핌</span>
-              <span class="news-date">2024. 10. 17</span>
+              <span class="news-date">2025. 3. 10</span>
             </div>
             <div class="news-card-title">
-              프리모 로보틱스, '2024 로보월드' 참가… '지능형 이송 시스템' 공개
+              프리모로보틱스, 고속정밀 이송 시스템 ‘최초 공개’
             </div>
             <div class="news-card-desc">
-              국내 유일 PLC 기반 분산제어 기술 자체 개발, 수천 개
-              액추에이터·센서 동시 제어 시연. 내년 본격 양산 계획 발표.
+              프리모 로보틱스는 코엑스에서 열리는 ‘2025
+              스마트공장·자동화산업전(AW 2025)'에 참여한다
             </div>
             <div class="news-card-footer">
-              <span class="news-card-outlet">Newspim</span>
+              <span class="news-card-outlet">Financial News</span>
               <div class="arrow-icon">
                 <svg
                   viewBox="0 0 12 12"
@@ -110,18 +110,18 @@ export function CompanyNews() {
             rel="noopener"
           >
             <div class="news-card-meta">
-              <span class="news-outlet">로봇신문</span>
-              <span class="news-date">2024. 10. 17</span>
+              <span class="news-outlet">ZDNET</span>
+              <span class="news-date">2025. 3. 10</span>
             </div>
             <div class="news-card-title">
-              프리모 로보틱스, '2024 로보월드'서 지능형 이송 시스템 공개
+              프리모 로보틱스, AW2025고속정밀 이송 시스템 선봬
             </div>
             <div class="news-card-desc">
-              '스마트 드라이버 LMD 1500' 물류 자동화 장비 적용 데모 시현.
-              제약·자동차·바이오·스마트팩토리 등 다분야 확장 계획.
+              프리모 로보틱스가 출품한 이번 전시품목은 무빙 마그넷 이송 방식의
+              물류 및 이송 솔루션인 PMMS와 PMXT다
             </div>
             <div class="news-card-footer">
-              <span class="news-card-outlet">iRobot News</span>
+              <span class="news-card-outlet">ZDNET</span>
               <div class="arrow-icon">
                 <svg
                   viewBox="0 0 12 12"
