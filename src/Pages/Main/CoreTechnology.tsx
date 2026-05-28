@@ -1,13 +1,12 @@
+import { TechnologyHistory } from "../Technology/TechnologyHistory";
+
 export function CoreTechnology() {
   return (
     <section id="core-tech">
       <h2 class="section-title">핵심 기술</h2>
       <p class="section-sub">
-        완벽한 제어와 압도적인 움직임으로, 프리모 로보틱스는 모션 시스템의
-        복잡함을 없애고,
-        <br />
-        고객이 원하는 모든 움직임을 쉽고 빠르게 구현할 수 있는 선형 로봇을
-        제공합니다.
+        10년 이상의 연구개발과 지속적인 기술 투자로 독자적인 병렬 컴퓨팅 기반
+        모션 제어 기술을 구축하였습니다.
       </p>
 
       <div class="tech-grid">
