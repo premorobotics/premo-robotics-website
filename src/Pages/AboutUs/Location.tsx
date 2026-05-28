@@ -12,7 +12,7 @@ export function Location() {
       address: "경기도 의왕시 경수대로 257",
       detail: "대영골든밸리 1006호",
       postal: "16074",
-      mapImage: "/images/map-uiwang.svg",
+      mapImage: "/images/map-uiwang.png",
       mapAlt: "의왕 사무소 지도 - 경기도 의왕시 경수대로 257",
       kakaoUrl:
         "https://map.kakao.com/link/map/프리모 로보틱스 의왕,37.3447,126.9687",
@@ -27,7 +27,7 @@ export function Location() {
       address: "경기도 수원시 권선구 산업로 198",
       detail: "델타원지식산업센터 832호",
       postal: "16648",
-      mapImage: "/images/map-suwon.svg",
+      mapImage: "/images/map-suwon.png",
       mapAlt: "수원 사무소 지도 - 경기도 수원시 권선구 산업로 198",
       kakaoUrl:
         "https://map.kakao.com/link/map/프리모 로보틱스 수원,37.2480,127.0000",
