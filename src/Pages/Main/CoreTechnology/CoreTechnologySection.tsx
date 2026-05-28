@@ -37,7 +37,7 @@ const globalCSS = `
 
   /* ── Shared ──────────────────────────── */
   .section-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.15em;
     color: var(--blue); text-transform: uppercase; margin-bottom: 16px;
   }
   .section-title {
@@ -80,7 +80,7 @@ const globalCSS = `
     padding: 80px 0 80px 80px;
   }
   .hero-eyebrow {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.18em;
     color: var(--blue); margin-bottom: 24px;
     display: flex; align-items: center; gap: 12px;
   }
@@ -143,7 +143,7 @@ const globalCSS = `
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
   }
   .photo-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.14em;
     color: var(--gray-3); position: absolute; top: 24px; left: 24px;
   }
   .photo-lines { display: flex; flex-direction: column; gap: 10px; width: 200px; }
@@ -161,7 +161,7 @@ const globalCSS = `
   .photo-badge {
     position: absolute; bottom: 24px; right: 24px;
     background: var(--blue); color: var(--white);
-    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
     padding: 6px 14px; border-radius: var(--radius-sm);
   }
 
@@ -220,7 +220,7 @@ const globalCSS = `
   .node-tag {
     display: inline-block;
     background: var(--blue-faint); color: var(--blue);
-    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.1em;
     padding: 3px 10px; border-radius: 4px;
   }
   .node-card {
@@ -260,7 +260,7 @@ const globalCSS = `
   .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
   .card-icon { font-size: 26px; color: var(--blue); line-height: 1; }
   .card-label {
-    font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
     color: var(--gray-3); text-transform: uppercase;
   }
   .card-title {
@@ -268,9 +268,9 @@ const globalCSS = `
     color: var(--black); margin-bottom: 6px; line-height: 1.2;
   }
   .card-sub {
-    font-size: 13px; font-weight: 600; color: var(--blue); margin-bottom: 16px;
+    font-size: 16px; font-weight: 600; color: var(--blue); margin-bottom: 16px;
   }
-  .card-body { font-size: 14px; color: var(--gray-4); line-height: 1.75; }
+  .card-body { font-size: 16px; color: var(--gray-4); line-height: 1.75; }
 
   /* ── FOOTER ──────────────────────────── */
   .footer {
@@ -280,7 +280,7 @@ const globalCSS = `
   }
   .footer-logo { font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: -0.02em; }
   .footer-logo span { color: var(--blue-light); }
-  .footer-copy { font-size: 13px; color: var(--gray-4); }
+  .footer-copy { font-size: 16px; color: var(--gray-4); }
 
   /* ── Responsive ──────────────────────── */
   @media (max-width: 900px) {
