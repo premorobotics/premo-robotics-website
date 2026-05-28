@@ -138,26 +138,6 @@ export function Location() {
           {/* CTA 버튼 */}
           <div class="location-ctas">
             <a
-              href={office().kakaoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-map"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-              카카오맵으로 보기
-            </a>
-            <a
               href={office().naverUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -210,7 +190,7 @@ export function Location() {
                 지도 이미지를
                 <br />
                 /images/
-                {office().id === "uiwang" ? "map-uiwang.svg" : "map-suwon.svg"}
+                {office().id === "uiwang" ? "map-uiwang.png" : "map-suwon.png"}
                 <br />
                 경로에 넣어주세요
               </span>
