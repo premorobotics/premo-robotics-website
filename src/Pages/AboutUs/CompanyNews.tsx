@@ -29,7 +29,7 @@ export function CompanyNews() {
                   display: "block",
                   "object-position": "center",
                 }}
-                src={"/images/article-image.jpg"}
+                src={"/images/article-image.png"}
               />
             </div>
           </div>
