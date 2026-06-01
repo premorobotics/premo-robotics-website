@@ -105,7 +105,7 @@ export function CompanyNews() {
 
           <a
             class="news-card"
-            href="https://www.irobotnews.com/news/articleView.html?idxno=36363"
+            href="https://zdnet.co.kr/view/?no=20250310155239"
             target="_blank"
             rel="noopener"
           >
