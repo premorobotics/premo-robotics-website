@@ -18,7 +18,7 @@ export function VideoGallary() {
   }
 
   const VIDEO_ID_1 = "hCDcgLwPNxM";
-  const VIDEO_ID_2 = "IfFuW7vJymE";
+  const VIDEO_ID_2 = "9gF9RIiH_mY";
   const VIDEO_ID_3 = "CshP1-oaqYI";
   const VIDEO_ID_4 = "2oH-0V1KbOE";
   const VIDEO_ID_5 = "1-1aK4NDvlc";
@@ -48,9 +48,9 @@ export function VideoGallary() {
     },
     {
       tag: "현장 적용",
-      title: "대규모 식당 자동화 라인에 적용된 LMS LINE",
+      title: " 피엠에프 물류 시스템 (로보월드 2024, 전시회) 동영상",
       description:
-        "빈 밥그릇에 밥을 자동 적재 하고 배출하는 시스템 벨트 \n C/V 대비 대기 및 정체 시간 감소 목적 적용 \n물류 스피드 1 ~ 3M/s 가변 가능 적용 시스템",
+        "전체 물류 시스템은 PLC 하나로 구성, 모션 및 물류 전체를 구동할 수 있도록 하였습니다. 물류의 반입과 반출구를 자유롭게 구성할 수 있으며, 모든 모션은 케이블 없는 마그넷 캐리어를 이용하였습니다템",
       videoId: VIDEO_ID_2,
     },
     {
