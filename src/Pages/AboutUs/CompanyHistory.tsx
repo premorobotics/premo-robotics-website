@@ -112,7 +112,7 @@ export function CompanyHistory() {
           month: "Apr",
           tag: "기술",
           title: "모션제어저작권 등록",
-          desc: "모션제어 저작권 등록및 특허 출원",
+          desc: "모션제어 저작권 등록및 특허 등록",
         },
         {
           month: "Mar",
