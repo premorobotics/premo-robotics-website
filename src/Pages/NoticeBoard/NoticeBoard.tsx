@@ -37,9 +37,7 @@ export function NoticeBoard() {
           <p class="section-label ">Notice Board</p>
           <h2 class="section-title ">공지사항</h2>
           <div class="divider "></div>
-          <p class="section-sub ">
-            주식회사 프리모 로보틱스의 주주총회 관련 공식 공지사항입니다.
-          </p>
+          <p class="section-sub ">주식회사 프리모 로보틱스의 공지사항입니다.</p>
         </div>
         <Dialog.Root
           open={showAdminDialog()}
