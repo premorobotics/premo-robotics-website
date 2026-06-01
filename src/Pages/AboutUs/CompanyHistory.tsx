@@ -27,8 +27,8 @@ export function CompanyHistory() {
         {
           month: "Mar",
           tag: "회사",
-          title: "무빙 마그넷캐리어 특허 출원",
-          desc: "무빙 마그넷캐리어를 이용한 물품 이송 및 이송 시스템 특허 출원",
+          title: "무빙 마그넷캐리어 특허 등록",
+          desc: "무빙 마그넷캐리어를 이용한 물품 이송 및 이송 시스템 특허 등록",
           highlight: true,
         },
       ],
