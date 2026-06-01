@@ -4,10 +4,12 @@ export function CoreTechnology() {
   return (
     <section id="core-tech">
       <h2 class="section-title">핵심 기술</h2>
-      <p class="section-sub">
+      <p>
         10년 이상의 연구개발과 지속적인 기술 투자로 독자적인 병렬 컴퓨팅 기반
         모션 제어 기술을 구축하였습니다.
       </p>
+
+      <div></div>
 
       <div class="tech-grid">
         <div class="tech-card">
