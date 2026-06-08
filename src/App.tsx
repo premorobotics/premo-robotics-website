@@ -10,6 +10,7 @@ import { CoreTechnologyPage } from "./Pages/Main/CoreTechnology/CoreTechnologySe
 import ContactPage from "./Pages/ContactPage";
 import NoticeBoardPage from "./Pages/NoticeBoard/NoticeBoardPage";
 import ProductPage from "./Pages/Product/ProductPage";
+import TechnologyPage from "./Pages/Technology/TechnologyPage";
 
 export function App() {
   let root: HTMLDivElement | undefined;
@@ -19,7 +20,7 @@ export function App() {
       () => page(),
       () => {
         if (root) {
-          root?.scrollTo({ top: 0 });
+          root.scrollTo({ top: 0 });
         }
       },
     ),
@@ -50,7 +51,7 @@ export function App() {
           <AboutUsPage />
         </Match>
         <Match when={page() === "technology"}>
-          <CoreTechnologyPage />
+          <TechnologyPage />
         </Match>
         <Match when={page() === "contact"}>
           <ContactPage />

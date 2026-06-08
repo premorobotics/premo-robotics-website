@@ -7,7 +7,6 @@ export function TechnologyPage() {
   return (
     <>
       <CoreTechnology />
-
       <CoreTechnologyPage />
     </>
   );
