@@ -24,7 +24,11 @@ export function NavBar(props: {
 
   return (
     <nav id="navbar">
-      <a class="nav-logo" href="" onClick={() => handleNavigate("main")}>
+      <a
+        class="nav-logo"
+        style={{ cursor: "pointer" }}
+        onClick={() => handleNavigate("main")}
+      >
         <img src={logo} style="width:8rem;" alt="logo" />
       </a>
 
@@ -33,7 +37,10 @@ export function NavBar(props: {
         <For each={pageMeta}>
           {(meta) => (
             <li onClick={() => props?.onNavigate(meta.page)}>
-              <a class={currentPage() === meta.page ? "active" : ""} href="">
+              <a
+                class={currentPage() === meta.page ? "active" : ""}
+                style={{ cursor: "pointer" }}
+              >
                 {meta.label}
               </a>
             </li>
@@ -44,8 +51,7 @@ export function NavBar(props: {
       <a
         onClick={() => props?.onNavigate("contact")}
         class="nav-cta"
-        href=""
-        style={{ "font-weight": "bold" }}
+        style={{ "font-weight": "bold", cursor: "pointer" }}
       >
         Contact Us
       </a>
