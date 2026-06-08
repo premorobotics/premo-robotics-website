@@ -3,7 +3,7 @@ import "@fontsource/pretendard";
 
 import { NavBar } from "./Pages/NavBar";
 import { page, setPage } from "./GlobalState";
-import { Match, Switch } from "solid-js";
+import { Match, on, Switch, createEffect } from "solid-js";
 import MainPage from "./Pages/Main/MainPage";
 import AboutUsPage from "./Pages/AboutUs/AboutUsPage";
 import { CoreTechnologyPage } from "./Pages/Main/CoreTechnology/CoreTechnologySection";
@@ -12,8 +12,22 @@ import NoticeBoardPage from "./Pages/NoticeBoard/NoticeBoardPage";
 import ProductPage from "./Pages/Product/ProductPage";
 
 export function App() {
+  let root: HTMLDivElement | undefined;
+
+  createEffect(
+    on(
+      () => page(),
+      () => {
+        if (root) {
+          root?.scrollTo({ top: 0 });
+        }
+      },
+    ),
+  );
+
   return (
     <div
+      ref={root}
       style={{
         width: "100vw",
         height: `100vh`,
