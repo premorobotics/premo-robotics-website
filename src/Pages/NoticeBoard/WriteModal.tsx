@@ -82,6 +82,15 @@ export function WriteModal(props: {
         <label>📌 상단 고정 (중요 공지)</label>
       </div>
 
+      <label for="attachments">첨부파일:</label>
+      <input
+        onInput={(e) => console.log(e.target.files)}
+        type="file"
+        id="attachments"
+        name="attachments"
+        multiple
+      />
+
       <div class="modal-btn-row">
         <button class="modal-btn-cancel" onClick={() => props.onClose?.()}>
           취소
