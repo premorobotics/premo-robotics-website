@@ -72,15 +72,22 @@ export function NavBar(props: {
         <ul>
           <For each={pageMeta}>
             {(meta) => (
-              <li onClick={() => handleNavigate(meta.page)}>
-                <a class={currentPage() === meta.page ? "active" : ""} href="">
+              <li
+                onClick={() => handleNavigate(meta.page)}
+                style={{ cursor: "pointer" }}
+              >
+                <a class={currentPage() === meta.page ? "active" : ""}>
                   {meta.label}
                 </a>
               </li>
             )}
           </For>
         </ul>
-        <a onClick={() => handleNavigate("contact")} class="mobile-cta" href="">
+        <a
+          onClick={() => handleNavigate("contact")}
+          class="mobile-cta"
+          style={{ cursor: "pointer" }}
+        >
           Contact Us
         </a>
       </div>
