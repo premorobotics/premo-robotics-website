@@ -1,22 +1,19 @@
-import { createSignal, For, Show } from "solid-js";
+import { createSignal, For, onMount, Show } from "solid-js";
 import { PasswordModal } from "./PasswordModal";
 import { Dialog, useDialog } from "@ark-ui/solid";
 import { WriteModal } from "./WriteModal";
 import { ViewModal } from "./ViewModal";
 import { Portal } from "solid-js/web";
-import {
-  setPinTopAnnouncement,
-  pinTopAnnouncment,
-  announcement,
-  setAnnouncement,
-} from "../../GlobalState";
+import { announcement, setAnnouncement } from "../../GlobalState";
+import { fetchNotices, saveNotice } from "../hooks/useNotice";
 
 export type Announcement = {
   num: number;
   title: string;
-  description: string;
+  content: string;
   kind: string;
   date: string;
+  isPinned: boolean;
 };
 
 export function NoticeBoard() {
@@ -29,6 +26,11 @@ export function NoticeBoard() {
 
   const [selectedPage, setSelectedPage] = createSignal<number>(0);
   const [render, setRender] = createSignal<boolean>(true);
+
+  onMount(async () => {
+    const noticeDataBase = await fetchNotices();
+    setAnnouncement(noticeDataBase);
+  });
 
   return (
     <section id="notice">
@@ -78,32 +80,26 @@ export function NoticeBoard() {
                       setShowWriteModal(false);
                       setShowAdminDialog(false);
                     }}
-                    onSubmit={(title, description, date, kind, isPinTop) => {
+                    onSubmit={async (
+                      title,
+                      description,
+                      date,
+                      kind,
+                      isPinTop,
+                    ) => {
                       setRender(false);
+                      const newNotice = {
+                        num: announcement().length + 1,
+                        title: title,
+                        content: description,
+                        date: date,
+                        kind: kind,
+                        isPinned: isPinTop,
+                      };
+                      await saveNotice(newNotice);
+                      const notice = await fetchNotices();
+                      setAnnouncement(notice);
 
-                      if (isPinTop) {
-                        setPinTopAnnouncement((prev) => [
-                          {
-                            num: prev.length + announcement().length + 1,
-                            title: title,
-                            description: description,
-                            date: date,
-                            kind: kind,
-                          },
-                          ...prev,
-                        ]);
-                      } else {
-                        setAnnouncement((prev) => [
-                          {
-                            num: prev.length + pinTopAnnouncment().length + 1,
-                            title: title,
-                            description: description,
-                            date: date,
-                            kind: kind,
-                          },
-                          ...prev,
-                        ]);
-                      }
                       setShowWriteModal(false);
                       setShowAdminDialog(false);
                       setRender(true);
@@ -128,7 +124,7 @@ export function NoticeBoard() {
           </thead>
           <tbody id="notice-tbody">
             <Show
-              when={pinTopAnnouncment().length + announcement().length !== 0}
+              when={announcement().length !== 0}
               fallback={
                 <tr>
                   <td colSpan={4}>
@@ -145,12 +141,31 @@ export function NoticeBoard() {
                   )}
                 >
                   {(itemIndex) => {
-                    if (![...pinTopAnnouncment(), ...announcement()][itemIndex])
+                    if (
+                      ![
+                        ...announcement().filter(
+                          (context) => context.isPinned === true,
+                        ),
+                        ...announcement().filter(
+                          (context) => context.isPinned === false,
+                        ),
+                      ][itemIndex]
+                    )
                       return;
                     else {
-                      const pinTopAnnouncmentLength =
-                        pinTopAnnouncment().length;
+                      const pinTopAnnouncment = announcement().filter(
+                        (context) => context.isPinned === true,
+                      );
+                      const belowAnnouncment = announcement().filter(
+                        (context) => context.isPinned === false,
+                      );
+                      const pinTopAnnouncmentLength = pinTopAnnouncment.length;
                       const viewModalDialog = useDialog();
+
+                      const list: Announcement[] = [
+                        ...pinTopAnnouncment,
+                        ...belowAnnouncment,
+                      ];
 
                       return (
                         <>
@@ -164,40 +179,22 @@ export function NoticeBoard() {
                                 : ""
                             }
                           >
-                            <td>
-                              {
-                                [...pinTopAnnouncment(), ...announcement()][
-                                  itemIndex
-                                ].num
-                              }
-                            </td>
+                            <td>{list[itemIndex].num}</td>
                             <td>
                               <span class="notice-cat-badge">
-                                {
-                                  [...pinTopAnnouncment(), ...announcement()][
-                                    itemIndex
-                                  ].kind
-                                }
+                                {list[itemIndex].kind}
                               </span>
                             </td>
                             <td>
                               <div class="notice-title-cell">
                                 <span class="notice-title-text">
-                                  {
-                                    [...pinTopAnnouncment(), ...announcement()][
-                                      itemIndex
-                                    ].title
-                                  }
+                                  {list[itemIndex].title}
                                 </span>
                               </div>
                             </td>
                             <td>
                               <span class="notice-date">
-                                {
-                                  [...pinTopAnnouncment(), ...announcement()][
-                                    itemIndex
-                                  ].date
-                                }
+                                {list[itemIndex].date}
                               </span>
                             </td>
                           </tr>
@@ -207,30 +204,10 @@ export function NoticeBoard() {
                                 <Dialog.Positioner>
                                   <Dialog.Content style={{ padding: "2rem" }}>
                                     <ViewModal
-                                      title={
-                                        [
-                                          ...pinTopAnnouncment(),
-                                          ...announcement(),
-                                        ][itemIndex].title
-                                      }
-                                      description={
-                                        [
-                                          ...pinTopAnnouncment(),
-                                          ...announcement(),
-                                        ][itemIndex].description
-                                      }
-                                      kind={
-                                        [
-                                          ...pinTopAnnouncment(),
-                                          ...announcement(),
-                                        ][itemIndex].kind
-                                      }
-                                      date={
-                                        [
-                                          ...pinTopAnnouncment(),
-                                          ...announcement(),
-                                        ][itemIndex].date
-                                      }
+                                      title={list[itemIndex].title}
+                                      description={list[itemIndex].content}
+                                      kind={list[itemIndex].kind}
+                                      date={list[itemIndex].date}
                                     />
                                   </Dialog.Content>
                                 </Dialog.Positioner>

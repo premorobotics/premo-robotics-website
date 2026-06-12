@@ -2,8 +2,8 @@ import "./App.css";
 import "@fontsource/pretendard";
 
 import { NavBar } from "./Pages/NavBar";
-import { page, setPage } from "./GlobalState";
-import { Match, on, Switch, createEffect } from "solid-js";
+import { page, setAnnouncement, setPage } from "./GlobalState";
+import { Match, on, Switch, createEffect, onMount } from "solid-js";
 import MainPage from "./Pages/Main/MainPage";
 import AboutUsPage from "./Pages/AboutUs/AboutUsPage";
 import { CoreTechnologyPage } from "./Pages/Main/CoreTechnology/CoreTechnologySection";
@@ -11,9 +11,14 @@ import ContactPage from "./Pages/ContactPage";
 import NoticeBoardPage from "./Pages/NoticeBoard/NoticeBoardPage";
 import ProductPage from "./Pages/Product/ProductPage";
 import TechnologyPage from "./Pages/Technology/TechnologyPage";
+import { fetchNotices } from "./Pages/hooks/useNotice";
 
 export function App() {
   let root: HTMLDivElement | undefined;
+  onMount(async () => {
+    const noticeDataBase = await fetchNotices();
+    setAnnouncement(noticeDataBase);
+  });
 
   createEffect(
     on(
