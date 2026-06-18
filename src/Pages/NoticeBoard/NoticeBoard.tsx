@@ -14,6 +14,8 @@ export type Announcement = {
   kind: string;
   date: string;
   isPinned: boolean;
+  fileName?: string;
+  fileUrl?: string;
 };
 
 export function NoticeBoard() {
@@ -86,9 +88,10 @@ export function NoticeBoard() {
                       date,
                       kind,
                       isPinTop,
+                      file,
                     ) => {
                       setRender(false);
-                      const newNotice = {
+                      const newNotice: Announcement = {
                         num: announcement().length + 1,
                         title: title,
                         content: description,
@@ -96,7 +99,7 @@ export function NoticeBoard() {
                         kind: kind,
                         isPinned: isPinTop,
                       };
-                      await saveNotice(newNotice);
+                      await saveNotice(newNotice, file);
                       const notice = await fetchNotices();
                       setAnnouncement(notice);
 

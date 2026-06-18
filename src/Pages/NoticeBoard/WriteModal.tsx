@@ -9,6 +9,7 @@ export function WriteModal(props: {
     date: string,
     kind: string,
     isPinTop: boolean,
+    file?: File,
   ) => void;
 }) {
   const [title, setTitle] = createSignal<string>("");
@@ -16,6 +17,7 @@ export function WriteModal(props: {
   const [date, setDate] = createSignal<string>("");
   const [kind, setKind] = createSignal<string>("");
   const [isPinTop, setIsPinTop] = createSignal<boolean>(false);
+  const [file, setFile] = createSignal<File | null>(null);
 
   return (
     <div>
@@ -84,7 +86,14 @@ export function WriteModal(props: {
 
       <label for="attachments">첨부파일:</label>
       <input
-        onInput={(e) => console.log(e.target.files)}
+        onInput={(e) => {
+          if (e.target.files) {
+            const newFile = e.target.files[0];
+            setFile(newFile);
+          } else {
+            setFile(null);
+          }
+        }}
         type="file"
         id="attachments"
         name="attachments"
@@ -110,6 +119,7 @@ export function WriteModal(props: {
               date(),
               kind(),
               isPinTop(),
+              file() || undefined,
             );
           }}
         >
