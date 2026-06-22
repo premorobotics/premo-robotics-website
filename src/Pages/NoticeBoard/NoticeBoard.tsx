@@ -211,6 +211,8 @@ export function NoticeBoard() {
                                       description={list[itemIndex].content}
                                       kind={list[itemIndex].kind}
                                       date={list[itemIndex].date}
+                                      fileName={list[itemIndex].fileName}
+                                      fileUrl={list[itemIndex].fileUrl}
                                     />
                                   </Dialog.Content>
                                 </Dialog.Positioner>
