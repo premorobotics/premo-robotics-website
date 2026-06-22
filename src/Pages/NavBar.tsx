@@ -13,6 +13,7 @@ export function NavBar(props: {
     { page: "product", label: "제품" },
     { page: "aboutUs", label: "회사 소개" },
     { page: "noticeBoard", label: "공지사항" },
+    { page: "dataRoom", label: "자료실" },
   ];
 
   const currentPage = () => props.page;
