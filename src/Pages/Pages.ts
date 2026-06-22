@@ -6,4 +6,5 @@ export type Pages =
   | "applications"
   | "aboutUs"
   | "noticeBoard"
-  | "contact";
+  | "contact"
+  | "dataRoom";

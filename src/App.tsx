@@ -12,6 +12,7 @@ import NoticeBoardPage from "./Pages/NoticeBoard/NoticeBoardPage";
 import ProductPage from "./Pages/Product/ProductPage";
 import TechnologyPage from "./Pages/Technology/TechnologyPage";
 import { fetchNotices } from "./Pages/hooks/useNotice";
+import DataRoomPage from "./Pages/DataRoom/DataRoomPage";
 
 export function App() {
   let root: HTMLDivElement | undefined;
@@ -45,7 +46,6 @@ export function App() {
         page={page()}
         onNavigate={(page) => {
           setPage(page);
-          console.log(page);
         }}
       />
       <Switch>
@@ -66,6 +66,9 @@ export function App() {
         </Match>
         <Match when={page() === "product"}>
           <ProductPage />
+        </Match>
+        <Match when={page() === "dataRoom"}>
+          <DataRoomPage />
         </Match>
       </Switch>
       <footer>
