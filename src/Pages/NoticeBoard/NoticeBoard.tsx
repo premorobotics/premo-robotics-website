@@ -1,8 +1,8 @@
 import { createSignal, For, onMount, Show } from "solid-js";
-import { PasswordModal } from "./PasswordModal";
+import { PasswordModal } from "../../Components/PasswordModal";
 import { Dialog, useDialog } from "@ark-ui/solid";
-import { WriteModal } from "./WriteModal";
-import { ViewModal } from "./ViewModal";
+import { WriteModal } from "../../Components/WriteModal";
+import { ViewModal } from "../../Components/ViewModal";
 import { Portal } from "solid-js/web";
 import { announcement, setAnnouncement } from "../../GlobalState";
 import { fetchNotices, saveNotice } from "../hooks/useNotice";
