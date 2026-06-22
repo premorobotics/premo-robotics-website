@@ -28,7 +28,7 @@
     "@fontsource/pretendard": "^5.2.5",
     "@solidjs/router": "^0.16.1",
     "@supabase/supabase-js": "^2.108.2",
-    "@tabler/icons-solidjs": "^3.41.0",
+    "@tabler/icons-solidjs": "^3.44.0",
     "solid-js": "^1.9.5"
   }
 }
