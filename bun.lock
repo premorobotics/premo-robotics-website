@@ -10,7 +10,7 @@
         "@fontsource/pretendard": "^5.2.5",
         "@solidjs/router": "^0.16.1",
         "@supabase/supabase-js": "^2.108.2",
-        "@tabler/icons-solidjs": "^3.41.0",
+        "@tabler/icons-solidjs": "^3.44.0",
         "solid-js": "^1.9.5",
       },
       "devDependencies": {
@@ -243,9 +243,9 @@
 
     "@swc/helpers": ["@swc/helpers@0.5.20", "", { "dependencies": { "tslib": "^2.8.0" } }, "sha512-2egEBHUMasdypIzrprsu8g+OEVd7Vp2MM3a2eVlM/cyFYto0nGz5BX5BTgh/ShZZI9ed+ozEq+Ngt+rgmUs8tw=="],
 
-    "@tabler/icons": ["@tabler/icons@3.41.0", "", {}, "sha512-arlig0nkaC9UGqTZuT1MMZepX29t3Ysx5HSy2UvmR+CZrhlNxZrCM6Z4qYBoaIO+2ICZykttjBCSpf+p/t0H3w=="],
+    "@tabler/icons": ["@tabler/icons@3.44.0", "", {}, "sha512-Wn0AOZG9sg0L+bjfMqq4eNhC6pQjIrk94LvvWYNYkY8KH8wC3YILRzQlrnVJc4FUeMxH/AK97QsYCX35H3LndA=="],
 
-    "@tabler/icons-solidjs": ["@tabler/icons-solidjs@3.41.0", "", { "dependencies": { "@tabler/icons": "3.41.0" }, "peerDependencies": { "solid-js": "^1.4.7" } }, "sha512-NVht4f/OEVOz6lTIGlGP71DmO33zaQiZpHsC65OkvJpisUv8etJYjFJ9eVg+0c5jEecUPBrb4rVBNLDOxAlG5A=="],
+    "@tabler/icons-solidjs": ["@tabler/icons-solidjs@3.44.0", "", { "dependencies": { "@tabler/icons": "3.44.0" }, "peerDependencies": { "solid-js": "^1.4.7" } }, "sha512-oYYTCDebkAZ3c1Q+yqXNfbI/86d05JcVX1ektnCcpGBZpz0+qC2Ktggidqi9Su3H2aTFlGc2EXDewmjU5TCFUA=="],
 
     "@testing-library/dom": ["@testing-library/dom@10.4.0", "", { "dependencies": { "@babel/code-frame": "7.26.2", "@babel/runtime": "7.26.0", "@types/aria-query": "5.0.4", "aria-query": "5.3.0", "chalk": "4.1.2", "dom-accessibility-api": "0.5.16", "lz-string": "1.5.0", "pretty-format": "27.5.1" } }, "sha512-pemlzrSESWbdAloYml3bAJMEfNh1Z7EduzqPKprCH5S341frlpYnUEW0H72dLxa6IsYr+mPno20GiSm+h9dEdQ=="],
 
