@@ -1,4 +1,5 @@
 import { Show } from "solid-js";
+import { IconFile } from "@tabler/icons-solidjs";
 
 export function ViewModal(props: {
   title: string;
@@ -27,40 +28,42 @@ export function ViewModal(props: {
       >
         {props.title}
       </div>
-      <div
-        class="view-body"
-        id="view-body"
-        style={{ "margin-bottom": "1.5rem" }}
-      >
+      <div class="view-body" id="view-body">
         {props.description}
       </div>
       <Show when={props.fileUrl && props.fileName}>
         <a
           href={props.fileUrl}
           download="true"
-          class="view-body"
           onMouseEnter={(e) =>
             (e.currentTarget.style.background = "var(--gray-1)")
           }
           onMouseLeave={(e) => (e.currentTarget.style.background = "#fff")}
           style={{
-            width: "100%",
-            "margin-top": "1rem",
+            width: "fit-content",
+            "margin-top": "0.5rem",
             background: "#fff",
             "text-decoration": "none",
-            padding: "1rem",
             height: "2rem",
+            padding: "1.5rem 1rem 1.5rem 0.5rem",
             transition: "background ease-in-out 0.2s",
+            "align-items": "center",
+            display: "flex",
+            color: "var(--gray-4)",
+            "border-width": "1px",
+            "border-color": "var(--gray-2)",
+            "border-radius": "0.5rem",
+            "border-style": "solid",
           }}
         >
-          <span>{props.fileName}</span>
+          <IconFile />
+          <span style={{ "margin-left": "0.2rem" }}>{props.fileName}</span>
         </a>
       </Show>
       <div class="view-footer">
         <div class="view-date-info" id="view-date-info">
           {props.date}
         </div>
-
         {/*
         <button
           class="view-delete-btn"
