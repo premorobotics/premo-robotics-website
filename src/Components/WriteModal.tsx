@@ -1,7 +1,8 @@
 import { IconX } from "@tabler/icons-solidjs";
-import { createSignal } from "solid-js";
+import { createSignal, For } from "solid-js";
 
 export function WriteModal(props: {
+  kindOptions: string[];
   onClose?: () => void;
   onSubmit?: (
     title: string,
@@ -36,11 +37,11 @@ export function WriteModal(props: {
             value={kind()}
             onChange={(e) => setKind(e.currentTarget.value)}
           >
-            <option value="주주총회">주주총회</option>
-            <option value="임시주주총회">임시주주총회</option>
-            <option value="배당공지">배당공지</option>
-            <option value="공시">공시</option>
-            <option value="기타">기타</option>
+            <For each={props.kindOptions}>
+              {(option) => {
+                return <option value={`${option}`}>{option}</option>;
+              }}
+            </For>
           </select>
         </div>
         <div>

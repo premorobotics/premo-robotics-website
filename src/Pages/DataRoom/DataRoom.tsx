@@ -68,6 +68,7 @@ export function DataRoom() {
                 </Show>
                 <Show when={showWriteModal()}>
                   <WriteModal
+                    kindOptions={["자료"]}
                     onClose={() => {
                       setShowWriteModal(false);
                       setShowAdminDialog(false);
