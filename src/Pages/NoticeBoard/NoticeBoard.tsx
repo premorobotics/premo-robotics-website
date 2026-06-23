@@ -78,6 +78,13 @@ export function NoticeBoard() {
                 </Show>
                 <Show when={showWriteModal()}>
                   <WriteModal
+                    kindOptions={[
+                      "주주총회",
+                      "임시주주총회",
+                      "배당공지",
+                      "공시",
+                      "기타",
+                    ]}
                     onClose={() => {
                       setShowWriteModal(false);
                       setShowAdminDialog(false);
