@@ -23,12 +23,23 @@ export function NavBar(props: {
     setMenuOpen(false);
   };
 
+  const addBackStack = (page: Pages) => {
+    const stateObj = { page: `${page}` };
+    const title = `${page}`;
+    const url = `/${page}`;
+
+    history.pushState(stateObj, title, url);
+  };
+
   return (
     <nav id="navbar">
       <a
         class="nav-logo"
         style={{ cursor: "pointer" }}
-        onClick={() => handleNavigate("main")}
+        onClick={() => {
+          handleNavigate("main");
+          addBackStack("main");
+        }}
       >
         <img src={logo} style="width:8rem;" alt="logo" />
       </a>
@@ -37,7 +48,12 @@ export function NavBar(props: {
       <ul class="nav-links">
         <For each={pageMeta}>
           {(meta) => (
-            <li onClick={() => props?.onNavigate(meta.page)}>
+            <li
+              onClick={() => {
+                props?.onNavigate(meta.page);
+                addBackStack(meta.page);
+              }}
+            >
               <a
                 class={currentPage() === meta.page ? "active" : ""}
                 style={{ cursor: "pointer" }}
@@ -50,7 +66,10 @@ export function NavBar(props: {
       </ul>
 
       <a
-        onClick={() => props?.onNavigate("contact")}
+        onClick={() => {
+          props?.onNavigate("contact");
+          addBackStack("contact");
+        }}
         class="nav-cta"
         style={{ "font-weight": "bold", cursor: "pointer" }}
       >
@@ -74,7 +93,10 @@ export function NavBar(props: {
           <For each={pageMeta}>
             {(meta) => (
               <li
-                onClick={() => handleNavigate(meta.page)}
+                onClick={() => {
+                  handleNavigate(meta.page);
+                  addBackStack(meta.page);
+                }}
                 style={{ cursor: "pointer" }}
               >
                 <a class={currentPage() === meta.page ? "active" : ""}>
@@ -85,7 +107,10 @@ export function NavBar(props: {
           </For>
         </ul>
         <a
-          onClick={() => handleNavigate("contact")}
+          onClick={() => {
+            handleNavigate("contact");
+            addBackStack("contact");
+          }}
           class="mobile-cta"
           style={{ cursor: "pointer" }}
         >

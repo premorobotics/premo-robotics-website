@@ -13,6 +13,7 @@ import ProductPage from "./Pages/Product/ProductPage";
 import TechnologyPage from "./Pages/Technology/TechnologyPage";
 import { fetchNotices } from "./Pages/hooks/useNotice";
 import DataRoomPage from "./Pages/DataRoom/DataRoomPage";
+import { Pages } from "./Pages/Pages";
 
 export function App() {
   let root: HTMLDivElement | undefined;
@@ -31,6 +32,17 @@ export function App() {
       },
     ),
   );
+
+  window.addEventListener("popstate", (event) => {
+    if (event.state && event.state.page) {
+      const page: Pages = event.state.page;
+      if (page.length > 0) {
+        setPage(page);
+      }
+    } else {
+      setPage("main");
+    }
+  });
 
   return (
     <div
