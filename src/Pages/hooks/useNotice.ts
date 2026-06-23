@@ -82,8 +82,6 @@ export async function saveNotice(notice: Announcement, file?: File) {
       }
     }
 
-    console.log("newNotice", newNotice);
-
     const response = await fetch(`${backendServer}/api/notice`, {
       method: "POST",
       headers: {
