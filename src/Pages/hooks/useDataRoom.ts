@@ -1,8 +1,6 @@
 import { Announcement } from "../NoticeBoard/NoticeBoard";
 const backendServer: string = import.meta.env.VITE_BACKEND_SERVER;
-const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON_KEY: string = import.meta.env.VITE_SUPABASE_ANON_KEY;
-import { createClient } from "@supabase/supabase-js";
+import { generateFileDownloadLink } from "./useSupabase";
 
 export async function fetchDataRoom(): Promise<Announcement[]> {
   try {
@@ -44,27 +42,6 @@ export async function fetchDataRoom(): Promise<Announcement[]> {
   } catch (error) {
     return Promise.reject(error);
   }
-}
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-async function generateFileDownloadLink(file: File): Promise<string | null> {
-  const originalName = file.name;
-  const filePath = `dataRoom/${Date.now()}/${originalName}`;
-  const upload = await supabase.storage
-    .from("data-room")
-    .upload(filePath, file);
-
-  if (upload.error) {
-    console.error("업로드 실패:", upload.error.message);
-    return null;
-  }
-
-  const { data: publicUrlData } = supabase.storage
-    .from("data-room")
-    .getPublicUrl(filePath);
-
-  const fileUrl: string = publicUrlData.publicUrl;
-  return fileUrl;
 }
 
 export async function saveDataRoom(notice: Announcement, file?: File) {
