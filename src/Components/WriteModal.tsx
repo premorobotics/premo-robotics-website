@@ -2,6 +2,8 @@ import { IconX } from "@tabler/icons-solidjs";
 import { createSignal, For } from "solid-js";
 
 export function WriteModal(props: {
+  modalTitle: string;
+  modalSub: string;
   kindOptions: string[];
   onClose?: () => void;
   onSubmit?: (
@@ -25,8 +27,8 @@ export function WriteModal(props: {
       <button class="modal-close" onClick={() => props.onClose?.()}>
         <IconX />
       </button>
-      <div class="modal-title">공지사항 등록</div>
-      <p class="modal-sub">주주총회 관련 공식 공지를 작성합니다.</p>
+      <div class="modal-title">{props.modalTitle}</div>
+      <p class="modal-sub">{props.modalSub}</p>
 
       <div class="modal-row" style={{ "margin-bottom": "20px" }}>
         <div>
