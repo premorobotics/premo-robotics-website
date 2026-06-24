@@ -2,7 +2,12 @@ import "./App.css";
 import "@fontsource/pretendard";
 
 import { NavBar } from "./Pages/NavBar";
-import { page, setAnnouncement, setPage } from "./GlobalState";
+import {
+  page,
+  setAnnouncement,
+  setDataRoomContent,
+  setPage,
+} from "./GlobalState";
 import { Match, on, Switch, createEffect, onMount } from "solid-js";
 import MainPage from "./Pages/Main/MainPage";
 import AboutUsPage from "./Pages/AboutUs/AboutUsPage";
@@ -14,12 +19,15 @@ import TechnologyPage from "./Pages/Technology/TechnologyPage";
 import { fetchNotices } from "./Pages/hooks/useNotice";
 import DataRoomPage from "./Pages/DataRoom/DataRoomPage";
 import { Pages } from "./Pages/Pages";
+import { fetchDataRoom } from "./Pages/hooks/useDataRoom";
 
 export function App() {
   let root: HTMLDivElement | undefined;
   onMount(async () => {
     const noticeDataBase = await fetchNotices();
     setAnnouncement(noticeDataBase);
+    const dataRoomDataBase = await fetchDataRoom();
+    setDataRoomContent(dataRoomDataBase);
   });
 
   createEffect(

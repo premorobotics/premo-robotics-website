@@ -238,6 +238,47 @@ export function NoticeBoard() {
           </tbody>
         </table>
       </div>
+      <Show when={announcement().length > 8}>
+        <div class="notice-pagination" id="notice-pagination">
+          <For
+            each={Array.from(
+              {
+                length:
+                  announcement().length % 8 === 0
+                    ? Math.floor(announcement().length / 8)
+                    : Math.floor(announcement().length / 8) + 1,
+              },
+              (_, i) => i,
+            )}
+          >
+            {(pageIndex) => {
+              return (
+                <div
+                  onClick={() => setSelectedPage(pageIndex)}
+                  style={{
+                    cursor: "pointer",
+                    width: "2rem",
+                    height: "2rem",
+                    display: "flex",
+                    "align-items": "center",
+                    "justify-content": "center",
+                    "border-width": "1px",
+                    "border-color": "var(--gray-2)",
+                    "border-radius": "0.5rem",
+                    "border-style": "solid",
+                    background:
+                      selectedPage() === pageIndex
+                        ? "var(--gray-2)"
+                        : "transparent",
+                  }}
+                >
+                  <span>{pageIndex + 1}</span>
+                </div>
+              );
+            }}
+          </For>
+        </div>
+      </Show>
     </section>
   );
 }
