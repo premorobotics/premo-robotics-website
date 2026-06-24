@@ -78,6 +78,8 @@ export function NoticeBoard() {
                 </Show>
                 <Show when={showWriteModal()}>
                   <WriteModal
+                    modalTitle="공지사항 등록"
+                    modalSub="프리모 로보틱스 공식 공지를 작성합니다."
                     kindOptions={[
                       "주주총회",
                       "임시주주총회",
@@ -236,8 +238,6 @@ export function NoticeBoard() {
           </tbody>
         </table>
       </div>
-
-      <div class="notice-pagination" id="notice-pagination"></div>
     </section>
   );
 }

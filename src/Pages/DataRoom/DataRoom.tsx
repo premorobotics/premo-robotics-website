@@ -68,6 +68,8 @@ export function DataRoom() {
                 </Show>
                 <Show when={showWriteModal()}>
                   <WriteModal
+                    modalTitle="자료 등록"
+                    modalSub="프리모 로보틱스 자료를 작성합니다."
                     kindOptions={["자료"]}
                     onClose={() => {
                       setShowWriteModal(false);
