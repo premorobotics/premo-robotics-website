@@ -33,7 +33,7 @@ export function ViewModal(props: {
       </div>
       <Show when={props.fileUrl && props.fileName}>
         <a
-          href={props.fileUrl}
+          href={`${props.fileUrl}?download=${props.fileName}`}
           download="true"
           onMouseEnter={(e) =>
             (e.currentTarget.style.background = "var(--gray-1)")
