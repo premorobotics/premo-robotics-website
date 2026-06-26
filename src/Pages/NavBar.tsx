@@ -1,6 +1,7 @@
 import { For, createSignal } from "solid-js";
 import { Pages } from "./Pages";
 import logo from "../assets/logo.png";
+import { A } from "@solidjs/router";
 
 export function NavBar(props: {
   page: Pages;
@@ -23,26 +24,18 @@ export function NavBar(props: {
     setMenuOpen(false);
   };
 
-  const addBackStack = (page: Pages) => {
-    const stateObj = { page: `${page}` };
-    const title = `${page}`;
-    const url = `/${page}`;
-
-    history.pushState(stateObj, title, url);
-  };
-
   return (
     <nav id="navbar">
-      <a
+      <A
+        href={`/`}
         class="nav-logo"
         style={{ cursor: "pointer" }}
         onClick={() => {
           handleNavigate("main");
-          addBackStack("main");
         }}
       >
         <img src={logo} style="width:8rem;" alt="logo" />
-      </a>
+      </A>
 
       {/* 데스크탑 메뉴 */}
       <ul class="nav-links">
@@ -51,30 +44,30 @@ export function NavBar(props: {
             <li
               onClick={() => {
                 props?.onNavigate(meta.page);
-                addBackStack(meta.page);
               }}
             >
-              <a
+              <A
+                href={`/${meta.page}`}
                 class={currentPage() === meta.page ? "active" : ""}
                 style={{ cursor: "pointer" }}
               >
                 {meta.label}
-              </a>
+              </A>
             </li>
           )}
         </For>
       </ul>
 
-      <a
+      <A
+        href={"/contact"}
         onClick={() => {
           props?.onNavigate("contact");
-          addBackStack("contact");
         }}
         class="nav-cta"
         style={{ "font-weight": "bold", cursor: "pointer" }}
       >
         Contact Us
-      </a>
+      </A>
 
       {/* 햄버거 버튼 (모바일) */}
       <button
@@ -95,27 +88,29 @@ export function NavBar(props: {
               <li
                 onClick={() => {
                   handleNavigate(meta.page);
-                  addBackStack(meta.page);
                 }}
                 style={{ cursor: "pointer" }}
               >
-                <a class={currentPage() === meta.page ? "active" : ""}>
+                <A
+                  href={`/${meta.page}`}
+                  class={currentPage() === meta.page ? "active" : ""}
+                >
                   {meta.label}
-                </a>
+                </A>
               </li>
             )}
           </For>
         </ul>
-        <a
+        <A
+          href={`/contact`}
           onClick={() => {
             handleNavigate("contact");
-            addBackStack("contact");
           }}
           class="mobile-cta"
           style={{ cursor: "pointer" }}
         >
           Contact Us
-        </a>
+        </A>
       </div>
     </nav>
   );
