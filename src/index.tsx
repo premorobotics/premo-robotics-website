@@ -1,5 +1,5 @@
 import { render } from "solid-js/web";
-import { Router, Route } from "@solidjs/router";
+import { Route, HashRouter } from "@solidjs/router";
 import "solid-devtools";
 import "./index.css";
 import App from "./App";
@@ -21,7 +21,7 @@ if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
 
 render(
   () => (
-    <Router root={App}>
+    <HashRouter root={App}>
       <Route path="/" component={MainPage} />
       <Route path="/aboutUs" component={AboutUsPage} />
       <Route path="/technology" component={TechnologyPage} />
@@ -29,7 +29,7 @@ render(
       <Route path="/noticeBoard" component={NoticeBoardPage} />
       <Route path="/product" component={ProductPage} />
       <Route path="/dataRoom" component={DataRoomPage} />
-    </Router>
+    </HashRouter>
   ),
   root!,
 );
