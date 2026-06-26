@@ -8,20 +8,13 @@ import {
   setDataRoomContent,
   setPage,
 } from "./GlobalState";
-import { Match, on, Switch, createEffect, onMount } from "solid-js";
-import MainPage from "./Pages/Main/MainPage";
-import AboutUsPage from "./Pages/AboutUs/AboutUsPage";
-import { CoreTechnologyPage } from "./Pages/Main/CoreTechnology/CoreTechnologySection";
-import ContactPage from "./Pages/ContactPage";
-import NoticeBoardPage from "./Pages/NoticeBoard/NoticeBoardPage";
-import ProductPage from "./Pages/Product/ProductPage";
-import TechnologyPage from "./Pages/Technology/TechnologyPage";
+import { on, createEffect, onMount } from "solid-js";
 import { fetchNotices } from "./Pages/hooks/useNotice";
-import DataRoomPage from "./Pages/DataRoom/DataRoomPage";
 import { Pages } from "./Pages/Pages";
 import { fetchDataRoom } from "./Pages/hooks/useDataRoom";
+import { RouteSectionProps } from "@solidjs/router";
 
-export function App() {
+export function App(props: RouteSectionProps) {
   let root: HTMLDivElement | undefined;
   onMount(async () => {
     const noticeDataBase = await fetchNotices();
@@ -68,29 +61,8 @@ export function App() {
           setPage(page);
         }}
       />
-      <Switch>
-        <Match when={page() === "main"}>
-          <MainPage />
-        </Match>
-        <Match when={page() === "aboutUs"}>
-          <AboutUsPage />
-        </Match>
-        <Match when={page() === "technology"}>
-          <TechnologyPage />
-        </Match>
-        <Match when={page() === "contact"}>
-          <ContactPage />
-        </Match>
-        <Match when={page() === "noticeBoard"}>
-          <NoticeBoardPage />
-        </Match>
-        <Match when={page() === "product"}>
-          <ProductPage />
-        </Match>
-        <Match when={page() === "dataRoom"}>
-          <DataRoomPage />
-        </Match>
-      </Switch>
+      <main>{props.children}</main>
+
       <footer>
         <div class="footer-logo">PREMO ROBOTICS</div>
         <div class="footer-copy">
