@@ -43,85 +43,20 @@ export function NoticeBoard() {
           <div class="divider "></div>
           <p class="section-sub ">주식회사 프리모 로보틱스의 공지사항입니다.</p>
         </div>
-        <Dialog.Root
-          open={showAdminDialog()}
-          onOpenChange={(e) => {
-            setShowAdminDialog(e.open);
-            if (e.open) {
-              if (showWriteModal()) {
-                setShowWriteModal(false);
-              }
-              setShowPasswordModal(true);
-            }
+
+        <button
+          class="admin-btn"
+          onClick={(e) => {
+            e.preventDefault();
+            window.open("https://tourmaline-blancmange-ea8790.netlify.app");
           }}
         >
-          <Dialog.Trigger style={{ "border-width": "0px" }}>
-            <button class="admin-btn ">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              관리자 공지 등록
-            </button>
-          </Dialog.Trigger>
-          <Dialog.Backdrop>
-            <Dialog.Positioner>
-              <Dialog.Content style={{ padding: "2rem" }}>
-                <Show when={showPasswordModal()}>
-                  <PasswordModal
-                    onClose={() => setShowPasswordModal(false)}
-                    onVerify={() => {
-                      setShowPasswordModal(false);
-                      setShowWriteModal(true);
-                    }}
-                  />
-                </Show>
-                <Show when={showWriteModal()}>
-                  <WriteModal
-                    modalTitle="공지사항 등록"
-                    modalSub="프리모 로보틱스 공식 공지를 작성합니다."
-                    kindOptions={[
-                      "주주총회",
-                      "임시주주총회",
-                      "배당공지",
-                      "공시",
-                      "기타",
-                    ]}
-                    onClose={() => {
-                      setShowWriteModal(false);
-                      setShowAdminDialog(false);
-                    }}
-                    onSubmit={async (
-                      title,
-                      description,
-                      date,
-                      kind,
-                      isPinTop,
-                      file,
-                    ) => {
-                      setRender(false);
-                      const newNotice: Announcement = {
-                        num: announcement().length + 1,
-                        title: title,
-                        content: description,
-                        date: date,
-                        kind: kind,
-                        isPinned: isPinTop,
-                      };
-                      await saveNotice(newNotice, file);
-                      const notice = await fetchNotices();
-                      setAnnouncement(notice);
-
-                      setShowWriteModal(false);
-                      setShowAdminDialog(false);
-                      setRender(true);
-                    }}
-                  />
-                </Show>
-              </Dialog.Content>
-            </Dialog.Positioner>
-          </Dialog.Backdrop>
-        </Dialog.Root>
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          관리자 공지 등록
+        </button>
       </div>
 
       <div class="notice-table-wrap ">
