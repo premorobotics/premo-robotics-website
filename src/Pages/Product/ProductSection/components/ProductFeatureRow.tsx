@@ -1,5 +1,5 @@
 import { Component, For } from 'solid-js';
-import type { ProductSection } from '../types';
+import { ProductSection } from '../../../Main/products/types';
 import './ProductFeatureRow.css';
 
 interface Props {
