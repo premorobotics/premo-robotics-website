@@ -1,5 +1,3 @@
-import { TechnologyHistory } from '../Technology/TechnologyHistory';
-
 export function CoreTechnology() {
   return (
     <section id="core-tech">

@@ -46,7 +46,7 @@ export function Solutions() {
                       ? 'solution-item active'
                       : 'solution-item'
                   }
-                  onClick={(e) => {
+                  onClick={() => {
                     setSelectedSolution(index());
                   }}
                 >

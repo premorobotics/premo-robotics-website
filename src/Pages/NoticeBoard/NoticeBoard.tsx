@@ -1,11 +1,9 @@
 import { createSignal, For, onMount, Show } from 'solid-js';
-import { PasswordModal } from '../../Components/PasswordModal';
 import { Dialog, useDialog } from '@ark-ui/solid';
-import { WriteModal } from '../../Components/WriteModal';
 import { ViewModal } from '../../Components/ViewModal';
 import { Portal } from 'solid-js/web';
 import { announcement, setAnnouncement } from '../../GlobalState';
-import { fetchNotices, saveNotice } from '../hooks/useNotice';
+import { fetchNotices } from '../hooks/useNotice';
 
 export type Announcement = {
   num: number;
@@ -19,15 +17,9 @@ export type Announcement = {
 };
 
 export function NoticeBoard() {
-  const [showPasswordModal, setShowPasswordModal] =
-    createSignal<boolean>(false);
-  const [showWriteModal, setShowWriteModal] = createSignal<boolean>(false);
-  const [showAdminDialog, setShowAdminDialog] = createSignal<boolean>(false);
-
   const ITEMS_PER_PAGE = 8;
 
   const [selectedPage, setSelectedPage] = createSignal<number>(0);
-  const [render, setRender] = createSignal<boolean>(true);
 
   onMount(async () => {
     const noticeDataBase = await fetchNotices();
@@ -80,95 +72,91 @@ export function NoticeBoard() {
                 </tr>
               }
             >
-              <Show when={render()}>
-                <For
-                  each={Array.from(
-                    { length: ITEMS_PER_PAGE },
-                    (_, i) => selectedPage() * ITEMS_PER_PAGE + i
-                  )}
-                >
-                  {(itemIndex) => {
-                    if (
-                      ![
-                        ...announcement().filter(
-                          (context) => context.isPinned === true
-                        ),
-                        ...announcement().filter(
-                          (context) => context.isPinned === false
-                        ),
-                      ][itemIndex]
-                    )
-                      return;
-                    else {
-                      const pinTopAnnouncment = announcement().filter(
+              <For
+                each={Array.from(
+                  { length: ITEMS_PER_PAGE },
+                  (_, i) => selectedPage() * ITEMS_PER_PAGE + i
+                )}
+              >
+                {(itemIndex) => {
+                  if (
+                    ![
+                      ...announcement().filter(
                         (context) => context.isPinned === true
-                      );
-                      const belowAnnouncment = announcement().filter(
+                      ),
+                      ...announcement().filter(
                         (context) => context.isPinned === false
-                      );
-                      const pinTopAnnouncmentLength = pinTopAnnouncment.length;
-                      const viewModalDialog = useDialog();
+                      ),
+                    ][itemIndex]
+                  )
+                    return;
+                  else {
+                    const pinTopAnnouncment = announcement().filter(
+                      (context) => context.isPinned === true
+                    );
+                    const belowAnnouncment = announcement().filter(
+                      (context) => context.isPinned === false
+                    );
+                    const pinTopAnnouncmentLength = pinTopAnnouncment.length;
+                    const viewModalDialog = useDialog();
 
-                      const list: Announcement[] = [
-                        ...pinTopAnnouncment,
-                        ...belowAnnouncment,
-                      ];
+                    const list: Announcement[] = [
+                      ...pinTopAnnouncment,
+                      ...belowAnnouncment,
+                    ];
 
-                      return (
-                        <>
-                          <tr
-                            onClick={() => {
-                              viewModalDialog().setOpen(true);
-                            }}
-                            class={
-                              itemIndex < pinTopAnnouncmentLength
-                                ? 'pinned'
-                                : ''
-                            }
-                          >
-                            <td>{list[itemIndex].num}</td>
-                            <td>
-                              <span class="notice-cat-badge">
-                                {list[itemIndex].kind}
+                    return (
+                      <>
+                        <tr
+                          onClick={() => {
+                            viewModalDialog().setOpen(true);
+                          }}
+                          class={
+                            itemIndex < pinTopAnnouncmentLength ? 'pinned' : ''
+                          }
+                        >
+                          <td>{list[itemIndex].num}</td>
+                          <td>
+                            <span class="notice-cat-badge">
+                              {list[itemIndex].kind}
+                            </span>
+                          </td>
+                          <td>
+                            <div class="notice-title-cell">
+                              <span class="notice-title-text">
+                                {list[itemIndex].title}
                               </span>
-                            </td>
-                            <td>
-                              <div class="notice-title-cell">
-                                <span class="notice-title-text">
-                                  {list[itemIndex].title}
-                                </span>
-                              </div>
-                            </td>
-                            <td>
-                              <span class="notice-date">
-                                {list[itemIndex].date}
-                              </span>
-                            </td>
-                          </tr>
-                          <Dialog.RootProvider value={viewModalDialog}>
-                            <Portal>
-                              <Dialog.Backdrop>
-                                <Dialog.Positioner>
-                                  <Dialog.Content style={{ padding: '2rem' }}>
-                                    <ViewModal
-                                      title={list[itemIndex].title}
-                                      description={list[itemIndex].content}
-                                      kind={list[itemIndex].kind}
-                                      date={list[itemIndex].date}
-                                      fileName={list[itemIndex].fileName}
-                                      fileUrl={list[itemIndex].fileUrl}
-                                    />
-                                  </Dialog.Content>
-                                </Dialog.Positioner>
-                              </Dialog.Backdrop>
-                            </Portal>
-                          </Dialog.RootProvider>
-                        </>
-                      );
-                    }
-                  }}
-                </For>
-              </Show>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="notice-date">
+                              {list[itemIndex].date}
+                            </span>
+                          </td>
+                        </tr>
+                        <Dialog.RootProvider value={viewModalDialog}>
+                          <Portal>
+                            <Dialog.Backdrop>
+                              <Dialog.Positioner>
+                                <Dialog.Content style={{ padding: '2rem' }}>
+                                  <ViewModal
+                                    title={list[itemIndex].title}
+                                    description={list[itemIndex].content}
+                                    kind={list[itemIndex].kind}
+                                    date={list[itemIndex].date}
+                                    fileName={list[itemIndex].fileName}
+                                    fileUrl={list[itemIndex].fileUrl}
+                                  />
+                                </Dialog.Content>
+                              </Dialog.Positioner>
+                            </Dialog.Backdrop>
+                          </Portal>
+                        </Dialog.RootProvider>
+                      </>
+                    );
+                  }
+                }}
+              </For>
             </Show>
           </tbody>
         </table>
