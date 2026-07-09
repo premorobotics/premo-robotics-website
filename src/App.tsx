@@ -1,18 +1,18 @@
-import "./App.css";
-import "@fontsource/pretendard";
+import './App.css';
+import '@fontsource/pretendard';
 
-import { NavBar } from "./Pages/NavBar";
+import { NavBar } from './Pages/NavBar';
 import {
   page,
   setAnnouncement,
   setDataRoomContent,
   setPage,
-} from "./GlobalState";
-import { on, createEffect, onMount } from "solid-js";
-import { fetchNotices } from "./Pages/hooks/useNotice";
-import { Pages } from "./Pages/Pages";
-import { fetchDataRoom } from "./Pages/hooks/useDataRoom";
-import { RouteSectionProps } from "@solidjs/router";
+} from './GlobalState';
+import { on, createEffect, onMount } from 'solid-js';
+import { fetchNotices } from './Pages/hooks/useNotice';
+import { Pages } from './Pages/Pages';
+import { fetchDataRoom } from './Pages/hooks/useDataRoom';
+import { RouteSectionProps } from '@solidjs/router';
 
 export function App(props: RouteSectionProps) {
   let root: HTMLDivElement | undefined;
@@ -30,18 +30,18 @@ export function App(props: RouteSectionProps) {
         if (root) {
           root.scrollTo({ top: 0 });
         }
-      },
-    ),
+      }
+    )
   );
 
-  window.addEventListener("popstate", (event) => {
+  window.addEventListener('popstate', (event) => {
     if (event.state && event.state.page) {
       const page: Pages = event.state.page;
       if (page.length > 0) {
         setPage(page);
       }
     } else {
-      setPage("main");
+      setPage('main');
     }
   });
 
@@ -49,10 +49,10 @@ export function App(props: RouteSectionProps) {
     <div
       ref={root}
       style={{
-        width: "100vw",
+        width: '100vw',
         height: `100vh`,
-        position: "fixed",
-        "overflow-y": "auto",
+        position: 'fixed',
+        'overflow-y': 'auto',
       }}
     >
       <NavBar

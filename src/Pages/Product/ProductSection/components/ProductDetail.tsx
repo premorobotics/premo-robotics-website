@@ -1,6 +1,6 @@
-import { Component, createSignal, For, Show } from "solid-js";
-import type { Product } from "../types";
-import "./ProductDetail.css";
+import { Component, createSignal, For, Show } from 'solid-js';
+import type { Product } from '../types';
+import './ProductDetail.css';
 
 interface Props {
   product: Product;
@@ -27,7 +27,7 @@ const ProductDetail: Component<Props> = (props) => {
               onClick={() => setDrawingOpen(true)}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" && setDrawingOpen(true)}
+              onKeyDown={(e) => e.key === 'Enter' && setDrawingOpen(true)}
               aria-label={`${p.name} 도면 크게 보기`}
             >
               <img src={p.drawingImg} alt={`${p.name} 도면`} />

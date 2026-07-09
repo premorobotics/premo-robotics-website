@@ -1,28 +1,28 @@
-import { For, onMount } from "solid-js";
-import "./VideoGallary.css";
+import { For, onMount } from 'solid-js';
+import './VideoGallary.css';
 
 export function VideoGallary() {
   function playVideo(idx: number, videoId: string): void {
     const overlay = document.getElementById(
-      `overlay${idx}`,
+      `overlay${idx}`
     ) as HTMLElement | null;
     const iframe = document.getElementById(
-      `iframe${idx}`,
+      `iframe${idx}`
     ) as HTMLIFrameElement | null;
 
     if (iframe && overlay) {
       iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1`;
-      iframe.style.display = "block";
-      overlay.classList.add("hidden");
+      iframe.style.display = 'block';
+      overlay.classList.add('hidden');
     }
   }
 
-  const VIDEO_ID_1 = "hCDcgLwPNxM";
-  const VIDEO_ID_2 = "9gF9RIiH_mY";
-  const VIDEO_ID_3 = "CshP1-oaqYI";
-  const VIDEO_ID_4 = "2oH-0V1KbOE";
-  const VIDEO_ID_5 = "1-1aK4NDvlc";
-  const VIDEO_ID_6 = "kqyvhHG2_pw";
+  const VIDEO_ID_1 = 'hCDcgLwPNxM';
+  const VIDEO_ID_2 = '9gF9RIiH_mY';
+  const VIDEO_ID_3 = 'CshP1-oaqYI';
+  const VIDEO_ID_4 = '2oH-0V1KbOE';
+  const VIDEO_ID_5 = '1-1aK4NDvlc';
+  const VIDEO_ID_6 = 'kqyvhHG2_pw';
 
   onMount(() => {
     playVideo(0, VIDEO_ID_1);
@@ -40,43 +40,43 @@ export function VideoGallary() {
     videoId: string;
   }[] = [
     {
-      tag: "현장 적용",
-      title: "국책 과제 LMS 멀티축 제어 수행 완",
+      tag: '현장 적용',
+      title: '국책 과제 LMS 멀티축 제어 수행 완',
       description:
-        "미쯔비시 PLC 1세트 CC-LINK V2 제어 구성 \n 단일 PLC 모션108축 제어 / 이송 무버 104개 가동 영상 (LMS 기준 기존 92축 최다 제어 기록 / 경신 108축) \n 속도 1.2M/s / 3M/s 가능",
+        '미쯔비시 PLC 1세트 CC-LINK V2 제어 구성 \n 단일 PLC 모션108축 제어 / 이송 무버 104개 가동 영상 (LMS 기준 기존 92축 최다 제어 기록 / 경신 108축) \n 속도 1.2M/s / 3M/s 가능',
       videoId: VIDEO_ID_1,
     },
     {
-      tag: "현장 적용",
-      title: " 피엠에프 물류 시스템 (로보월드 2024, 전시회) 동영상",
+      tag: '현장 적용',
+      title: ' 피엠에프 물류 시스템 (로보월드 2024, 전시회) 동영상',
       description:
-        "전체 물류 시스템은 PLC 하나로 구성, 모션 및 물류 전체를 구동할 수 있도록 하였습니다. 물류의 반입과 반출구를 자유롭게 구성할 수 있으며, 모든 모션은 케이블 없는 마그넷 캐리어를 이용하였습니다템",
+        '전체 물류 시스템은 PLC 하나로 구성, 모션 및 물류 전체를 구동할 수 있도록 하였습니다. 물류의 반입과 반출구를 자유롭게 구성할 수 있으며, 모든 모션은 케이블 없는 마그넷 캐리어를 이용하였습니다템',
       videoId: VIDEO_ID_2,
     },
     {
-      tag: "제품 소개",
-      title: "Battery Line RockWell 연동 제어 영상",
+      tag: '제품 소개',
+      title: 'Battery Line RockWell 연동 제어 영상',
       description:
-        " 좌측 PMF LMS / 우측 RockWell LMS 연동 제어\n 자사 제어기로 RockWell LMS 모듈 제어 영상",
+        ' 좌측 PMF LMS / 우측 RockWell LMS 연동 제어\n 자사 제어기로 RockWell LMS 모듈 제어 영상',
       videoId: VIDEO_ID_3,
     },
     {
-      tag: "제품 소개",
-      title: " 무빙 마그넷 캐리어 그룹 이동 기능 및 초소형 이송 시스템",
+      tag: '제품 소개',
+      title: ' 무빙 마그넷 캐리어 그룹 이동 기능 및 초소형 이송 시스템',
       description:
-        "국내 유일한 동기식 그룹 이동을 지원 \n 5키로 이하의 제품 에 적합한 소형 이송 시스템 동영상, 이송 무버는 54mm 폭으로 구성됨\n개별 캐리어가 그룹으로 묶여서, 일정 간격으로 자유롭게 이동하는 기능을 선택하여 사용",
+        '국내 유일한 동기식 그룹 이동을 지원 \n 5키로 이하의 제품 에 적합한 소형 이송 시스템 동영상, 이송 무버는 54mm 폭으로 구성됨\n개별 캐리어가 그룹으로 묶여서, 일정 간격으로 자유롭게 이동하는 기능을 선택하여 사용',
       videoId: VIDEO_ID_4,
     },
     {
-      tag: "제품소개",
-      title: "PMXT-XTS 제어기 데모 동영상",
-      description: "하이비젼시스템 데모장비 테스트 동영상",
+      tag: '제품소개',
+      title: 'PMXT-XTS 제어기 데모 동영상',
+      description: '하이비젼시스템 데모장비 테스트 동영상',
       videoId: VIDEO_ID_5,
     },
     {
-      tag: "제품소개",
-      title: " Video ScaleLess Linear Dual Synchronous Driving",
-      description: "",
+      tag: '제품소개',
+      title: ' Video ScaleLess Linear Dual Synchronous Driving',
+      description: '',
       videoId: VIDEO_ID_6,
     },
   ];
@@ -93,7 +93,7 @@ export function VideoGallary() {
       <div class="video-grid">
         <For each={videoMeta}>
           {(meta, index) => {
-            const splitDecription = meta.description.split("\n");
+            const splitDecription = meta.description.split('\n');
             return (
               <div class="video-card" id={`card${index() + 1}`}>
                 <div class="thumb-wrap">

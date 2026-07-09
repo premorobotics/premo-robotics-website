@@ -1,66 +1,66 @@
 /* src/components/Applications.module.css */
 
 .appHeader {
-    max-width: 600px;
-    margin-bottom: 72px;
+  max-width: 600px;
+  margin-bottom: 72px;
 }
 
 .appGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .appCard {
-    overflow: hidden;
-    border-radius: 2px;
-    background: var(--gray-1);
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--gray-1);
 }
 
 .appImg {
-    width: 100%;
-    aspect-ratio: 1;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--gray-2);
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-2);
 }
 
 .appImg img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 16px;
-    transition: transform 0.4s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 16px;
+  transition: transform 0.4s ease;
 }
 
 .appCard:hover .appImg img {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 .appCardBody {
-    padding: 24px;
+  padding: 24px;
 }
 
 .appCardBody h4 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--black);
-    margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 8px;
 }
 
 .appCardBody p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--gray-3);
-    font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--gray-3);
+  font-weight: 300;
 }
 
 @media (max-width: 900px) {
-    .appGrid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        font-size: 16px;
-    }
+  .appGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    font-size: 16px;
+  }
 }

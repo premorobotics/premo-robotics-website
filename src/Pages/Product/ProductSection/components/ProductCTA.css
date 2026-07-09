@@ -11,7 +11,7 @@
 }
 
 .prod-cta::before {
-  content: "";
+  content: '';
   position: absolute;
   left: -80px;
   top: 50%;
@@ -19,7 +19,11 @@
   width: 400px;
   height: 400px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 87, 255, 0.1) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(0, 87, 255, 0.1) 0%,
+    transparent 70%
+  );
   pointer-events: none;
 }
 
@@ -64,7 +68,9 @@
   padding: 12px 26px;
   border-radius: 100px;
   text-decoration: none;
-  transition: background 0.2s, transform 0.15s;
+  transition:
+    background 0.2s,
+    transform 0.15s;
   white-space: nowrap;
 }
 
@@ -89,7 +95,9 @@
   white-space: nowrap;
 }
 
-.btn-w:hover { background: rgba(255, 255, 255, 0.14); }
+.btn-w:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
 
 /* ── 태블릿 ── */
 @media (max-width: 1024px) {

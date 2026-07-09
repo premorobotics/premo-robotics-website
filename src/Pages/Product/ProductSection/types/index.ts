@@ -16,7 +16,7 @@ export interface Product {
   drawingImg: string;
   drawingFile: string;
   drawingLabel: string;
-  variant: "light" | "dark" | "gray";
+  variant: 'light' | 'dark' | 'gray';
 }
 
 export interface GalleryItem {

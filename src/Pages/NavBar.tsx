@@ -1,7 +1,7 @@
-import { For, createSignal } from "solid-js";
-import { Pages } from "./Pages";
-import logo from "../assets/logo.png";
-import { A } from "@solidjs/router";
+import { For, createSignal } from 'solid-js';
+import { Pages } from './Pages';
+import logo from '../assets/logo.png';
+import { A } from '@solidjs/router';
 
 export function NavBar(props: {
   page: Pages;
@@ -10,11 +10,11 @@ export function NavBar(props: {
   const [menuOpen, setMenuOpen] = createSignal(false);
 
   const pageMeta: { page: Pages; label: string }[] = [
-    { page: "technology", label: "핵심 기술" },
-    { page: "product", label: "제품" },
-    { page: "aboutUs", label: "회사 소개" },
-    { page: "noticeBoard", label: "공지사항" },
-    { page: "dataRoom", label: "자료실" },
+    { page: 'technology', label: '핵심 기술' },
+    { page: 'product', label: '제품' },
+    { page: 'aboutUs', label: '회사 소개' },
+    { page: 'noticeBoard', label: '공지사항' },
+    { page: 'dataRoom', label: '자료실' },
   ];
 
   const currentPage = () => props.page;
@@ -29,9 +29,9 @@ export function NavBar(props: {
       <A
         href={`/`}
         class="nav-logo"
-        style={{ cursor: "pointer" }}
+        style={{ cursor: 'pointer' }}
         onClick={() => {
-          handleNavigate("main");
+          handleNavigate('main');
         }}
       >
         <img src={logo} style="width:8rem;" alt="logo" />
@@ -48,8 +48,8 @@ export function NavBar(props: {
             >
               <A
                 href={`/${meta.page}`}
-                class={currentPage() === meta.page ? "active" : ""}
-                style={{ cursor: "pointer" }}
+                class={currentPage() === meta.page ? 'active' : ''}
+                style={{ cursor: 'pointer' }}
               >
                 {meta.label}
               </A>
@@ -59,19 +59,19 @@ export function NavBar(props: {
       </ul>
 
       <A
-        href={"/contact"}
+        href={'/contact'}
         onClick={() => {
-          props?.onNavigate("contact");
+          props?.onNavigate('contact');
         }}
         class="nav-cta"
-        style={{ "font-weight": "bold", cursor: "pointer" }}
+        style={{ 'font-weight': 'bold', cursor: 'pointer' }}
       >
         Contact Us
       </A>
 
       {/* 햄버거 버튼 (모바일) */}
       <button
-        class={`hamburger-btn${menuOpen() ? " open" : ""}`}
+        class={`hamburger-btn${menuOpen() ? ' open' : ''}`}
         onClick={() => setMenuOpen((v) => !v)}
         aria-label="메뉴 열기"
       >
@@ -81,7 +81,7 @@ export function NavBar(props: {
       </button>
 
       {/* 모바일 드롭다운 메뉴 */}
-      <div class={`mobile-menu${menuOpen() ? " open" : ""}`}>
+      <div class={`mobile-menu${menuOpen() ? ' open' : ''}`}>
         <ul>
           <For each={pageMeta}>
             {(meta) => (
@@ -89,11 +89,11 @@ export function NavBar(props: {
                 onClick={() => {
                   handleNavigate(meta.page);
                 }}
-                style={{ cursor: "pointer" }}
+                style={{ cursor: 'pointer' }}
               >
                 <A
                   href={`/${meta.page}`}
-                  class={currentPage() === meta.page ? "active" : ""}
+                  class={currentPage() === meta.page ? 'active' : ''}
                 >
                   {meta.label}
                 </A>
@@ -104,10 +104,10 @@ export function NavBar(props: {
         <A
           href={`/contact`}
           onClick={() => {
-            handleNavigate("contact");
+            handleNavigate('contact');
           }}
           class="mobile-cta"
-          style={{ cursor: "pointer" }}
+          style={{ cursor: 'pointer' }}
         >
           Contact Us
         </A>

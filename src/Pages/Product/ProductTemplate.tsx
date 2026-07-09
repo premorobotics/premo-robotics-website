@@ -1,4 +1,4 @@
-import "./ProductTemplate.css";
+import './ProductTemplate.css';
 export function ProductTemplate() {
   return (
     <>

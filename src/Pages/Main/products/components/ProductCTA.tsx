@@ -1,6 +1,6 @@
-import { Component } from "solid-js";
-import "./ProductCTA.css";
-import { setPage } from "../../../../GlobalState";
+import { Component } from 'solid-js';
+import './ProductCTA.css';
+import { setPage } from '../../../../GlobalState';
 
 const ProductCTA: Component = () => (
   <div class="prod-cta">
@@ -12,8 +12,8 @@ const ProductCTA: Component = () => (
     </div>
     <div class="prod-cta-btns">
       <a
-        style={{ cursor: "pointer" }}
-        onClick={() => setPage("contact")}
+        style={{ cursor: 'pointer' }}
+        onClick={() => setPage('contact')}
         class="btn-p"
       >
         문의하기 →

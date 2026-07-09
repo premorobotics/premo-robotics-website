@@ -1,4 +1,4 @@
-import "./ProductExplanation.css";
+import './ProductExplanation.css';
 
 export function ProductExplanation() {
   return (

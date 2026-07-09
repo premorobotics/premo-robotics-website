@@ -1,9 +1,9 @@
 // src/components/Applications.tsx
-import { Component, For } from "solid-js";
-import { apps, AppItem } from "../data/content";
-import { IMGS, ImgKey } from "../../assets/images";
-import { useReveal } from "../hooks/useReveal";
-import styles from "./Applications.module.css";
+import { Component, For } from 'solid-js';
+import { apps, AppItem } from '../data/content';
+import { IMGS, ImgKey } from '../../assets/images';
+import { useReveal } from '../hooks/useReveal';
+import styles from './Applications.module.css';
 
 interface AppCardProps {
   item: AppItem;

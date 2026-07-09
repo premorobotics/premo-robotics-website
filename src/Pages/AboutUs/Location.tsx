@@ -1,46 +1,46 @@
-import { onMount, createSignal } from "solid-js";
-import "./Location.css";
+import { onMount, createSignal } from 'solid-js';
+import './Location.css';
 
 export function Location() {
   const [activeOffice, setActiveOffice] = createSignal(0);
 
   const offices = [
     {
-      id: "uiwang",
-      label: "의왕 본사",
-      name: "대영골든밸리",
-      address: "경기도 의왕시 경수대로 257",
-      detail: "대영골든밸리 1006호",
-      postal: "16074",
-      mapImage: "/images/map-uiwang.png",
-      mapAlt: "의왕 사무소 지도 - 경기도 의왕시 경수대로 257",
+      id: 'uiwang',
+      label: '의왕 본사',
+      name: '대영골든밸리',
+      address: '경기도 의왕시 경수대로 257',
+      detail: '대영골든밸리 1006호',
+      postal: '16074',
+      mapImage: '/images/map-uiwang.png',
+      mapAlt: '의왕 사무소 지도 - 경기도 의왕시 경수대로 257',
       kakaoUrl:
-        "https://map.kakao.com/link/map/프리모 로보틱스 의왕,37.3447,126.9687",
+        'https://map.kakao.com/link/map/프리모 로보틱스 의왕,37.3447,126.9687',
       naverUrl:
-        "https://map.naver.com/v5/search/" +
-        encodeURIComponent("경기도 의왕시 경수대로 257 대영골든밸리"),
+        'https://map.naver.com/v5/search/' +
+        encodeURIComponent('경기도 의왕시 경수대로 257 대영골든밸리'),
     },
     {
-      id: "suwon",
-      label: "수원 사무소",
-      name: "델타원지식산업센터",
-      address: "경기도 수원시 권선구 산업로 198",
-      detail: "델타원지식산업센터 832호",
-      postal: "16648",
-      mapImage: "/images/map-suwon.png",
-      mapAlt: "수원 사무소 지도 - 경기도 수원시 권선구 산업로 198",
+      id: 'suwon',
+      label: '수원 사무소',
+      name: '델타원지식산업센터',
+      address: '경기도 수원시 권선구 산업로 198',
+      detail: '델타원지식산업센터 832호',
+      postal: '16648',
+      mapImage: '/images/map-suwon.png',
+      mapAlt: '수원 사무소 지도 - 경기도 수원시 권선구 산업로 198',
       kakaoUrl:
-        "https://map.kakao.com/link/map/프리모 로보틱스 수원,37.2480,127.0000",
+        'https://map.kakao.com/link/map/프리모 로보틱스 수원,37.2480,127.0000',
       naverUrl:
-        "https://map.naver.com/v5/search/" +
+        'https://map.naver.com/v5/search/' +
         encodeURIComponent(
-          "경기도 수원시 권선구 산업로 198 델타원지식산업센터",
+          '경기도 수원시 권선구 산업로 198 델타원지식산업센터'
         ),
     },
   ];
 
-  const TEL = "031-8067-6652";
-  const EMAIL = "premo@premorobo.com";
+  const TEL = '031-8067-6652';
+  const EMAIL = 'premo@premorobo.com';
 
   const office = () => offices[activeOffice()];
 
@@ -57,7 +57,7 @@ export function Location() {
           <div class="office-tabs">
             {offices.map((o, i) => (
               <button
-                class={`office-tab${activeOffice() === i ? " is-active" : ""}`}
+                class={`office-tab${activeOffice() === i ? ' is-active' : ''}`}
                 onClick={() => setActiveOffice(i)}
                 type="button"
               >
@@ -190,7 +190,7 @@ export function Location() {
                 지도 이미지를
                 <br />
                 /images/
-                {office().id === "uiwang" ? "map-uiwang.png" : "map-suwon.png"}
+                {office().id === 'uiwang' ? 'map-uiwang.png' : 'map-suwon.png'}
                 <br />
                 경로에 넣어주세요
               </span>

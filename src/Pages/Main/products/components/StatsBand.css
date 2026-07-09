@@ -12,10 +12,12 @@
   border-right: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.sb-item:last-child { border-right: none; }
+.sb-item:last-child {
+  border-right: none;
+}
 
 .sb-val {
-  font-family: "Space Mono", monospace;
+  font-family: 'Space Mono', monospace;
   font-size: clamp(22px, 3vw, 36px);
   font-weight: 700;
   color: #fff;
@@ -64,7 +66,7 @@
   }
 
   /* 마지막 두 개는 아래 선 없음 */
-  .sb-item:nth-last-child(-n+2) {
+  .sb-item:nth-last-child(-n + 2) {
     border-bottom: none;
   }
 }
@@ -76,7 +78,13 @@
     padding: 36px 20px;
   }
 
-  .sb-val { font-size: 24px; }
-  .sb-val span { font-size: 15px; }
-  .sb-label { font-size: 11px; }
+  .sb-val {
+    font-size: 24px;
+  }
+  .sb-val span {
+    font-size: 15px;
+  }
+  .sb-label {
+    font-size: 11px;
+  }
 }

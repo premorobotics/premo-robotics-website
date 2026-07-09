@@ -1,12 +1,12 @@
-import { Component } from "solid-js";
-import "./ProductIntro.css";
-import { setPage } from "../../../../GlobalState";
+import { Component } from 'solid-js';
+import './ProductIntro.css';
+import { setPage } from '../../../../GlobalState';
 
 const BADGES = [
-  "무빙 마그넷 구동",
-  "±20 μm 반복 정밀도",
-  "최고 3,000 mm/s",
-  "모듈식 자유 확장",
+  '무빙 마그넷 구동',
+  '±20 μm 반복 정밀도',
+  '최고 3,000 mm/s',
+  '모듈식 자유 확장',
 ];
 
 const ProductIntro: Component = () => (
@@ -31,15 +31,15 @@ const ProductIntro: Component = () => (
     </div>
     <div class="intro-ctas">
       <a
-        style={{ cursor: "pointer" }}
-        onClick={() => setPage("product")}
+        style={{ cursor: 'pointer' }}
+        onClick={() => setPage('product')}
         class="btn-p"
       >
         제품 자세히 보기 →
       </a>
       <a
-        style={{ cursor: "pointer" }}
-        onClick={() => setPage("contact")}
+        style={{ cursor: 'pointer' }}
+        onClick={() => setPage('contact')}
         class="btn-g"
       >
         문의하기

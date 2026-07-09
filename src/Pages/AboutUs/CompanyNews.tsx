@@ -1,4 +1,4 @@
-import "./CompanyNews.css";
+import './CompanyNews.css';
 
 export function CompanyNews() {
   return (
@@ -23,13 +23,13 @@ export function CompanyNews() {
             >
               <img
                 style={{
-                  width: "100%",
-                  height: "50%",
-                  "object-fit": "cover",
-                  display: "block",
-                  "object-position": "center",
+                  width: '100%',
+                  height: '50%',
+                  'object-fit': 'cover',
+                  display: 'block',
+                  'object-position': 'center',
                 }}
-                src={"/images/article-image.png"}
+                src={'/images/article-image.png'}
               />
             </div>
           </div>

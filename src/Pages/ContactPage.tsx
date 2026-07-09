@@ -1,4 +1,4 @@
-import { Contact } from "./Main/Contact";
+import { Contact } from './Main/Contact';
 
 export function ContactPage() {
   return (

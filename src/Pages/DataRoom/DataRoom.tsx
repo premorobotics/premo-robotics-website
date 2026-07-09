@@ -1,12 +1,12 @@
-import { createSignal, For, onMount, Show } from "solid-js";
-import { PasswordModal } from "../../Components/PasswordModal";
-import { Dialog, useDialog } from "@ark-ui/solid";
-import { WriteModal } from "../../Components/WriteModal";
-import { ViewModal } from "../../Components/ViewModal";
-import { Portal } from "solid-js/web";
-import { dataRoomContent, setDataRoomContent } from "../../GlobalState";
-import { fetchDataRoom, saveDataRoom } from "../hooks/useDataRoom";
-import { Announcement } from "../NoticeBoard/NoticeBoard";
+import { createSignal, For, onMount, Show } from 'solid-js';
+import { PasswordModal } from '../../Components/PasswordModal';
+import { Dialog, useDialog } from '@ark-ui/solid';
+import { WriteModal } from '../../Components/WriteModal';
+import { ViewModal } from '../../Components/ViewModal';
+import { Portal } from 'solid-js/web';
+import { dataRoomContent, setDataRoomContent } from '../../GlobalState';
+import { fetchDataRoom, saveDataRoom } from '../hooks/useDataRoom';
+import { Announcement } from '../NoticeBoard/NoticeBoard';
 
 export function DataRoom() {
   const [showPasswordModal, setShowPasswordModal] =
@@ -37,7 +37,7 @@ export function DataRoom() {
           class="admin-btn"
           onClick={(e) => {
             e.preventDefault();
-            window.open("https://premorobo-admin.netlify.app");
+            window.open('https://premorobo-admin.netlify.app');
           }}
         >
           <svg viewBox="0 0 24 24">
@@ -73,27 +73,27 @@ export function DataRoom() {
                 <For
                   each={Array.from(
                     { length: ITEMS_PER_PAGE },
-                    (_, i) => selectedPage() * ITEMS_PER_PAGE + i,
+                    (_, i) => selectedPage() * ITEMS_PER_PAGE + i
                   )}
                 >
                   {(itemIndex) => {
                     if (
                       ![
                         ...dataRoomContent().filter(
-                          (context) => context.isPinned === true,
+                          (context) => context.isPinned === true
                         ),
                         ...dataRoomContent().filter(
-                          (context) => context.isPinned === false,
+                          (context) => context.isPinned === false
                         ),
                       ][itemIndex]
                     )
                       return;
                     else {
                       const pinTopAnnouncment = dataRoomContent().filter(
-                        (context) => context.isPinned === true,
+                        (context) => context.isPinned === true
                       );
                       const belowAnnouncment = dataRoomContent().filter(
-                        (context) => context.isPinned === false,
+                        (context) => context.isPinned === false
                       );
                       const pinTopAnnouncmentLength = pinTopAnnouncment.length;
                       const viewModalDialog = useDialog();
@@ -111,8 +111,8 @@ export function DataRoom() {
                             }}
                             class={
                               itemIndex < pinTopAnnouncmentLength
-                                ? "pinned"
-                                : ""
+                                ? 'pinned'
+                                : ''
                             }
                           >
                             <td>{list[itemIndex].num}</td>
@@ -138,7 +138,7 @@ export function DataRoom() {
                             <Portal>
                               <Dialog.Backdrop>
                                 <Dialog.Positioner>
-                                  <Dialog.Content style={{ padding: "2rem" }}>
+                                  <Dialog.Content style={{ padding: '2rem' }}>
                                     <ViewModal
                                       title={list[itemIndex].title}
                                       description={list[itemIndex].content}
@@ -173,7 +173,7 @@ export function DataRoom() {
                     ? Math.floor(dataRoomContent().length / 8)
                     : Math.floor(dataRoomContent().length / 8) + 1,
               },
-              (_, i) => i,
+              (_, i) => i
             )}
           >
             {(pageIndex) => {
@@ -181,20 +181,20 @@ export function DataRoom() {
                 <div
                   onClick={() => setSelectedPage(pageIndex)}
                   style={{
-                    cursor: "pointer",
-                    width: "2rem",
-                    height: "2rem",
-                    display: "flex",
-                    "align-items": "center",
-                    "justify-content": "center",
-                    "border-width": "1px",
-                    "border-color": "var(--gray-2)",
-                    "border-radius": "0.5rem",
-                    "border-style": "solid",
+                    cursor: 'pointer',
+                    width: '2rem',
+                    height: '2rem',
+                    display: 'flex',
+                    'align-items': 'center',
+                    'justify-content': 'center',
+                    'border-width': '1px',
+                    'border-color': 'var(--gray-2)',
+                    'border-radius': '0.5rem',
+                    'border-style': 'solid',
                     background:
                       selectedPage() === pageIndex
-                        ? "var(--gray-2)"
-                        : "transparent",
+                        ? 'var(--gray-2)'
+                        : 'transparent',
                   }}
                 >
                   <span>{pageIndex + 1}</span>

@@ -1,5 +1,5 @@
-import { SolutionExplanation } from "./SolutionExplanation";
-import { Solutions } from "./Solutions";
+import { SolutionExplanation } from './SolutionExplanation';
+import { Solutions } from './Solutions';
 
 export function SolutionPage() {
   return (

@@ -20,7 +20,7 @@ export function Hero() {
         <p class="hero-desc">
           프리모 로보틱스는 정밀 이송 기술로 모든 공정을 완벽하게 제어하며
           <br />
-          글로벌 이송 시스템의 패러다임을 혁신합니다{" "}
+          글로벌 이송 시스템의 패러다임을 혁신합니다{' '}
         </p>
         <div class="hero-btns">
           <a class="btn-primary" href="#core-tech">

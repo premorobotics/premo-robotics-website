@@ -1,9 +1,9 @@
 // src/components/Specs.tsx
-import { Component, For } from "solid-js";
-import { specTables, SpecTable as SpecTableType } from "../data/content";
-import { IMGS } from "../../assets/images";
-import { useReveal } from "../hooks/useReveal";
-import styles from "./Specs.module.css";
+import { Component, For } from 'solid-js';
+import { specTables, SpecTable as SpecTableType } from '../data/content';
+import { IMGS } from '../../assets/images';
+import { useReveal } from '../hooks/useReveal';
+import styles from './Specs.module.css';
 
 interface SpecTableProps {
   data: SpecTableType;
@@ -41,14 +41,14 @@ const Specs: Component = () => {
   return (
     <section class={styles.specsSection} id="specs">
       <div ref={headerRef} class="reveal">
-        <p class="section-label" style={{ color: "var(--blue-light)" }}>
+        <p class="section-label" style={{ color: 'var(--blue-light)' }}>
           Technical Specifications
         </p>
-        <h2 class="section-title" style={{ color: "var(--white)" }}>
+        <h2 class="section-title" style={{ color: 'var(--white)' }}>
           제품 사양
         </h2>
         <div class="divider" />
-        <p class="section-sub" style={{ color: "rgba(255,255,255,0.4)" }}>
+        <p class="section-sub" style={{ color: 'rgba(255,255,255,0.4)' }}>
           PMMS 시리즈의 상세 기술 사양을 확인하세요.
         </p>
       </div>

@@ -1,5 +1,5 @@
-import { Show } from "solid-js";
-import { IconFile } from "@tabler/icons-solidjs";
+import { Show } from 'solid-js';
+import { IconFile } from '@tabler/icons-solidjs';
 
 export function ViewModal(props: {
   title: string;
@@ -23,7 +23,7 @@ export function ViewModal(props: {
         class="modal-title"
         id="view-title"
         style={{
-          "margin-bottom": "16px",
+          'margin-bottom': '16px',
         }}
       >
         {props.title}
@@ -36,28 +36,28 @@ export function ViewModal(props: {
           href={`${props.fileUrl}?download=${props.fileName}`}
           download="true"
           onMouseEnter={(e) =>
-            (e.currentTarget.style.background = "var(--gray-1)")
+            (e.currentTarget.style.background = 'var(--gray-1)')
           }
-          onMouseLeave={(e) => (e.currentTarget.style.background = "#fff")}
+          onMouseLeave={(e) => (e.currentTarget.style.background = '#fff')}
           style={{
-            width: "fit-content",
-            "margin-top": "0.5rem",
-            background: "#fff",
-            "text-decoration": "none",
-            height: "2rem",
-            padding: "1.5rem 1rem 1.5rem 0.5rem",
-            transition: "background ease-in-out 0.2s",
-            "align-items": "center",
-            display: "flex",
-            color: "var(--gray-4)",
-            "border-width": "1px",
-            "border-color": "var(--gray-2)",
-            "border-radius": "0.5rem",
-            "border-style": "solid",
+            width: 'fit-content',
+            'margin-top': '0.5rem',
+            background: '#fff',
+            'text-decoration': 'none',
+            height: '2rem',
+            padding: '1.5rem 1rem 1.5rem 0.5rem',
+            transition: 'background ease-in-out 0.2s',
+            'align-items': 'center',
+            display: 'flex',
+            color: 'var(--gray-4)',
+            'border-width': '1px',
+            'border-color': 'var(--gray-2)',
+            'border-radius': '0.5rem',
+            'border-style': 'solid',
           }}
         >
           <IconFile />
-          <span style={{ "margin-left": "0.2rem" }}>{props.fileName}</span>
+          <span style={{ 'margin-left': '0.2rem' }}>{props.fileName}</span>
         </a>
       </Show>
       <div class="view-footer">

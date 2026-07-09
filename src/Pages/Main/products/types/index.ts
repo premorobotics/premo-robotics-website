@@ -13,7 +13,7 @@ export interface ProductSection {
   img: string;
   imgAlt: string;
   imgStyle?: string;
-  variant: "light" | "dark" | "gray";
+  variant: 'light' | 'dark' | 'gray';
   reverse: boolean;
 }
 
