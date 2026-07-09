@@ -1,12 +1,12 @@
-import { Announcement } from "../NoticeBoard/NoticeBoard";
+import { Announcement } from '../NoticeBoard/NoticeBoard';
 const backendServer: string = import.meta.env.VITE_BACKEND_SERVER;
-import { generateFileDownloadLink } from "./useSupabase";
+import { generateFileDownloadLink } from './useSupabase';
 
 export async function fetchDataRoom(): Promise<Announcement[]> {
   try {
     const response = await fetch(`${backendServer}/api/data_room`);
     if (!response.ok) {
-      return Promise.reject("서버 응답에 문제가 있습니다.");
+      return Promise.reject('서버 응답에 문제가 있습니다.');
     }
 
     const data = await response.json();
@@ -14,24 +14,24 @@ export async function fetchDataRoom(): Promise<Announcement[]> {
       const result: Announcement[] = data.map((row) => {
         return {
           title:
-            "title" in row && typeof row.title === "string" ? row.title : "",
+            'title' in row && typeof row.title === 'string' ? row.title : '',
           content:
-            "content" in row && typeof row.content === "string"
+            'content' in row && typeof row.content === 'string'
               ? row.content
-              : "",
-          date: "date" in row && typeof row.date === "string" ? row.date : "",
-          num: "num" in row && typeof row.num === "number" ? row.num : NaN,
-          kind: "kind" in row && typeof row.kind === "string" ? row.kind : "",
+              : '',
+          date: 'date' in row && typeof row.date === 'string' ? row.date : '',
+          num: 'num' in row && typeof row.num === 'number' ? row.num : NaN,
+          kind: 'kind' in row && typeof row.kind === 'string' ? row.kind : '',
           isPinned:
-            "isPinned" in row && typeof row.isPinned === "number"
+            'isPinned' in row && typeof row.isPinned === 'number'
               ? row.isPinned === 1
               : false,
           fileName:
-            "fileName" in row && typeof row.fileName === "string"
+            'fileName' in row && typeof row.fileName === 'string'
               ? row.fileName
               : undefined,
           fileUrl:
-            "fileUrl" in row && typeof row.fileUrl === "string"
+            'fileUrl' in row && typeof row.fileUrl === 'string'
               ? row.fileUrl
               : undefined,
         };
@@ -50,7 +50,7 @@ export async function saveDataRoom(notice: Announcement, file?: File) {
     if (file) {
       const originalName = file.name;
       const downloadLink = await generateFileDownloadLink(file);
-      if (typeof downloadLink === "string" && originalName.length > 0) {
+      if (typeof downloadLink === 'string' && originalName.length > 0) {
         newNotice = {
           ...newNotice,
           fileName: originalName,
@@ -60,9 +60,9 @@ export async function saveDataRoom(notice: Announcement, file?: File) {
     }
 
     const response = await fetch(`${backendServer}/api/data_room`, {
-      method: "POST",
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify(newNotice),
     });
@@ -70,11 +70,11 @@ export async function saveDataRoom(notice: Announcement, file?: File) {
     const result = await response.json();
 
     if (result.success) {
-      alert("성공적으로 저장되었습니다!");
+      alert('성공적으로 저장되었습니다!');
     } else {
-      alert("저장 실패: " + result.error);
+      alert('저장 실패: ' + result.error);
     }
   } catch (error) {
-    console.error("통신 에러:", error);
+    console.error('통신 에러:', error);
   }
 }

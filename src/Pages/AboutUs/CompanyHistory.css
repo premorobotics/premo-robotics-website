@@ -1,149 +1,149 @@
 /* ── Timeline ── */
 .timeline {
-    position: relative;
-    margin-top: 64px;
-    padding-left: 0;
-    max-width: 80rem;
+  position: relative;
+  margin-top: 64px;
+  padding-left: 0;
+  max-width: 80rem;
 }
 
 /* center spine */
 .timeline::before {
-    content: "";
-    position: absolute;
-    left: 148px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--gray-2);
+  content: '';
+  position: absolute;
+  left: 148px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--gray-2);
 }
 
 .tl-group {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 /* year heading row */
 .tl-year-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 0;
-    position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+  position: relative;
 }
 .tl-year-badge {
-    width: 148px;
-    padding-right: 24px;
-    text-align: right;
-    flex-shrink: 0;
-    font-family: "Space Mono", monospace;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--blue);
-    position: relative;
-    z-index: 1;
-    line-height: 1;
-    padding-top: 4px;
+  width: 148px;
+  padding-right: 24px;
+  text-align: right;
+  flex-shrink: 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+  padding-top: 4px;
 }
 .tl-year-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--blue);
-    border: 3px solid var(--white);
-    outline: 2px solid var(--blue);
-    flex-shrink: 0;
-    margin-left: -7px;
-    z-index: 2;
-    position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--white);
+  outline: 2px solid var(--blue);
+  flex-shrink: 0;
+  margin-left: -7px;
+  z-index: 2;
+  position: relative;
 }
 
 /* event rows */
 .tl-events {
-    padding-left: 148px;
-    padding-bottom: 48px;
+  padding-left: 148px;
+  padding-bottom: 48px;
 }
 .tl-event {
-    display: flex;
-    align-items: flex-start;
-    gap: 0;
-    position: relative;
-    padding: 20px 0 0 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+  padding: 20px 0 0 32px;
 }
 .tl-event::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 30px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gray-3);
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 30px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gray-3);
 }
 .tl-event:hover::before {
-    background: var(--blue);
+  background: var(--blue);
 }
 
 .tl-event-inner {
-    background: var(--gray-1);
-    border: 1px solid var(--gray-2);
-    border-radius: 12px;
-    padding: 16px 20px;
-    width: 100%;
-    transition:
-        border-color 0.2s,
-        transform 0.15s;
-    cursor: default;
+  background: var(--gray-1);
+  border: 1px solid var(--gray-2);
+  border-radius: 12px;
+  padding: 16px 20px;
+  width: 100%;
+  transition:
+    border-color 0.2s,
+    transform 0.15s;
+  cursor: default;
 }
 .tl-event:hover .tl-event-inner {
-    border-color: rgba(0, 87, 255, 0.2);
-    transform: translateX(4px);
+  border-color: rgba(0, 87, 255, 0.2);
+  transform: translateX(4px);
 }
 
 .tl-event-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 .tl-month {
-    font-family: "Space Mono", monospace;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--blue);
-    background: var(--blue-faint);
-    padding: 2px 8px;
-    border-radius: 100px;
-    text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  background: var(--blue-faint);
+  padding: 2px 8px;
+  border-radius: 100px;
+  text-transform: uppercase;
 }
 .tl-tag {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--gray-3);
-    padding: 2px 8px;
-    border-radius: 100px;
-    background: var(--gray-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--gray-3);
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--gray-2);
 }
 .tl-event-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--black);
-    line-height: 1.4;
-    margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.4;
+  margin-bottom: 4px;
 }
 .tl-event-desc {
-    font-size: 16px;
-    color: var(--gray-4);
-    line-height: 1.65;
+  font-size: 16px;
+  color: var(--gray-4);
+  line-height: 1.65;
 }
 
 /* highlight events (key milestones) */
 .tl-event.highlight .tl-event-inner {
-    background: var(--blue-faint);
-    border-color: rgba(0, 87, 255, 0.2);
+  background: var(--blue-faint);
+  border-color: rgba(0, 87, 255, 0.2);
 }
 .tl-event.highlight::before {
-    background: var(--blue);
+  background: var(--blue);
 }
 .tl-event.highlight .tl-event-title {
-    color: var(--blue-dark);
+  color: var(--blue-dark);
 }

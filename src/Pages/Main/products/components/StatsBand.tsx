@@ -1,6 +1,6 @@
-import { Component, For } from "solid-js";
-import type { Stat } from "../types";
-import "./StatsBand.css";
+import { Component, For } from 'solid-js';
+import type { Stat } from '../types';
+import './StatsBand.css';
 
 interface Props {
   stats: Stat[];

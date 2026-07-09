@@ -1,5 +1,5 @@
 // src/hooks/useReveal.ts
-import { onMount } from "solid-js";
+import { onMount } from 'solid-js';
 
 /**
  * Attaches an IntersectionObserver to the given element ref.
@@ -18,7 +18,7 @@ export function useReveal(getEl: () => Element | undefined) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add("visible");
+          el.classList.add('visible');
           observer.disconnect();
         }
       },

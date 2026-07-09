@@ -1,21 +1,21 @@
-import { render } from "solid-js/web";
-import { Route, HashRouter } from "@solidjs/router";
-import "solid-devtools";
-import "./index.css";
-import App from "./App";
-import MainPage from "./Pages/Main/MainPage";
-import AboutUsPage from "./Pages/AboutUs/AboutUsPage";
-import TechnologyPage from "./Pages/Technology/TechnologyPage";
-import ContactPage from "./Pages/ContactPage";
-import NoticeBoardPage from "./Pages/NoticeBoard/NoticeBoardPage";
-import ProductPage from "./Pages/Product/ProductPage";
-import DataRoomPage from "./Pages/DataRoom/DataRoomPage";
+import { render } from 'solid-js/web';
+import { Route, HashRouter } from '@solidjs/router';
+import 'solid-devtools';
+import './index.css';
+import App from './App';
+import MainPage from './Pages/Main/MainPage';
+import AboutUsPage from './Pages/AboutUs/AboutUsPage';
+import TechnologyPage from './Pages/Technology/TechnologyPage';
+import ContactPage from './Pages/ContactPage';
+import NoticeBoardPage from './Pages/NoticeBoard/NoticeBoardPage';
+import ProductPage from './Pages/Product/ProductPage';
+import DataRoomPage from './Pages/DataRoom/DataRoomPage';
 
-const root = document.getElementById("root");
+const root = document.getElementById('root');
 
 if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
   throw new Error(
-    "Root element not found. Did you forget to add it to your index.html? Or maybe the id attribute got misspelled?",
+    'Root element not found. Did you forget to add it to your index.html? Or maybe the id attribute got misspelled?'
   );
 }
 
@@ -31,5 +31,5 @@ render(
       <Route path="/dataRoom" component={DataRoomPage} />
     </HashRouter>
   ),
-  root!,
+  root!
 );

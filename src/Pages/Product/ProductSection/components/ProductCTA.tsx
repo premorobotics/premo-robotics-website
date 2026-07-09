@@ -1,5 +1,5 @@
-import { Component } from "solid-js";
-import "./ProductCTA.css";
+import { Component } from 'solid-js';
+import './ProductCTA.css';
 
 const ProductCTA: Component = () => (
   <div class="prod-cta">

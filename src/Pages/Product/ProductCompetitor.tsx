@@ -1,4 +1,4 @@
-import "./ProductCompetitor.css";
+import './ProductCompetitor.css';
 
 export function ProductCompetitor() {
   return (

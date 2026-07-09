@@ -1,4 +1,4 @@
-import { TechnologyHistory } from "../Technology/TechnologyHistory";
+import { TechnologyHistory } from '../Technology/TechnologyHistory';
 
 export function CoreTechnology() {
   return (

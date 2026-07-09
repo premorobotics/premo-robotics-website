@@ -74,7 +74,9 @@
   padding: 12px 26px;
   border-radius: 100px;
   text-decoration: none;
-  transition: background 0.2s, transform 0.15s;
+  transition:
+    background 0.2s,
+    transform 0.15s;
 }
 
 .btn-p:hover {
@@ -94,7 +96,9 @@
   padding: 12px 26px;
   border-radius: 100px;
   text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
 }
 
 .btn-g:hover {
@@ -137,7 +141,7 @@
 }
 
 .iib-val {
-  font-family: "Space Mono", monospace;
+  font-family: 'Space Mono', monospace;
   font-size: 18px;
   font-weight: 700;
   color: var(--blue-light, #3d82ff);

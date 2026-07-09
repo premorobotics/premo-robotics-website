@@ -6,12 +6,20 @@
   overflow: hidden;
 }
 
-.feat-row--reverse .feat-img { order: -1; }
+.feat-row--reverse .feat-img {
+  order: -1;
+}
 
 /* ── variants ── */
-.feat-row--light .feat-body { background: var(--white, #fff); }
-.feat-row--dark  .feat-body { background: var(--black, #0a0a0f); }
-.feat-row--gray  .feat-body { background: var(--gray-1, #f5f7fa); }
+.feat-row--light .feat-body {
+  background: var(--white, #fff);
+}
+.feat-row--dark .feat-body {
+  background: var(--black, #0a0a0f);
+}
+.feat-row--gray .feat-body {
+  background: var(--gray-1, #f5f7fa);
+}
 
 /* ── 이미지 패널 ── */
 .feat-img {
@@ -31,7 +39,9 @@
   transition: transform 0.5s;
 }
 
-.feat-img:hover img { transform: scale(1.04); }
+.feat-img:hover img {
+  transform: scale(1.04);
+}
 
 .feat-img-overlay {
   position: absolute;
@@ -51,7 +61,7 @@
 
 /* eyebrow */
 .feat-eyebrow {
-  font-family: "Space Mono", monospace;
+  font-family: 'Space Mono', monospace;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -60,8 +70,12 @@
 }
 
 .feat-row--light .feat-eyebrow,
-.feat-row--gray  .feat-eyebrow { color: var(--blue, #0057ff); }
-.feat-row--dark  .feat-eyebrow { color: var(--blue-light, #3d82ff); }
+.feat-row--gray .feat-eyebrow {
+  color: var(--blue, #0057ff);
+}
+.feat-row--dark .feat-eyebrow {
+  color: var(--blue-light, #3d82ff);
+}
 
 /* title */
 .feat-title {
@@ -73,8 +87,12 @@
 }
 
 .feat-row--light .feat-title,
-.feat-row--gray  .feat-title { color: var(--black, #0a0a0f); }
-.feat-row--dark  .feat-title { color: #fff; }
+.feat-row--gray .feat-title {
+  color: var(--black, #0a0a0f);
+}
+.feat-row--dark .feat-title {
+  color: #fff;
+}
 
 /* desc */
 .feat-desc {
@@ -85,8 +103,12 @@
 }
 
 .feat-row--light .feat-desc,
-.feat-row--gray  .feat-desc { color: var(--gray-4, #4a5568); }
-.feat-row--dark  .feat-desc { color: rgba(255, 255, 255, 0.5); }
+.feat-row--gray .feat-desc {
+  color: var(--gray-4, #4a5568);
+}
+.feat-row--dark .feat-desc {
+  color: rgba(255, 255, 255, 0.5);
+}
 
 /* spec grid */
 .feat-specs {
@@ -101,9 +123,15 @@
   padding: 10px 14px;
 }
 
-.feat-row--light .fs { background: var(--gray-1, #f5f7fa); }
-.feat-row--dark  .fs { background: rgba(255, 255, 255, 0.07); }
-.feat-row--gray  .fs { background: var(--white, #fff); }
+.feat-row--light .fs {
+  background: var(--gray-1, #f5f7fa);
+}
+.feat-row--dark .fs {
+  background: rgba(255, 255, 255, 0.07);
+}
+.feat-row--gray .fs {
+  background: var(--white, #fff);
+}
 
 .fs-l {
   font-size: 10px;
@@ -112,18 +140,26 @@
 }
 
 .feat-row--light .fs-l,
-.feat-row--gray  .fs-l { color: var(--gray-3, #9ba5b4); }
-.feat-row--dark  .fs-l  { color: rgba(255, 255, 255, 0.4); }
+.feat-row--gray .fs-l {
+  color: var(--gray-3, #9ba5b4);
+}
+.feat-row--dark .fs-l {
+  color: rgba(255, 255, 255, 0.4);
+}
 
 .fs-v {
-  font-family: "Space Mono", monospace;
+  font-family: 'Space Mono', monospace;
   font-size: 12px;
   font-weight: 700;
 }
 
 .feat-row--light .fs-v,
-.feat-row--gray  .fs-v { color: var(--black, #0a0a0f); }
-.feat-row--dark  .fs-v  { color: #fff; }
+.feat-row--gray .fs-v {
+  color: var(--black, #0a0a0f);
+}
+.feat-row--dark .fs-v {
+  color: #fff;
+}
 
 /* tags */
 .feat-tags {
@@ -140,7 +176,7 @@
 }
 
 .feat-row--light .ftag,
-.feat-row--gray  .ftag {
+.feat-row--gray .ftag {
   color: var(--blue-dark, #003acc);
   background: var(--blue-faint, #ebf1ff);
 }
@@ -172,7 +208,9 @@
   }
 
   /* reverse 해제 — 항상 이미지 위 / 텍스트 아래 */
-  .feat-row--reverse .feat-img { order: 0; }
+  .feat-row--reverse .feat-img {
+    order: 0;
+  }
 
   .feat-img {
     /* 세로 고정 (aspect-ratio 대신 height로) */

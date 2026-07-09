@@ -1,5 +1,5 @@
-import { createSignal, Show } from "solid-js";
-import emailjs from "@emailjs/browser";
+import { createSignal, Show } from 'solid-js';
+import emailjs from '@emailjs/browser';
 
 const emailService: string = import.meta.env.VITE_EMAIL_SERVICE;
 const templateService: string = import.meta.env.VITE_TEMPLATE_SERVICE;
@@ -7,16 +7,16 @@ const publicKey: string = import.meta.env.VITE_PUBLIC_KEY;
 const receiveEmail: string = import.meta.env.VITE_RECEIVE_EMAIL;
 
 export function Contact() {
-  const [name, setName] = createSignal<string>("");
-  const [email, setEmail] = createSignal<string>("");
-  const [company, setCompany] = createSignal<string>("");
-  const [description, setDescription] = createSignal<string>("");
+  const [name, setName] = createSignal<string>('');
+  const [email, setEmail] = createSignal<string>('');
+  const [company, setCompany] = createSignal<string>('');
+  const [description, setDescription] = createSignal<string>('');
 
   async function sendEmail(
     company: string,
     name: string,
     email: string,
-    description: string,
+    description: string
   ) {
     return await emailjs.send(
       emailService,
@@ -26,15 +26,15 @@ export function Contact() {
         message: `담당자: ${name} \n 이메일: ${email} \n\n 문의사항 \n ${description}`,
         reply_to: receiveEmail,
       },
-      publicKey,
+      publicKey
     );
   }
 
   function clearInputs() {
-    setCompany("");
-    setDescription("");
-    setEmail("");
-    setName("");
+    setCompany('');
+    setDescription('');
+    setEmail('');
+    setName('');
   }
 
   const [showErrorMessage, setShowErrorMessage] = createSignal<boolean>(false);

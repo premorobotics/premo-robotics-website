@@ -1,11 +1,11 @@
-import { Component } from "solid-js";
-import "./ProductIntro.css";
+import { Component } from 'solid-js';
+import './ProductIntro.css';
 
 const BADGES = [
-  "무빙 마그넷 구동",
-  "±20 μm 반복 정밀도",
-  "최고 3,000 mm/s",
-  "모듈식 자유 확장",
+  '무빙 마그넷 구동',
+  '±20 μm 반복 정밀도',
+  '최고 3,000 mm/s',
+  '모듈식 자유 확장',
 ];
 
 const ProductIntro: Component = () => (

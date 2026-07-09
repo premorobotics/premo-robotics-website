@@ -1,5 +1,5 @@
-import { IconEye, IconEyeOff } from "@tabler/icons-solidjs";
-import { createSignal, Show } from "solid-js";
+import { IconEye, IconEyeOff } from '@tabler/icons-solidjs';
+import { createSignal, Show } from 'solid-js';
 
 export function PasswordModal(props: {
   onClose?: () => void;
@@ -7,11 +7,11 @@ export function PasswordModal(props: {
 }) {
   const [togglePwVisibility, setTogglePwVisibility] =
     createSignal<boolean>(false);
-  const [password, setPassword] = createSignal<string>("");
+  const [password, setPassword] = createSignal<string>('');
   const [showErrorMessage, setShowErrorMessage] = createSignal<boolean>(false);
 
   const verifyPassword = (input: string) => {
-    const password = "pmf2026!";
+    const password = 'pmf2026!';
     if (password !== input) {
       setShowErrorMessage(true);
     } else {
@@ -28,13 +28,13 @@ export function PasswordModal(props: {
       <div class="pw-field-wrap">
         <input
           class="pw-field"
-          type={togglePwVisibility() ? undefined : "password"}
+          type={togglePwVisibility() ? undefined : 'password'}
           id="pw-input"
           value={password()}
           onInput={(e) => setPassword(e.target.value)}
           placeholder="비밀번호 입력"
           onKeyDown={(e) => {
-            if (e.key === "Enter") {
+            if (e.key === 'Enter') {
               verifyPassword(password());
             }
           }}

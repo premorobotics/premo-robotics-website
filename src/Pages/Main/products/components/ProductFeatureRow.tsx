@@ -1,6 +1,6 @@
-import { Component, For } from "solid-js";
-import type { ProductSection } from "../types";
-import "./ProductFeatureRow.css";
+import { Component, For } from 'solid-js';
+import type { ProductSection } from '../types';
+import './ProductFeatureRow.css';
 
 interface Props {
   product: ProductSection;
@@ -12,11 +12,11 @@ const ProductFeatureRow: Component<Props> = (props) => {
   return (
     <div
       id={p.id}
-      class={`feat-row feat-row--${p.variant}${p.reverse ? " feat-row--reverse" : ""}`}
+      class={`feat-row feat-row--${p.variant}${p.reverse ? ' feat-row--reverse' : ''}`}
     >
       {/* 이미지 */}
       <div class="feat-img">
-        <img src={p.img} alt={p.imgAlt} style={p.imgStyle ?? ""} />
+        <img src={p.img} alt={p.imgAlt} style={p.imgStyle ?? ''} />
         <div class="feat-img-overlay" />
       </div>
 

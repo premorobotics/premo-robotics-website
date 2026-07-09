@@ -1,10 +1,10 @@
-import "./MainVideo.css";
+import './MainVideo.css';
 
 export function MainVideo() {
-  const MAIN_VIDEO_ID = "EWEQVcPasSA";
+  const MAIN_VIDEO_ID = 'EWEQVcPasSA';
 
   return (
-    <section id="hero" style={{ "margin-bottom": "75vh" }}>
+    <section id="hero" style={{ 'margin-bottom': '75vh' }}>
       <div class="hero">
         <div class="video-bg">
           <iframe

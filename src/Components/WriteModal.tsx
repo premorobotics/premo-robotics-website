@@ -1,5 +1,5 @@
-import { IconX } from "@tabler/icons-solidjs";
-import { createSignal, For } from "solid-js";
+import { IconX } from '@tabler/icons-solidjs';
+import { createSignal, For } from 'solid-js';
 
 export function WriteModal(props: {
   modalTitle: string;
@@ -12,13 +12,13 @@ export function WriteModal(props: {
     date: string,
     kind: string,
     isPinTop: boolean,
-    file?: File,
+    file?: File
   ) => void;
 }) {
-  const [title, setTitle] = createSignal<string>("");
-  const [description, setDescription] = createSignal<string>("");
-  const [date, setDate] = createSignal<string>("");
-  const [kind, setKind] = createSignal<string>("");
+  const [title, setTitle] = createSignal<string>('');
+  const [description, setDescription] = createSignal<string>('');
+  const [date, setDate] = createSignal<string>('');
+  const [kind, setKind] = createSignal<string>('');
   const [isPinTop, setIsPinTop] = createSignal<boolean>(false);
   const [file, setFile] = createSignal<File | null>(null);
 
@@ -30,7 +30,7 @@ export function WriteModal(props: {
       <div class="modal-title">{props.modalTitle}</div>
       <p class="modal-sub">{props.modalSub}</p>
 
-      <div class="modal-row" style={{ "margin-bottom": "20px" }}>
+      <div class="modal-row" style={{ 'margin-bottom': '20px' }}>
         <div>
           <label class="modal-field-label">분류</label>
           <select
@@ -122,7 +122,7 @@ export function WriteModal(props: {
               date(),
               kind(),
               isPinTop(),
-              file() || undefined,
+              file() || undefined
             );
           }}
         >

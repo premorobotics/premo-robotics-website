@@ -40,7 +40,7 @@ export function AboutUs() {
             </div>
           </div>
           <div class="about-card">
-            <div class="about-card-title" style={{ color: "var(--black)" }}>
+            <div class="about-card-title" style={{ color: 'var(--black)' }}>
               설립
             </div>
             <div class="about-card-body">
@@ -48,7 +48,7 @@ export function AboutUs() {
             </div>
           </div>
           <div class="about-card">
-            <div class="about-card-title" style={{ color: "var(--black)" }}>
+            <div class="about-card-title" style={{ color: 'var(--black)' }}>
               특허
             </div>
             <div class="about-card-body">
@@ -56,7 +56,7 @@ export function AboutUs() {
             </div>
           </div>
           <div class="about-card">
-            <div class="about-card-title" style={{ color: "var(--black)" }}>
+            <div class="about-card-title" style={{ color: 'var(--black)' }}>
               인증
             </div>
             <div class="about-card-body">

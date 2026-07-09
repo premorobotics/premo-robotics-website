@@ -1,9 +1,9 @@
 // src/components/Products.tsx
-import { Component, For } from "solid-js";
-import { products, Product } from "../data/content";
-import { IMGS, ImgKey } from "../../assets/images";
-import { useReveal } from "../hooks/useReveal";
-import styles from "./Products.module.css";
+import { Component, For } from 'solid-js';
+import { products, Product } from '../data/content';
+import { IMGS, ImgKey } from '../../assets/images';
+import { useReveal } from '../hooks/useReveal';
+import styles from './Products.module.css';
 
 interface ProductCardProps {
   product: Product;
@@ -16,7 +16,7 @@ const ProductCard: Component<ProductCardProps> = (props) => {
   return (
     <div
       ref={cardRef}
-      class={`${styles.productCard} ${props.product.featured ? styles.featured : ""} reveal`}
+      class={`${styles.productCard} ${props.product.featured ? styles.featured : ''} reveal`}
     >
       <div class={styles.productImgWrap}>
         <img
