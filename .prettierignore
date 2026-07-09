@@ -1,0 +1,11 @@
+# 빌드 결과물 및 임시 폴더
+dist/
+build/
+
+node_modules/
+.bun/
+bun.lock
+public/
+
+.env
+.vscode/
