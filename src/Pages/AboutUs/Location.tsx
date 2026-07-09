@@ -1,4 +1,4 @@
-import { onMount, createSignal } from 'solid-js';
+import { createSignal } from 'solid-js';
 import './Location.css';
 
 export function Location() {

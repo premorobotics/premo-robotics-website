@@ -16,6 +16,7 @@ import { RouteSectionProps } from '@solidjs/router';
 
 export function App(props: RouteSectionProps) {
   let root: HTMLDivElement | undefined;
+
   onMount(async () => {
     const noticeDataBase = await fetchNotices();
     setAnnouncement(noticeDataBase);

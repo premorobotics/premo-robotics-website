@@ -1,5 +1,4 @@
-import { createSignal, For, onMount } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal, For } from 'solid-js';
 
 /* ─── CSS ────────────────────────────────────────────────── */
 const globalCSS = `
@@ -353,82 +352,6 @@ const techCards = [
   },
 ];
 
-/* ─── Hero ───────────────────────────────────────────────── */
-function HeroSection() {
-  const [loaded, setLoaded] = createSignal(false);
-  onMount(() => setTimeout(() => setLoaded(true), 80));
-
-  return (
-    <section class={`hero-section ${loaded() ? 'is-loaded' : ''}`}>
-      <div class="hero-bg">
-        <div class="hero-grid" aria-hidden="true">
-          <For each={Array.from({ length: 80 })}>
-            {(_, i) => <div class="grid-cell" style={`--i:${i()}`} />}
-          </For>
-        </div>
-      </div>
-
-      <div class="hero-inner">
-        <div class="hero-eyebrow">PRIMO ROBOTICS</div>
-        <h1 class="hero-heading">
-          완벽한 제어와
-          <br />
-          <em>압도적인 움직임</em>
-        </h1>
-        <p class="hero-body">
-          모션 시스템의 복잡함을 없애고,
-          <br />
-          고객이 원하는 모든 움직임을 쉽고 빠르게
-          <br />
-          구현할 수 있는 솔루션을 제공합니다
-        </p>
-        <div class="hero-cta-row">
-          <button class="btn-primary">제품 살펴보기</button>
-          <button class="btn-ghost">기술 소개 →</button>
-        </div>
-      </div>
-
-      <div class="hero-photo-placeholder">
-        <div class="photo-frame">
-          <div class="photo-label">MOTION SYSTEM</div>
-          <div class="photo-lines" aria-hidden="true">
-            <For each={[0, 0.12, 0.24, 0.36, 0.48]}>
-              {(d) => <div class="motion-line" style={`--d:${d}s`} />}
-            </For>
-          </div>
-          <div class="photo-badge">LMD 1500</div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Stats ──────────────────────────────────────────────── */
-function StatsSection() {
-  const stats = [
-    { num: '10+', unit: '년', label: '연구개발 경력' },
-    { num: '15', unit: '축', label: '확장형 로봇 제어' },
-    { num: 'FPGA', unit: '&DSP', label: '자체 제어기 구현' },
-    { num: '2024', unit: '', label: '상용 제품 출시' },
-  ];
-
-  return (
-    <div class="stats-section">
-      <For each={stats}>
-        {(s) => (
-          <div class="stat-item">
-            <div class="stat-num">
-              {s.num}
-              <em>{s.unit}</em>
-            </div>
-            <div class="stat-label">{s.label}</div>
-          </div>
-        )}
-      </For>
-    </div>
-  );
-}
-
 /* ─── Timeline (always expanded) ────────────────────────── */
 function TimelineSection() {
   return (
@@ -502,20 +425,6 @@ function TechSection() {
         </For>
       </div>
     </section>
-  );
-}
-
-/* ─── Footer ─────────────────────────────────────────────── */
-function Footer() {
-  return (
-    <footer class="footer">
-      <div class="footer-logo">
-        PRIMO <span>ROBOTICS</span>
-      </div>
-      <div class="footer-copy">
-        © 2024 프리모 로보틱스. All rights reserved.
-      </div>
-    </footer>
   );
 }
 

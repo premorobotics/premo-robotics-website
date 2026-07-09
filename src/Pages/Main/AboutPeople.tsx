@@ -1,7 +1,6 @@
 import './AboutPeople.css';
 
 export function AboutPeople() {
-  const peopleMeta: {}[] = [];
   return (
     <div id="AboutPeople">
       {/* */}
