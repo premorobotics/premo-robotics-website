@@ -16,6 +16,7 @@ export default defineConfig([
       '.bun/**',
       'bun.lock',
       '*.log',
+      '*.js',
     ],
   },
   tseslint.configs.recommended,

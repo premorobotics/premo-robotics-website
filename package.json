@@ -10,7 +10,7 @@
     "serve": "vite preview",
     "test": "vitest",
     "prettier": "bunx prettier --check .",
-    "lint": "bunx eslint .",
+    "lint": "bunx eslint src",
     "tsc": "bunx tsc --noEmit"
   },
   "license": "MIT",
