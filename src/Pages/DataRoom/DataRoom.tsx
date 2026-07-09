@@ -37,7 +37,7 @@ export function DataRoom() {
           class="admin-btn"
           onClick={(e) => {
             e.preventDefault();
-            window.open("https://tourmaline-blancmange-ea8790.netlify.app");
+            window.open("https://premorobo-admin.netlify.app");
           }}
         >
           <svg viewBox="0 0 24 24">
