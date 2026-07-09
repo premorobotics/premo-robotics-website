@@ -15,7 +15,7 @@
     // Type Checking & Safety
     "strict": true,
     "types": ["vite/client", "@testing-library/jest-dom"],
-    "skipLibCheck": true,
+    "skipLibCheck": true
   },
-  "exclude": ["node_modules", ".bun", "bun.lock", "dist", "build"],
+  "exclude": ["node_modules", ".bun", "bun.lock", "dist", "build"]
 }
