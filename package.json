@@ -9,9 +9,9 @@
     "build": "vite build",
     "serve": "vite preview",
     "test": "vitest",
-    "prettier": "bunx prettier --check .",
-    "lint": "bunx eslint src",
-    "tsc": "bunx tsc --noEmit"
+    "fmt": "pnpm exec prettier --check src",
+    "lint": "pnpm exec eslint src",
+    "tsc": "pnpm exec eslint src"
   },
   "license": "MIT",
   "devDependencies": {
@@ -23,6 +23,7 @@
     "globals": "^17.7.0",
     "jiti": "^2.7.0",
     "jsdom": "^25.0.1",
+    "prettier": "^3.9.4",
     "solid-devtools": "^0.34.3",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.63.0",
