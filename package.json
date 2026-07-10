@@ -11,7 +11,7 @@
     "test": "vitest",
     "fmt": "pnpm exec prettier --check src",
     "lint": "pnpm exec eslint src",
-    "tsc": "pnpm exec eslint src"
+    "tsc": "pnpm exec tsc --noEmit"
   },
   "license": "MIT",
   "devDependencies": {
