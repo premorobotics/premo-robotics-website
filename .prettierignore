@@ -3,9 +3,8 @@ dist/
 build/
 
 node_modules/
-.bun/
-bun.lock
 public/
+pnpm-lock.yaml
 
 .env
 .vscode/
