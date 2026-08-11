@@ -1225,7 +1225,7 @@ footer {
 
 /* Write modal */
 .write-modal-box {
-  max-width: 680px;
+  max-width: 20rem;
 }
 .modal-field-label {
   font-family: 'Space Mono', monospace;
