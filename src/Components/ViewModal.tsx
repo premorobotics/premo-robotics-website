@@ -10,7 +10,7 @@ export function ViewModal(props: {
   fileUrl?: string;
 }) {
   return (
-    <div>
+    <div style={{ height: '50%', 'max-height': '40rem' }}>
       {/*
         <button class="modal-close" onclick="closeViewModal()">
           ✕
@@ -28,8 +28,21 @@ export function ViewModal(props: {
       >
         {props.title}
       </div>
-      <div class="view-body" id="view-body">
-        {props.description}
+      <div
+        style={{
+          padding: '1rem',
+          'line-height': '1.9',
+          'overflow-y': 'auto',
+          'font-size': '16px',
+          'white-space': 'pre-wrap',
+          height: '50%',
+          'max-height': '25rem',
+          background: `var(--gray-1)`,
+          'border-radius': '0.5rem',
+        }}
+        id="view-body"
+      >
+        <text>{props.description}</text>
       </div>
       <Show when={props.fileUrl && props.fileName}>
         <a
