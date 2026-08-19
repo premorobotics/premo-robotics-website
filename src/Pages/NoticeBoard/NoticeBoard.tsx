@@ -138,7 +138,13 @@ export function NoticeBoard() {
                           <Portal>
                             <Dialog.Backdrop>
                               <Dialog.Positioner>
-                                <Dialog.Content style={{ padding: '2rem' }}>
+                                <Dialog.Content
+                                  style={{
+                                    padding: '2rem',
+                                    width: '50%',
+                                    height: '90%',
+                                  }}
+                                >
                                   <ViewModal
                                     title={list[itemIndex].title}
                                     description={list[itemIndex].content}
