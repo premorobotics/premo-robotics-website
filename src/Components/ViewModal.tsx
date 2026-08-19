@@ -10,7 +10,7 @@ export function ViewModal(props: {
   fileUrl?: string;
 }) {
   return (
-    <div style={{ height: '50%', 'max-height': '40rem' }}>
+    <div style={{ height: '100%' }}>
       {/*
         <button class="modal-close" onclick="closeViewModal()">
           ✕
@@ -29,21 +29,15 @@ export function ViewModal(props: {
         {props.title}
       </div>
       <div
+        class="view-date-info"
         style={{
-          padding: '1rem',
-          'line-height': '1.9',
-          'overflow-y': 'auto',
-          'font-size': '16px',
-          'white-space': 'pre-wrap',
-          height: '50%',
-          'max-height': '25rem',
-          background: `var(--gray-1)`,
-          'border-radius': '0.5rem',
+          'margin-bottom': '16px',
         }}
-        id="view-body"
+        id="view-date-info"
       >
-        <text>{props.description}</text>
+        {props.date}
       </div>
+
       <Show when={props.fileUrl && props.fileName}>
         <a
           href={`${props.fileUrl}?download=${props.fileName}`}
@@ -67,26 +61,27 @@ export function ViewModal(props: {
             'border-color': 'var(--gray-2)',
             'border-radius': '0.5rem',
             'border-style': 'solid',
+            'margin-bottom': '1rem',
           }}
         >
           <IconFile />
           <span style={{ 'margin-left': '0.2rem' }}>{props.fileName}</span>
         </a>
       </Show>
-      <div class="view-footer">
-        <div class="view-date-info" id="view-date-info">
-          {props.date}
-        </div>
-        {/*
-        <button
-          class="view-delete-btn"
-          id="view-delete-btn"
-          style={{ display: "none" }}
-          onclick="deleteNotice()"
-        >
-          🗑 삭제
-        </button>
-        */}
+      <div
+        style={{
+          padding: '1rem',
+          'line-height': '1.9',
+          'overflow-y': 'auto',
+          'font-size': '16px',
+          'white-space': 'pre-wrap',
+          background: `var(--gray-1)`,
+          'border-radius': '0.5rem',
+          height: props.fileUrl ? `calc(100% - 12rem)` : `calc(100% - 10rem)`,
+        }}
+        id="view-body"
+      >
+        <text>{props.description}</text>
       </div>
     </div>
   );
