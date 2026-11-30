@@ -49,7 +49,6 @@ export function Location() {
       <div class="location-inner">
         {/* ── 텍스트 패널 ── */}
         <div class="location-info">
-          <p class="sl">오시는 길</p>
           <h2 class="location-title">찾아오시는 방법</h2>
           <div class="location-divider" />
 

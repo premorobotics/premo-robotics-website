@@ -70,7 +70,6 @@ const ProductDetail: Component<Props> = (props) => {
 
         {/* ── 우: 텍스트 정보 ── */}
         <div class="pd-body">
-          <div class="pd-category">{p.category}</div>
           <h2 class="pd-name">{p.name}</h2>
           <div class="pd-subtitle">{p.subtitle}</div>
           <p class="pd-tagline">{p.tagline}</p>

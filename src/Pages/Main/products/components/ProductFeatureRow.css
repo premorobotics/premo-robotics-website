@@ -1,13 +1,15 @@
-/* ── 기본: 데스크탑 2열 ── */
+/* ── 기본: 중앙 1열 — 이미지 위 / 텍스트 아래 (사이드 텍스트 없음) ── */
 .feat-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   align-items: stretch;
   overflow: hidden;
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 20px;
 }
-
-.feat-row--reverse .feat-img {
-  order: -1;
+.feat-row + .feat-row {
+  margin-top: 40px;
 }
 
 /* ── variants ── */
@@ -25,8 +27,7 @@
 .feat-img {
   position: relative;
   overflow: hidden;
-  /* 높이는 반대 칼럼(텍스트)에 맞춰 늘어나게 — aspect-ratio 제거 */
-  min-height: 320px;
+  aspect-ratio: 16 / 9;
 }
 
 .feat-img img {

@@ -13,10 +13,10 @@
 
 .location-inner {
   display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 64px;
+  grid-template-columns: 1fr;
+  gap: 40px;
   align-items: stretch;
-  max-width: 1200px;
+  max-width: 960px;
   margin: 0 auto;
 }
 

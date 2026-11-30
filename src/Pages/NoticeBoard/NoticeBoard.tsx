@@ -30,7 +30,6 @@ export function NoticeBoard() {
     <section id="notice">
       <div class="notice-header-row">
         <div class="notice-header-left">
-          <p class="section-label ">Notice Board</p>
           <h2 class="section-title ">공지사항</h2>
           <div class="divider "></div>
           <p class="section-sub ">주식회사 프리모 로보틱스의 공지사항입니다.</p>

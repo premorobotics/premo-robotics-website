@@ -22,7 +22,6 @@ const ProductFeatureRow: Component<Props> = (props) => {
 
       {/* 텍스트 */}
       <div class="feat-body">
-        <div class="feat-eyebrow">{p.eyebrow}</div>
         <h2 class="feat-title">{p.name}</h2>
         <p class="feat-desc">{p.desc}</p>
 

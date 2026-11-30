@@ -20,7 +20,6 @@ export function DataRoom() {
     <section id="notice">
       <div class="notice-header-row">
         <div class="notice-header-left">
-          <p class="section-label ">Data Room</p>
           <h2 class="section-title ">자료실</h2>
           <div class="divider "></div>
           <p class="section-sub ">주식회사 프리모 로보틱스의 자료실입니다.</p>

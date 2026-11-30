@@ -356,7 +356,6 @@ const techCards = [
 function TimelineSection() {
   return (
     <section class="timeline-section">
-      <div class="section-label">HISTORY</div>
       <h2 class="section-title">
         10년 이상의 연구개발과
         <br />
@@ -395,7 +394,6 @@ function TechSection() {
   return (
     <section class="tech-section">
       <div class="tech-header">
-        <div class="section-label">TECHNOLOGY</div>
         <h2 class="section-title">
           하드웨어와 소프트웨어가
           <br />
@@ -414,7 +412,6 @@ function TechSection() {
                 <span class="card-icon" aria-hidden="true">
                   {card.icon}
                 </span>
-                <span class="card-label">{card.label}</span>
               </div>
               <h3 class="card-title">{card.title}</h3>
               <p class="card-sub">{card.sub}</p>
