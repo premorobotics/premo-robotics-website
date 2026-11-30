@@ -83,7 +83,6 @@ export function VideoGallary() {
 
   return (
     <section>
-      <div class="section-label">Video Gallery</div>
       <h2 class="section-title">제품 소개 영상</h2>
       <p class="section-sub">
         PMMS Robot 시스템의 주요 기능과 현장 적용 사례를 영상으로 확인하세요.

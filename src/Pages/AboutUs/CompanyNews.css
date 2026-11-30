@@ -9,7 +9,7 @@
 /* Top: featured card (wide) */
 .news-featured {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 0;
   background: var(--white);
   border: 1px solid var(--gray-2);
@@ -191,7 +191,7 @@
 .news-card-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--gray-2);

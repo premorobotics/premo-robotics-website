@@ -42,7 +42,6 @@ export function Contact() {
 
   return (
     <section id="contact">
-      <p class="section-label">Contact</p>
       <h2 class="section-title">프로젝트를 시작하세요</h2>
       <div class="divider"></div>
       <p class="section-sub">

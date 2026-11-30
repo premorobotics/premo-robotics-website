@@ -3,7 +3,6 @@ import './CompanyNews.css';
 export function CompanyNews() {
   return (
     <section>
-      <div class="section-label">Premo Robotics on the Media</div>
       <h2 class="section-title">언론 보도</h2>
       <p class="section-sub">
         프리모 로보틱스의 최신 소식과 기술을 국내 주요 매체에서 확인하세요.
@@ -35,7 +34,6 @@ export function CompanyNews() {
           </div>
           <div class="featured-body">
             <div class="featured-meta">
-              <span class="news-badge">주요 보도</span>
               <span class="news-outlet">ZDNET</span>
               <span class="news-date">2024. 3. 10</span>
             </div>
@@ -84,7 +82,6 @@ export function CompanyNews() {
               스마트공장·자동화산업전(AW 2025)'에 참여한다
             </div>
             <div class="news-card-footer">
-              <span class="news-card-outlet">Financial News</span>
               <div class="arrow-icon">
                 <svg
                   viewBox="0 0 12 12"
@@ -119,7 +116,6 @@ export function CompanyNews() {
               저하 없이 전체 제조 라인 제어 가능, 이차전지 분야 중심 활용.
             </div>
             <div class="news-card-footer">
-              <span class="news-card-outlet">KIDD</span>
               <div class="arrow-icon">
                 <svg
                   viewBox="0 0 12 12"
@@ -154,7 +150,6 @@ export function CompanyNews() {
               드라이버 LMD 1500을 선보였습니다
             </div>
             <div class="news-card-footer">
-              <span class="news-card-outlet">FINANCIAL NEWS</span>
               <div class="arrow-icon">
                 <svg
                   viewBox="0 0 12 12"

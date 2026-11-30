@@ -37,7 +37,6 @@ const Applications: Component = () => {
   return (
     <section id="applications">
       <div ref={headerRef} class={`${styles.appHeader} reveal`}>
-        <p class="section-label">Application Examples</p>
         <h2 class="section-title">응용 분야</h2>
         <div class="divider" />
         <p class="section-sub">

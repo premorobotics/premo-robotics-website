@@ -5,7 +5,6 @@ export function AboutPeople() {
     <div id="AboutPeople">
       {/* */}
       <section>
-        <div class="section-label">Mission & Vision</div>
         <h2 class="section-title">우리가 나아가는 방향</h2>
         <p class="section-sub">
           ㈜프리모 로보틱스는 병렬 컴퓨팅 기반의 지능형 모션 제어 기술로 스마트
@@ -25,7 +24,6 @@ export function AboutPeople() {
               <br />
               누구나 쉽고 빠르게 사용할 수 있는 지능형 모션 솔루션을 제공합니다
             </div>
-            <span class="mc-accent">차세대 모션시스템</span>
           </div>
           <div class="mission-card light">
             <div class="mc-title">목표</div>
@@ -38,7 +36,6 @@ export function AboutPeople() {
               <br />
               세계 시장에서 신뢰받는 글로벌 스마트 모션 기업으로 성장합니다
             </div>
-            <span class="mc-accent">국산화 · 글로벌 확장</span>
           </div>
         </div>
       </section>
