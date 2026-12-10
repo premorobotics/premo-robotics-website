@@ -35,7 +35,7 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--white);
+  background: var(--media-bg);
   border-bottom: 1px solid var(--gray-2);
 }
 .feat-img img {

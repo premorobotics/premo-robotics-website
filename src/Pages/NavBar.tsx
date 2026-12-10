@@ -1,7 +1,9 @@
-import { For, createSignal } from 'solid-js';
+import { For, Show, createSignal } from 'solid-js';
 import { Pages } from './Pages';
 import logo from '../assets/logo.png';
 import { A } from '@solidjs/router';
+import { IconMoon, IconSun } from '@tabler/icons-solidjs';
+import { theme, toggleTheme } from '../theme';
 
 export function NavBar(props: {
   page: Pages;
@@ -58,27 +60,44 @@ export function NavBar(props: {
         </For>
       </ul>
 
-      <A
-        href={'/contact'}
-        onClick={() => {
-          props?.onNavigate('contact');
-        }}
-        class="nav-cta"
-      >
-        문의하기
-      </A>
+      <div class="nav-actions">
+        {/* 야간 / 라이트 모드 전환 */}
+        <button
+          type="button"
+          class="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={
+            theme() === 'dark' ? '라이트 모드로 전환' : '야간 모드로 전환'
+          }
+          title={theme() === 'dark' ? '라이트 모드' : '야간 모드'}
+        >
+          <Show when={theme() === 'dark'} fallback={<IconMoon size={18} />}>
+            <IconSun size={18} />
+          </Show>
+        </button>
 
-      {/* 햄버거 버튼 (모바일) */}
-      <button
-        class={`hamburger-btn${menuOpen() ? ' open' : ''}`}
-        onClick={() => setMenuOpen((v) => !v)}
-        aria-label="메뉴 열기"
-        aria-expanded={menuOpen()}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
+        <A
+          href={'/contact'}
+          onClick={() => {
+            props?.onNavigate('contact');
+          }}
+          class="nav-cta"
+        >
+          문의하기
+        </A>
+
+        {/* 햄버거 버튼 (모바일) */}
+        <button
+          class={`hamburger-btn${menuOpen() ? ' open' : ''}`}
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-label="메뉴 열기"
+          aria-expanded={menuOpen()}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
 
       {/* 모바일 드롭다운 메뉴 */}
       <div class={`mobile-menu${menuOpen() ? ' open' : ''}`}>
