@@ -131,6 +131,12 @@ export const en: Dictionary = {
     eyebrow: 'About Us',
     title: 'Where we’re headed',
     sub: 'Premo Robotics is setting a new standard for smart automation with intelligent motion control built on parallel computing.',
+    facts: [
+      { value: '2022', label: 'Incorporated' },
+      { value: '10 yrs+', label: 'Motion control R&D' },
+      { value: '2', label: 'Sites · Uiwang HQ / Suwon' },
+      { value: '4+', label: 'Customers delivered' },
+    ],
     cards: [
       {
         label: 'Mission',
@@ -168,6 +174,9 @@ export const en: Dictionary = {
     title: 'Our history',
     sub1: 'No Coding — motion without control programming.',
     sub2: 'Premo Robotics builds technology that didn’t exist before.',
+    years: 'Select a year',
+    count: '{{ n }} milestones',
+    key: 'Key',
     groups: [
       {
         year: '2026',
