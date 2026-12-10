@@ -129,6 +129,12 @@ export const ko = {
     eyebrow: 'About Us',
     title: '우리가 나아가는 방향',
     sub: '㈜프리모 로보틱스는 병렬 컴퓨팅 기반의 지능형 모션 제어 기술로 스마트 자동화의 새로운 기준을 만들어갑니다.',
+    facts: [
+      { value: '2022', label: '법인 설립' },
+      { value: '10년+', label: '모션 제어 R&D' },
+      { value: '2곳', label: '사업장 · 의왕 본사 / 수원' },
+      { value: '4곳+', label: '납품 고객사' },
+    ],
     cards: [
       {
         label: 'Mission',
@@ -166,6 +172,9 @@ export const ko = {
     title: '프리모 로보틱스 연혁',
     sub1: 'No Coding — 제어 프로그램이 필요없는 모션.',
     sub2: '프리모 로보틱스는 과거에 없는 새로운 기술을 만들어갑니다.',
+    years: '연도 선택',
+    count: '{{ n }}건의 기록',
+    key: '주요',
     groups: [
       {
         year: '2026',
@@ -233,7 +242,7 @@ export const ko = {
             month: 'Sep',
             tag: '기술',
             title: 'PMXT 소형 순환형 로봇시스템 개발',
-            desc: '타사 XTS 와 유사한, 50mm 마그넷 캐리어가 별도 간격 없이, 다수의 병렬 배치 및 이송이 가능한 시스템 개발 및  데모 구현',
+            desc: '타사 XTS 와 유사한, 50mm 마그넷 캐리어가 별도 간격 없이, 다수의 병렬 배치 및 이송이 가능한 시스템 개발 및 데모 구현',
             highlight: false,
           },
           {
@@ -246,7 +255,7 @@ export const ko = {
           {
             month: 'Jul',
             tag: '기술',
-            title: 'PMMS (순환형 로봇 시스템 개발',
+            title: 'PMMS (순환형 로봇 시스템) 개발',
             desc: '타사 LMS 와 유사한, 무빙 마그넷 캐리어 기반의 모듈형 이송 시스템 모듈 출시',
             highlight: false,
           },
@@ -268,7 +277,7 @@ export const ko = {
             month: 'Apr',
             tag: '기술',
             title: '모션제어저작권 등록',
-            desc: '모션제어 저작권 등록및 특허 등록',
+            desc: '모션제어 저작권 등록 및 특허 등록',
             highlight: false,
           },
           {

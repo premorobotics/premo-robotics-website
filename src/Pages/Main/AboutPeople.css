@@ -2,19 +2,69 @@
   background: var(--white);
 }
 
+/* ── Intro: title left, summary right ── */
+.about-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+}
+.about-head .section-title {
+  font-size: clamp(36px, 5vw, 56px);
+  margin-bottom: 0;
+}
+.about-sub {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--gray-4);
+}
+
+/* ── Company at a glance ── */
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 56px;
+  border-top: 1px solid var(--gray-2);
+  border-bottom: 1px solid var(--gray-2);
+}
+.about-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding: 28px 24px;
+}
+.about-fact + .about-fact {
+  border-left: 1px solid var(--gray-2);
+}
+.about-fact dd {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.about-fact:first-child dd {
+  color: var(--blue);
+}
+.about-fact dt {
+  font-size: 14px;
+  color: var(--gray-3);
+}
+
+/* ── Mission / Vision ── */
 .mission-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  margin-top: 56px;
+  margin-top: 40px;
 }
 
 .mission-card {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-xl);
-  padding: 44px 40px;
-  min-height: 360px;
+  padding: 40px;
   display: flex;
   flex-direction: column;
 }
@@ -39,7 +89,8 @@
   pointer-events: none;
 }
 .mission-card.light {
-  background: var(--gray-1);
+  background: var(--white);
+  border: 1px solid var(--gray-2);
 }
 
 .mc-eyebrow {
@@ -48,7 +99,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .mission-card.dark .mc-eyebrow {
   color: var(--blue-light);
@@ -62,7 +113,7 @@
   font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.035em;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 .mission-card.light .mc-title {
   color: var(--text);
@@ -74,46 +125,92 @@
   margin-top: auto;
   display: flex;
   flex-direction: column;
+  gap: 12px;
 }
 .mc-list li {
-  padding: 20px 0;
-  border-top: 1px solid;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px;
+  border-radius: var(--radius-lg);
 }
 .mission-card.dark .mc-list li {
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
 }
 .mission-card.light .mc-list li {
-  border-color: var(--gray-2);
-}
-.mc-key {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
-}
-.mission-card.dark .mc-key {
-  color: #fff;
-}
-.mission-card.light .mc-key {
-  color: var(--text);
-}
-.mc-body {
-  font-size: 15px;
-  line-height: 1.7;
-}
-.mission-card.dark .mc-body {
-  color: rgba(255, 255, 255, 0.65);
-}
-.mission-card.light .mc-body {
-  color: var(--gray-4);
+  background: var(--gray-1);
 }
 
-@media (max-width: 860px) {
+.mc-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+}
+.mc-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.mission-card.dark .mc-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.mission-card.light .mc-icon {
+  background: var(--blue-faint);
+  color: var(--blue);
+}
+
+.mc-key {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.mission-card.dark .mc-key {
+  color: var(--blue-light);
+}
+.mission-card.light .mc-key {
+  color: var(--blue);
+}
+.mc-body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.mission-card.dark .mc-body {
+  color: rgba(255, 255, 255, 0.85);
+}
+.mission-card.light .mc-body {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .about-head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-fact:nth-child(3) {
+    border-left: none;
+  }
+  .about-fact:nth-child(n + 3) {
+    border-top: 1px solid var(--gray-2);
+  }
   .mission-grid {
     grid-template-columns: 1fr;
   }
+}
+@media (max-width: 560px) {
+  .about-fact {
+    padding: 20px 16px;
+  }
   .mission-card {
-    padding: 32px 28px;
-    min-height: 0;
+    padding: 28px 20px;
+  }
+  .mc-list li {
+    padding: 16px;
   }
 }

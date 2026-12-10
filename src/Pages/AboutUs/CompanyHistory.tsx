@@ -1,7 +1,12 @@
-import { For } from 'solid-js';
+import { createSignal, For, Show } from 'solid-js';
 import { t } from '../../i18n';
 import './CompanyHistory.css';
+
 export function CompanyHistory() {
+  const groups = () => t('history.groups');
+  const [selected, setSelected] = createSignal(0);
+  const group = () => groups()[selected()] ?? groups()[0];
+
   return (
     <section class="history-section">
       <span class="eyebrow">{t('history.eyebrow')}</span>
@@ -12,37 +17,62 @@ export function CompanyHistory() {
         {t('history.sub2')}
       </p>
 
-      <div class="timeline">
-        <For each={t('history.groups')}>
-          {(group) => (
-            <div class="tl-group">
-              <div class="tl-year-row">
-                <div class="tl-year-badge">{group.year}</div>
-                <div class="tl-year-dot"></div>
+      <div class="hist">
+        {/* year picker — vertical on desktop, scrollable pills on mobile */}
+        <nav class="hist-years" aria-label={t('history.years')}>
+          <For each={groups()}>
+            {(g, i) => (
+              <button
+                type="button"
+                class="hist-year"
+                classList={{ active: selected() === i() }}
+                aria-pressed={selected() === i()}
+                onClick={() => setSelected(i())}
+              >
+                <span class="hist-year-num">{g.year}</span>
+                <span class="hist-year-count">{g.events.length}</span>
+              </button>
+            )}
+          </For>
+        </nav>
+
+        <Show when={group()} keyed>
+          {(g) => (
+            <div class="hist-panel">
+              <div class="hist-panel-head">
+                <span class="hist-panel-year">{g.year}</span>
+                <span class="hist-panel-count">
+                  {t('history.count', { n: String(g.events.length) })}
+                </span>
               </div>
 
-              <div class="tl-events">
-                <For each={group.events}>
-                  {(event) => (
-                    <div
-                      class={`tl-event ${event.highlight ? 'highlight' : ''}`}
+              <ol class="hist-list">
+                <For each={g.events}>
+                  {(event, i) => (
+                    <li
+                      class="hist-item"
+                      classList={{ key: event.highlight }}
+                      style={{ '--i': i() }}
                     >
-                      <div class="tl-event-inner">
-                        <div class="tl-event-meta">
-                          <span class="tl-month">{event.month}</span>
-                          <span class="tl-tag">{event.tag}</span>
+                      <span class="hist-month">{event.month}</span>
+                      <span class="hist-dot" />
+                      <div class="hist-card">
+                        <div class="hist-meta">
+                          <span class="hist-tag">{event.tag}</span>
+                          <Show when={event.highlight}>
+                            <span class="hist-key">{t('history.key')}</span>
+                          </Show>
                         </div>
-
-                        <div class="tl-event-title">{event.title}</div>
-                        <div class="tl-event-desc">{event.desc}</div>
+                        <h3 class="hist-title">{event.title}</h3>
+                        <p class="hist-desc">{event.desc}</p>
                       </div>
-                    </div>
+                    </li>
                   )}
                 </For>
-              </div>
+              </ol>
             </div>
           )}
-        </For>
+        </Show>
       </div>
     </section>
   );
