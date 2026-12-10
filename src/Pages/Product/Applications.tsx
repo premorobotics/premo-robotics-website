@@ -1,13 +1,22 @@
 // src/components/Applications.tsx
 import { Component, For } from 'solid-js';
-import { apps, AppItem } from '../data/content';
-import { IMGS, ImgKey } from '../../assets/images';
 import { useReveal } from '../hooks/useReveal';
 import styles from './Applications.module.css';
 import { t } from '../../i18n';
 import type { Dictionary } from '../../locales/ko';
 
 type AppId = keyof Dictionary['applications']['items'];
+
+interface AppItem {
+  id: AppId;
+  img: string;
+}
+
+const APPS: AppItem[] = [
+  { id: 'app1', img: '/images/application-1.png' },
+  { id: 'app2', img: '/images/application-2.png' },
+  { id: 'app3', img: '/images/application-3.png' },
+];
 
 interface AppCardProps {
   item: AppItem;
@@ -16,16 +25,12 @@ interface AppCardProps {
 const AppCard: Component<AppCardProps> = (props) => {
   let cardRef!: HTMLDivElement;
   useReveal(() => cardRef);
-  const text = () => t('applications.items')[props.item.imgKey as AppId];
+  const text = () => t('applications.items')[props.item.id];
 
   return (
     <div ref={cardRef} class={`${styles.appCard} reveal`}>
       <div class={styles.appImg}>
-        <img
-          src={IMGS[props.item.imgKey as ImgKey]}
-          alt={text().title}
-          loading="lazy"
-        />
+        <img src={props.item.img} alt={text().title} loading="lazy" />
       </div>
       <div class={styles.appCardBody}>
         <h4>{text().title}</h4>
@@ -48,7 +53,7 @@ const Applications: Component = () => {
       </div>
 
       <div class={styles.appGrid}>
-        <For each={apps}>{(item) => <AppCard item={item} />}</For>
+        <For each={APPS}>{(item) => <AppCard item={item} />}</For>
       </div>
     </section>
   );
