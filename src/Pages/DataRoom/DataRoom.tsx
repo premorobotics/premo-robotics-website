@@ -20,9 +20,9 @@ export function DataRoom() {
     <section id="notice">
       <div class="notice-header-row">
         <div class="notice-header-left">
-          <h2 class="section-title ">자료실</h2>
-          <div class="divider "></div>
-          <p class="section-sub ">주식회사 프리모 로보틱스의 자료실입니다.</p>
+          <span class="eyebrow">Resources</span>
+          <h2 class="section-title">자료실</h2>
+          <p class="section-sub">주식회사 프리모 로보틱스의 자료실입니다.</p>
         </div>
         <button
           class="admin-btn"
@@ -39,7 +39,7 @@ export function DataRoom() {
         </button>
       </div>
 
-      <div class="notice-table-wrap ">
+      <div class="notice-table-wrap">
         <table class="notice-table">
           <thead>
             <tr>
@@ -128,9 +128,9 @@ export function DataRoom() {
                               <Dialog.Positioner>
                                 <Dialog.Content
                                   style={{
-                                    padding: '2rem',
-                                    width: '50%',
-                                    height: '90%',
+                                    padding: '2.5rem',
+                                    width: 'min(760px, 100%)',
+                                    height: 'min(85vh, 820px)',
                                   }}
                                 >
                                   <ViewModal
@@ -171,27 +171,13 @@ export function DataRoom() {
           >
             {(pageIndex) => {
               return (
-                <div
+                <button
+                  type="button"
+                  class={`page-btn${selectedPage() === pageIndex ? ' active' : ''}`}
                   onClick={() => setSelectedPage(pageIndex)}
-                  style={{
-                    cursor: 'pointer',
-                    width: '2rem',
-                    height: '2rem',
-                    display: 'flex',
-                    'align-items': 'center',
-                    'justify-content': 'center',
-                    'border-width': '1px',
-                    'border-color': 'var(--gray-2)',
-                    'border-radius': '0.5rem',
-                    'border-style': 'solid',
-                    background:
-                      selectedPage() === pageIndex
-                        ? 'var(--gray-2)'
-                        : 'transparent',
-                  }}
                 >
-                  <span>{pageIndex + 1}</span>
-                </div>
+                  {pageIndex + 1}
+                </button>
               );
             }}
           </For>

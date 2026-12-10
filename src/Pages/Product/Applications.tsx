@@ -37,8 +37,8 @@ const Applications: Component = () => {
   return (
     <section id="applications">
       <div ref={headerRef} class={`${styles.appHeader} reveal`}>
+        <span class="eyebrow">Applications</span>
         <h2 class="section-title">응용 분야</h2>
-        <div class="divider" />
         <p class="section-sub">
           반도체, 식품, 연구기관 등 다양한 분야에서 Premo Robotics의 정밀 이송
           시스템이 활용됩니다.

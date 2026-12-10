@@ -2,12 +2,7 @@
    Section wrapper
 ───────────────────────────────────── */
 .pd {
-  font-family:
-    'Pretendard',
-    -apple-system,
-    sans-serif;
-  padding: 100px 60px;
-  border-bottom: 1px solid var(--gray-2, #e8ecf2);
+  padding: var(--section-gap) var(--gutter);
 }
 
 .pd--light {
@@ -22,11 +17,9 @@
 
 .pd-inner {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 64px;
   align-items: start;
-  max-width: 960px;
-  margin: 0 auto;
 }
 
 /* ─────────────────────────────────────
@@ -35,15 +28,18 @@
 .pd-visual {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
 }
 
 /* 메인 이미지 */
 .pd-hero-img {
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  background: #111;
-  aspect-ratio: 16 / 9;
+  background: var(--white);
+  border: 1px solid var(--gray-2);
+  aspect-ratio: 4 / 3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,10 +61,10 @@
 
 .pd-drawing-thumb {
   position: relative;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   cursor: pointer;
-  background: #f8f8f8;
+  background: var(--white);
   border: 1px solid var(--gray-2, #e8ecf2);
   aspect-ratio: 16 / 7;
 }
@@ -94,7 +90,8 @@
 .pd-drawing-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 87, 255, 0.82);
+  background: rgba(11, 14, 20, 0.55);
+  backdrop-filter: blur(4px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -173,7 +170,7 @@
 }
 
 .pd-category {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -190,11 +187,11 @@
 }
 
 .pd-name {
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 800;
-  letter-spacing: -1px;
-  line-height: 1.05;
-  margin-bottom: 6px;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin-bottom: 8px;
 }
 
 .pd--light .pd-name,
@@ -206,47 +203,44 @@
 }
 
 .pd-subtitle {
-  font-family: 'Space Mono', monospace;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 10px;
+  order: -1;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
 }
 
 .pd--light .pd-subtitle,
 .pd--gray .pd-subtitle {
-  color: var(--gray-3, #9ba5b4);
+  color: var(--blue);
 }
 .pd--dark .pd-subtitle {
   color: rgba(255, 255, 255, 0.4);
 }
 
 .pd-tagline {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin-bottom: 0;
 }
 
 .pd--light .pd-tagline,
 .pd--gray .pd-tagline {
-  color: var(--gray-4, #4a5568);
+  color: var(--text);
 }
 .pd--dark .pd-tagline {
   color: rgba(255, 255, 255, 0.6);
 }
 
 .pd-divider {
-  width: 40px;
-  height: 3px;
-  background: var(--blue, #0057ff);
-  border-radius: 2px;
-  margin: 20px 0;
+  height: 20px;
 }
 
 .pd-desc {
   font-size: 16px;
   line-height: 1.8;
   white-space: pre-line;
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 
 .pd--light .pd-desc,
@@ -259,15 +253,13 @@
 
 /* 스펙 테이블 */
 .pd-spec-table {
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid;
-  margin-bottom: 24px;
+  border-top: 2px solid;
+  margin-bottom: 28px;
 }
 
 .pd--light .pd-spec-table,
 .pd--gray .pd-spec-table {
-  border-color: var(--gray-2, #e8ecf2);
+  border-color: var(--text);
 }
 .pd--dark .pd-spec-table {
   border-color: rgba(255, 255, 255, 0.08);
@@ -275,7 +267,7 @@
 
 .pd-spec-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   border-bottom: 1px solid;
   transition: background 0.15s;
 }
@@ -288,15 +280,9 @@
   border-color: rgba(255, 255, 255, 0.06);
 }
 
-.pd-spec-row:last-child {
-  border-bottom: none;
-}
-
-.pd--light .pd-spec-row:hover {
-  background: var(--blue-faint, #ebf1ff);
-}
+.pd--light .pd-spec-row:hover,
 .pd--gray .pd-spec-row:hover {
-  background: rgba(0, 87, 255, 0.05);
+  background: rgba(17, 24, 39, 0.025);
 }
 .pd--dark .pd-spec-row:hover {
   background: rgba(255, 255, 255, 0.04);
@@ -304,20 +290,17 @@
 
 .pd-spec-label,
 .pd-spec-value {
-  padding: 11px 16px;
-  font-size: 16px;
+  padding: 13px 4px;
+  font-size: 15px;
 }
 
 .pd-spec-label {
-  font-weight: 600;
-  border-right: 1px solid;
+  font-weight: 500;
 }
 
 .pd--light .pd-spec-label,
 .pd--gray .pd-spec-label {
-  color: var(--black, #0a0a0f);
-  border-color: var(--gray-2, #e8ecf2);
-  background: var(--gray-1, #f5f7fa);
+  color: var(--gray-4);
 }
 
 .pd--dark .pd-spec-label {
@@ -327,14 +310,13 @@
 }
 
 .pd-spec-value {
-  font-family: 'Space Mono', monospace;
-  font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .pd--light .pd-spec-value,
 .pd--gray .pd-spec-value {
-  color: var(--blue-dark, #003acc);
+  color: var(--text);
 }
 .pd--dark .pd-spec-value {
   color: var(--blue-light, #3d82ff);
@@ -348,16 +330,19 @@
 }
 
 .pd-tag {
-  font-size: 16px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
 }
 
-.pd--light .pd-tag,
+.pd--light .pd-tag {
+  color: var(--gray-4);
+  background: var(--gray-1);
+}
 .pd--gray .pd-tag {
-  color: var(--blue-dark, #003acc);
-  background: var(--blue-faint, #ebf1ff);
+  color: var(--gray-4);
+  background: var(--white);
 }
 
 .pd--dark .pd-tag {
@@ -372,8 +357,8 @@
 .pd-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  background: rgba(0, 0, 0, 0.88);
+  z-index: 2000;
+  background: rgba(11, 14, 20, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -394,7 +379,7 @@
 .pd-lightbox-inner {
   position: relative;
   background: #fff;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
   max-width: 90vw;
   max-height: 90vh;
@@ -475,22 +460,12 @@
    Responsive
 ───────────────────────────────────── */
 @media (max-width: 1024px) {
-  .pd {
-    padding: 80px 40px;
-  }
   .pd-inner {
-    gap: 48px;
-  }
-  .pd-visual {
-    position: static;
+    gap: 40px;
   }
 }
 
-@media (max-width: 768px) {
-  .pd {
-    padding: 64px 24px;
-  }
-
+@media (max-width: 860px) {
   .pd-inner {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -506,10 +481,6 @@
 }
 
 @media (max-width: 480px) {
-  .pd {
-    padding: 48px 20px;
-  }
-
   .pd-spec-row {
     grid-template-columns: 1fr;
   }

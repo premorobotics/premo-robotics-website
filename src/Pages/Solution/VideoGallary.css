@@ -1,3 +1,7 @@
+.video-section {
+  background: var(--gray-1);
+}
+
 .video-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6,18 +10,17 @@
 }
 
 .video-card {
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  border: 1px solid var(--gray-2);
   background: var(--white);
+  border: 1px solid var(--gray-2);
   transition:
-    transform 0.2s,
-    border-color 0.2s;
-  cursor: pointer;
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
 }
 .video-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(0, 87, 255, 0.25);
+  box-shadow: var(--shadow-lg);
 }
 .video-card:hover .play-btn {
   background: var(--blue);
@@ -115,7 +118,7 @@
   right: 10px;
   background: rgba(0, 0, 0, 0.75);
   color: #fff;
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 700;
   padding: 3px 8px;
@@ -124,31 +127,27 @@
 }
 
 .video-info {
-  padding: 18px 20px 20px;
+  padding: 24px 28px 28px;
 }
 .video-tag {
   display: inline-block;
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--blue);
   margin-bottom: 8px;
 }
 .video-title {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
-  color: var(--black);
-  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.45;
   margin-bottom: 8px;
 }
 .video-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 16px;
-  color: var(--gray-3);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--gray-4);
 }
 .meta-dot {
   width: 3px;
@@ -170,7 +169,7 @@
   padding: 6px 14px;
   cursor: pointer;
   transition: background 0.15s;
-  font-family: 'Pretendard', sans-serif;
+  font-family: inherit;
 }
 .watch-btn:hover {
   background: #d6e4ff;
@@ -178,4 +177,13 @@
 .watch-btn svg {
   width: 12px;
   height: 12px;
+}
+
+@media (max-width: 860px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+  .video-info {
+    padding: 20px;
+  }
 }

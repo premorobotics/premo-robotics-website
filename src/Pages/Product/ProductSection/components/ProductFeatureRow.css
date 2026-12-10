@@ -61,7 +61,7 @@
 
 /* eyebrow */
 .feat-eyebrow {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -148,7 +148,7 @@
 }
 
 .fs-v {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 700;
 }

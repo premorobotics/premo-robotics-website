@@ -204,7 +204,8 @@ export function CompanyHistory() {
   ];
 
   return (
-    <section class="section">
+    <section class="history-section">
+      <span class="eyebrow">History</span>
       <h2 class="section-title">프리모 로보틱스 연혁</h2>
       <p class="section-sub">
         No Coding — 제어 프로그램이 필요없는 모션.

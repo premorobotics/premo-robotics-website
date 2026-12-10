@@ -34,7 +34,7 @@ export function NavBar(props: {
           handleNavigate('main');
         }}
       >
-        <img src={logo} style="width:8rem;" alt="logo" />
+        <img src={logo} alt="Premo Robotics" />
       </A>
 
       {/* 데스크탑 메뉴 */}
@@ -64,9 +64,8 @@ export function NavBar(props: {
           props?.onNavigate('contact');
         }}
         class="nav-cta"
-        style={{ 'font-weight': 'bold', cursor: 'pointer' }}
       >
-        Contact Us
+        문의하기
       </A>
 
       {/* 햄버거 버튼 (모바일) */}
@@ -74,6 +73,7 @@ export function NavBar(props: {
         class={`hamburger-btn${menuOpen() ? ' open' : ''}`}
         onClick={() => setMenuOpen((v) => !v)}
         aria-label="메뉴 열기"
+        aria-expanded={menuOpen()}
       >
         <span />
         <span />
@@ -107,9 +107,8 @@ export function NavBar(props: {
             handleNavigate('contact');
           }}
           class="mobile-cta"
-          style={{ cursor: 'pointer' }}
         >
-          Contact Us
+          문의하기
         </A>
       </div>
     </nav>

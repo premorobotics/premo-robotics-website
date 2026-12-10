@@ -2,12 +2,12 @@ import './CompanyNews.css';
 
 export function CompanyNews() {
   return (
-    <section>
+    <section class="news-section">
+      <span class="eyebrow">Newsroom</span>
       <h2 class="section-title">언론 보도</h2>
       <p class="section-sub">
         프리모 로보틱스의 최신 소식과 기술을 국내 주요 매체에서 확인하세요.
       </p>
-      <div class="divider"></div>
 
       <div class="news-layout">
         <a
@@ -16,21 +16,12 @@ export function CompanyNews() {
           target="_blank"
           rel="noopener"
         >
-          <div /*class="featured-visual"*/>
-            <div
-            // class="featured-visual-inner"
-            >
-              <img
-                style={{
-                  width: '100%',
-                  height: '50%',
-                  'object-fit': 'cover',
-                  display: 'block',
-                  'object-position': 'center',
-                }}
-                src={'/images/article-image.png'}
-              />
-            </div>
+          <div class="featured-visual">
+            <img
+              src={'/images/article-image.png'}
+              alt="AW2025 프리모 로보틱스 부스"
+              loading="lazy"
+            />
           </div>
           <div class="featured-body">
             <div class="featured-meta">

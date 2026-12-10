@@ -2,29 +2,26 @@
    Section
 ───────────────────────────────────────── */
 .location-section {
-  padding: 120px 60px;
   background: var(--white, #ffffff);
-  font-family:
-    'Pretendard',
-    -apple-system,
-    sans-serif;
+  font-family: inherit;
   color: var(--text, #1a202c);
 }
 
 .location-inner {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
   align-items: stretch;
-  max-width: 960px;
-  margin: 0 auto;
+}
+.location-info .section-title {
+  margin-bottom: 32px;
 }
 
 /* ─────────────────────────────────────────
    Left: Info panel
 ───────────────────────────────────────── */
 .sl {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px;
   letter-spacing: 4px;
   text-transform: uppercase;
@@ -54,24 +51,23 @@
    Office Tabs
 ───────────────────────────────────────── */
 .office-tabs {
-  display: flex;
-  gap: 8px;
+  display: inline-flex;
+  gap: 2px;
   margin-bottom: 32px;
+  padding: 4px;
+  background: var(--gray-1);
+  border-radius: var(--radius-pill);
 }
-
 .office-tab {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 18px;
-  border-radius: 100px;
-  border: 1.5px solid var(--gray-2, #e8ecf2);
-  background: var(--white, #ffffff);
-  color: var(--gray-3, #9ba5b4);
-  font-family:
-    'Pretendard',
-    -apple-system,
-    sans-serif;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--gray-4);
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -84,18 +80,17 @@
 }
 
 .office-tab:hover {
-  border-color: var(--blue, #0057ff);
-  color: var(--blue, #0057ff);
+  color: var(--text);
 }
 
 .office-tab.is-active {
-  background: var(--blue, #0057ff);
-  border-color: var(--blue, #0057ff);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(0, 87, 255, 0.25);
+  background: var(--white);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
 }
 
 .office-tab-dot {
+  display: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -137,11 +132,8 @@
 }
 
 .info-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--gray-3, #9ba5b4);
   margin-bottom: 4px;
 }
@@ -221,10 +213,10 @@
 ───────────────────────────────────────── */
 .location-map {
   position: relative;
-  border-radius: 20px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
   border: 1px solid var(--gray-2, #e8ecf2);
-  min-height: 440px;
+  min-height: 480px;
   background: var(--gray-1, #f5f7fa);
 }
 
@@ -322,10 +314,6 @@
 }
 
 @media (max-width: 640px) {
-  .location-section {
-    padding: 80px 24px;
-  }
-
   .office-tabs {
     flex-wrap: wrap;
   }

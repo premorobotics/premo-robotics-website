@@ -62,7 +62,7 @@
   border-color: var(--blue);
 }
 .pcu-letter {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 28px;
   font-weight: 700;
   color: var(--blue);
@@ -73,7 +73,7 @@
   color: #fff;
 }
 .pcu-abbr {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -89,7 +89,7 @@
   opacity: 0.85;
 }
 .pcu-step-num {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -186,7 +186,7 @@
   transform: translateY(-3px);
 }
 .benefit-num {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 28px;
   font-weight: 700;
   color: var(--blue-faint);
@@ -226,7 +226,7 @@
 .benefit-tag {
   display: inline-block;
   margin-top: 14px;
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.05em;

@@ -49,8 +49,8 @@ export function Location() {
       <div class="location-inner">
         {/* ── 텍스트 패널 ── */}
         <div class="location-info">
-          <h2 class="location-title">찾아오시는 방법</h2>
-          <div class="location-divider" />
+          <span class="eyebrow">Location</span>
+          <h2 class="section-title">찾아오시는 길</h2>
 
           {/* 사무소 탭 */}
           <div class="office-tabs">
