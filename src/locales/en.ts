@@ -404,7 +404,7 @@ export const en: Dictionary = {
   tech: {
     eyebrow: 'Core Technology',
     title: 'Core technology',
-    sub: 'Over a decade of R&D and sustained investment have produced our own parallel-computing-based motion control technology.',
+    sub: 'Distributed control built on parallel computing — transport systems anyone can run right away, with no complex control programming.',
     cards: [
       {
         name: 'No-code products',
@@ -468,6 +468,17 @@ export const en: Dictionary = {
     eyebrow: 'Architecture',
     title1: 'Hardware and software,',
     title2: 'fully integrated',
+    sub: 'The host controller only sends commands; each driver decides for itself and moves its movers. Select an item to see that layer in the diagram.',
+    diagram: {
+      caption: 'Premo distributed control architecture',
+      controller: 'PLC · Host controller',
+      controllerSub: 'Sends target positions only',
+      network: 'High-speed network',
+      networkSub: 'CC-Link V2 / EtherCAT',
+      driver: 'Smart Driver',
+      driverSub: 'Onboard computing',
+      track: 'Transport track — every mover moves independently',
+    },
     cards: [
       {
         label: 'NETWORK',

@@ -399,7 +399,7 @@ export const ko = {
   tech: {
     eyebrow: 'Core Technology',
     title: '핵심 기술',
-    sub: '10년 이상의 연구개발과 지속적인 기술 투자로 독자적인 병렬 컴퓨팅 기반 모션 제어 기술을 구축하였습니다.',
+    sub: '병렬 컴퓨팅 기반 분산 제어 기술로, 복잡한 제어 프로그램 없이 누구나 즉시 운영할 수 있는 이송 시스템을 만듭니다.',
     cards: [
       {
         name: '제품의 노코딩 구현',
@@ -415,7 +415,7 @@ export const ko = {
       },
       {
         name: '커스텀 솔루션',
-        desc: '다축 다중 헤드 기발 제어기술로 조립/확장이 용이하여 다양한 산업에 유연하게 작용',
+        desc: '다축 다중 헤드 기반 제어 기술로 조립·확장이 쉬워 다양한 산업에 유연하게 적용',
       },
     ],
   },
@@ -463,6 +463,17 @@ export const ko = {
     eyebrow: 'Architecture',
     title1: '하드웨어와 소프트웨어가',
     title2: '완벽하게 통합된 기술',
+    sub: '상위 제어기는 명령만 내리고, 각 드라이버가 스스로 판단해 Mover를 움직입니다. 항목을 선택하면 구조도에서 해당 계층을 볼 수 있습니다.',
+    diagram: {
+      caption: '프리모 분산 제어 구조',
+      controller: 'PLC · 상위 제어기',
+      controllerSub: '목표 위치만 전달',
+      network: '고속 네트워크',
+      networkSub: 'CC-Link V2 / EtherCAT',
+      driver: 'Smart Driver',
+      driverSub: '온보드 연산',
+      track: '이송 트랙 — 모든 Mover가 독립적으로 이동',
+    },
     cards: [
       {
         label: 'NETWORK',
