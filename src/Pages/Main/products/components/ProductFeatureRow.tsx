@@ -1,5 +1,7 @@
 import { Component, For } from 'solid-js';
+import { A } from '@solidjs/router';
 import type { ProductSection } from '../types';
+import { setPage } from '../../../../GlobalState';
 import './ProductFeatureRow.css';
 
 interface Props {
@@ -10,26 +12,40 @@ const ProductFeatureRow: Component<Props> = (props) => {
   const p = props.product;
 
   return (
-    <div
+    <A
+      href="/product"
+      onClick={() => setPage('product')}
       id={p.id}
-      class={`feat-row feat-row--${p.variant}${p.reverse ? ' feat-row--reverse' : ''}`}
+      class="feat-card"
     >
-      {/* 이미지 */}
       <div class="feat-img">
-        <img src={p.img} alt={p.imgAlt} style={p.imgStyle ?? ''} />
-        <div class="feat-img-overlay" />
+        <img src={p.img} alt={p.imgAlt} loading="lazy" />
       </div>
 
-      {/* 텍스트 */}
       <div class="feat-body">
-        <h2 class="feat-title">{p.name}</h2>
+        <div class="feat-eyebrow">{p.eyebrow}</div>
+        <h3 class="feat-title">{p.name}</h3>
         <p class="feat-desc">{p.desc}</p>
 
-        <div class="feat-tags">
-          <For each={p.tags}>{(tag) => <span class="ftag">{tag}</span>}</For>
+        <div class="feat-foot">
+          <div class="feat-tags">
+            <For each={p.tags}>{(tag) => <span class="ftag">{tag}</span>}</For>
+          </div>
+          <span class="feat-arrow" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </span>
         </div>
       </div>
-    </div>
+    </A>
   );
 };
 

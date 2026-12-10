@@ -141,7 +141,7 @@
 }
 
 .iib-val {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 18px;
   font-weight: 700;
   color: var(--blue-light, #3d82ff);

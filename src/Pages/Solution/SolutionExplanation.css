@@ -1,8 +1,5 @@
 .section {
-  font-family:
-    'Pretendard',
-    -apple-system,
-    sans-serif;
+  font-family: inherit;
   padding: 60px 40px;
   background: var(--white);
   color: var(--text);

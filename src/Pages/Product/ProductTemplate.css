@@ -5,7 +5,7 @@
 }
 
 body {
-  font-family: 'Pretendard', sans-serif;
+  font-family: inherit;
   color: var(--text);
   background: var(--white);
   overflow-x: hidden;
@@ -48,7 +48,7 @@ body {
 }
 
 .hero-eyebrow {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px;
   letter-spacing: 4px;
   text-transform: uppercase;
@@ -139,7 +139,7 @@ body {
 }
 
 .stat-num {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 32px;
   font-weight: 700;
   color: var(--white);
@@ -163,7 +163,7 @@ section {
 }
 
 .section-label {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px;
   letter-spacing: 4px;
   text-transform: uppercase;
@@ -172,7 +172,7 @@ section {
 }
 
 .section-title {
-  font-family: 'Pretendard', sans-serif;
+  font-family: inherit;
   font-size: clamp(36px, 5vw, 56px);
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -254,7 +254,7 @@ section {
 }
 
 .product-tag {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 10px;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -287,7 +287,7 @@ section {
   background: var(--blue-faint);
   color: var(--blue-dark);
   font-size: 11px;
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   padding: 4px 10px;
   border-radius: 2px;
   letter-spacing: 0.5px;
@@ -341,7 +341,7 @@ table.spec-table {
 }
 
 table.spec-table caption {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -370,7 +370,7 @@ table.spec-table td:first-child {
 table.spec-table td:last-child {
   color: var(--white);
   font-weight: 600;
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 12px;
 }
 
@@ -417,7 +417,7 @@ table.spec-table td:last-child {
 }
 
 .timeline-year {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 700;
   color: var(--blue);
@@ -455,7 +455,7 @@ table.spec-table td:last-child {
 }
 
 .event-month {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 10px;
   color: var(--blue);
   width: 28px;
@@ -557,7 +557,7 @@ table.spec-table td:last-child {
 }
 
 .contact-item-label {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 10px;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -624,7 +624,7 @@ footer {
 footer p {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.25);
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
 }
 
 /* SCROLL REVEAL */
