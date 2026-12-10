@@ -1,33 +1,12 @@
-export interface Spec {
-  label: string;
-  value: string;
-}
+import type { Dictionary } from '../../../../locales/ko';
 
+/** Product detail section. Text (tagline, desc, specs, tags) lives in `productDetail.items`. */
 export interface Product {
-  id: string;
-  category: string;
+  id: keyof Dictionary['productDetail']['items'];
   name: string;
   subtitle: string;
-  tagline: string;
-  desc: string;
-  specs: Spec[];
-  tags: string[];
   heroImg: string;
   drawingImg: string;
   drawingFile: string;
-  drawingLabel: string;
-  variant: 'light' | 'dark' | 'gray';
-}
-
-export interface GalleryItem {
-  img: string;
-  alt: string;
-  label: string;
-  imgStyle?: string;
-}
-
-export interface Stat {
-  value: string;
-  suffix: string;
-  label: string;
+  variant: 'light' | 'gray';
 }

@@ -8,7 +8,7 @@
 .pd--light {
   background: var(--white, #fff);
 }
-.pd--dark,
+
 .pd--gray {
   background: var(--white);
 }
@@ -76,11 +76,6 @@
   aspect-ratio: 16 / 7;
 }
 
-.pd--dark .pd-drawing-thumb {
-  background: #1a1a1a;
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
 .pd-drawing-thumb img {
   width: 100%;
   height: 100%;
@@ -130,67 +125,12 @@
   height: 18px;
 }
 
-/* 도면 다운로드 버튼 */
-.pd-drawing-dl {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background 0.2s,
-    transform 0.15s;
-  background: var(--blue-faint, #ebf1ff);
-  color: var(--blue-dark, #003acc);
-  border: 1px solid rgba(0, 87, 255, 0.15);
-}
-
-.pd--dark .pd-drawing-dl {
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.pd-drawing-dl:hover {
-  background: var(--blue, #0057ff);
-  color: #fff;
-  border-color: transparent;
-  transform: translateY(-1px);
-}
-
-.pd-drawing-dl svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
 /* ─────────────────────────────────────
    Body (right column)
 ───────────────────────────────────── */
 .pd-body {
   display: flex;
   flex-direction: column;
-}
-
-.pd-category {
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.pd--light .pd-category,
-.pd--gray .pd-category {
-  color: var(--blue, #0057ff);
-}
-.pd--dark .pd-category {
-  color: var(--blue-light, #3d82ff);
 }
 
 .pd-name {
@@ -205,9 +145,6 @@
 .pd--gray .pd-name {
   color: var(--text);
 }
-.pd--dark .pd-name {
-  color: #fff;
-}
 
 .pd-subtitle {
   order: -1;
@@ -220,9 +157,6 @@
 .pd--gray .pd-subtitle {
   color: var(--blue);
 }
-.pd--dark .pd-subtitle {
-  color: rgba(255, 255, 255, 0.4);
-}
 
 .pd-tagline {
   font-size: 18px;
@@ -234,9 +168,6 @@
 .pd--light .pd-tagline,
 .pd--gray .pd-tagline {
   color: var(--text);
-}
-.pd--dark .pd-tagline {
-  color: rgba(255, 255, 255, 0.6);
 }
 
 .pd-divider {
@@ -254,9 +185,6 @@
 .pd--gray .pd-desc {
   color: var(--gray-4, #4a5568);
 }
-.pd--dark .pd-desc {
-  color: rgba(255, 255, 255, 0.5);
-}
 
 /* 스펙 테이블 */
 .pd-spec-table {
@@ -267,9 +195,6 @@
 .pd--light .pd-spec-table,
 .pd--gray .pd-spec-table {
   border-color: var(--text);
-}
-.pd--dark .pd-spec-table {
-  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .pd-spec-row {
@@ -283,16 +208,10 @@
 .pd--gray .pd-spec-row {
   border-color: var(--gray-2, #e8ecf2);
 }
-.pd--dark .pd-spec-row {
-  border-color: rgba(255, 255, 255, 0.06);
-}
 
 .pd--light .pd-spec-row:hover,
 .pd--gray .pd-spec-row:hover {
   background: rgba(17, 24, 39, 0.025);
-}
-.pd--dark .pd-spec-row:hover {
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .pd-spec-label,
@@ -310,12 +229,6 @@
   color: var(--gray-4);
 }
 
-.pd--dark .pd-spec-label {
-  color: rgba(255, 255, 255, 0.8);
-  border-color: rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.03);
-}
-
 .pd-spec-value {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -324,9 +237,6 @@
 .pd--light .pd-spec-value,
 .pd--gray .pd-spec-value {
   color: var(--text);
-}
-.pd--dark .pd-spec-value {
-  color: var(--blue-light, #3d82ff);
 }
 
 /* 태그 */
@@ -350,12 +260,6 @@
 .pd--gray .pd-tag {
   color: var(--gray-4);
   background: var(--gray-1);
-}
-
-.pd--dark .pd-tag {
-  color: rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* ─────────────────────────────────────
@@ -500,9 +404,6 @@
 
   .pd--light .pd-spec-label {
     border-color: var(--gray-2, #e8ecf2);
-  }
-  .pd--dark .pd-spec-label {
-    border-color: rgba(255, 255, 255, 0.06);
   }
 
   .pd-spec-value {

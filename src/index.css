@@ -409,8 +409,7 @@ section + section {
   padding-top: calc(var(--section-gap) * 0.75);
 }
 
-.eyebrow,
-.section-label {
+.eyebrow {
   display: inline-block;
   font-size: 14px;
   font-weight: 600;
@@ -434,11 +433,6 @@ section + section {
   line-height: 1.7;
   color: var(--gray-4);
   font-weight: 400;
-}
-
-/* the old short blue bar — replaced by whitespace */
-.divider {
-  display: none;
 }
 
 /* ── Buttons ── */
@@ -797,30 +791,8 @@ footer {
   transform: none;
 }
 
-.reveal-stagger > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.7s var(--ease),
-    transform 0.7s var(--ease);
-}
-.reveal-stagger.visible > * {
-  opacity: 1;
-  transform: none;
-}
-.reveal-stagger.visible > *:nth-child(2) {
-  transition-delay: 0.08s;
-}
-.reveal-stagger.visible > *:nth-child(3) {
-  transition-delay: 0.16s;
-}
-.reveal-stagger.visible > *:nth-child(4) {
-  transition-delay: 0.24s;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal-stagger > * {
+  .reveal {
     opacity: 1;
     transform: none;
     transition: none;
@@ -1027,56 +999,7 @@ footer {
 /* ═══════════════════════════════════════════════
    MODALS (shared)
 ═══════════════════════════════════════════════ */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(11, 14, 20, 0.5);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s;
-}
-.modal-overlay.open {
-  opacity: 1;
-  pointer-events: all;
-}
-.modal-box {
-  background: var(--white);
-  border-radius: var(--radius-xl);
-  padding: 40px;
-  width: 100%;
-  max-width: 520px;
-  position: relative;
-  transform: translateY(16px) scale(0.98);
-  transition: transform 0.3s var(--ease);
-  box-shadow: var(--shadow-lg);
-}
-.modal-overlay.open .modal-box {
-  transform: none;
-}
-.modal-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: var(--gray-1);
-  cursor: pointer;
-  font-size: 16px;
-  color: var(--gray-4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.modal-close:hover {
-  background: var(--gray-2);
-}
+
 .modal-title {
   font-size: 26px;
   font-weight: 700;
@@ -1085,172 +1008,9 @@ footer {
   color: var(--text);
   margin-bottom: 8px;
 }
-.modal-sub {
-  font-size: 15px;
-  color: var(--gray-4);
-  margin-bottom: 28px;
-}
-
-.pw-field-wrap {
-  position: relative;
-  margin-bottom: 16px;
-}
-.pw-field,
-.modal-input,
-.modal-select,
-.modal-textarea {
-  width: 100%;
-  border: 1px solid var(--gray-2);
-  border-radius: var(--radius-md);
-  padding: 13px 16px;
-  font-size: 16px;
-  color: var(--text);
-  outline: none;
-  background: var(--white);
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
-}
-.pw-field {
-  padding-right: 48px;
-  letter-spacing: 4px;
-}
-.pw-field::placeholder {
-  letter-spacing: 0;
-  color: var(--gray-3);
-}
-.pw-field:focus,
-.modal-input:focus,
-.modal-select:focus,
-.modal-textarea:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 4px rgba(0, 87, 255, 0.12);
-}
-.pw-field.error {
-  border-color: #d92d20;
-}
-.pw-toggle {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--gray-3);
-}
-.pw-toggle:hover {
-  color: var(--blue);
-}
-.pw-toggle svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.8;
-}
-.pw-error-msg {
-  font-size: 13px;
-  color: #d92d20;
-  margin-bottom: 16px;
-}
-
-.modal-submit-btn,
-.modal-btn-post {
-  width: 100%;
-  background: var(--blue);
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  padding: 15px;
-  border-radius: var(--radius-md);
-  font-size: 15px;
-  font-weight: 600;
-  transition: background 0.2s;
-}
-.modal-submit-btn:hover,
-.modal-btn-post:hover {
-  background: var(--blue-dark);
-}
-
-.write-modal-box {
-  max-width: 20rem;
-}
-.modal-field-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 8px;
-  display: block;
-}
-.modal-input,
-.modal-select,
-.modal-textarea {
-  margin-bottom: 20px;
-}
-.modal-textarea {
-  resize: vertical;
-  min-height: 180px;
-  line-height: 1.7;
-}
-.modal-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.modal-row > div {
-  display: flex;
-  flex-direction: column;
-}
-.modal-row .modal-input,
-.modal-row .modal-select {
-  margin-bottom: 0;
-}
-.modal-pin-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.modal-pin-row input[type='checkbox'] {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--blue);
-  cursor: pointer;
-}
-.modal-pin-row label {
-  font-size: 15px;
-  color: var(--gray-4);
-  cursor: pointer;
-}
-.modal-btn-row {
-  display: flex;
-  gap: 12px;
-  margin-top: 8px;
-}
-.modal-btn-cancel {
-  flex: 1;
-  background: var(--gray-1);
-  color: var(--gray-4);
-  border: none;
-  cursor: pointer;
-  padding: 15px;
-  border-radius: var(--radius-md);
-  font-size: 15px;
-  font-weight: 600;
-}
-.modal-btn-cancel:hover {
-  background: var(--gray-2);
-}
-.modal-btn-post {
-  flex: 2;
-  width: auto;
-}
 
 /* View modal (notice / data room) */
-.view-modal-box {
-  max-width: 680px;
-}
+
 .view-meta {
   display: inline-flex;
   align-items: center;
@@ -1313,48 +1073,6 @@ footer {
   line-height: 1.85;
   color: var(--gray-4);
   white-space: pre-wrap;
-}
-.view-delete-btn {
-  background: none;
-  border: 1px solid #fecdca;
-  color: #d92d20;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.view-delete-btn:hover {
-  background: #fef3f2;
-}
-
-/* Toast */
-.toast {
-  position: fixed;
-  bottom: 32px;
-  right: 32px;
-  z-index: 3000;
-  background: var(--text);
-  color: var(--white);
-  padding: 14px 22px;
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  font-weight: 500;
-  box-shadow: var(--shadow-lg);
-  transform: translateY(16px);
-  opacity: 0;
-  transition: all 0.3s var(--ease);
-  pointer-events: none;
-}
-.toast.show {
-  transform: none;
-  opacity: 1;
-}
-.toast.success {
-  border-left: 3px solid #12b76a;
-}
-.toast.error {
-  border-left: 3px solid #f04438;
 }
 
 /* ═══════════════════════════════════════════════

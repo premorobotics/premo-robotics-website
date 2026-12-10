@@ -2,9 +2,6 @@ import { Component, createSignal, For, Show } from 'solid-js';
 import type { Product } from '../types';
 import './ProductDetail.css';
 import { t } from '../../../../i18n';
-import type { Dictionary } from '../../../../locales/ko';
-
-type ProductId = keyof Dictionary['productDetail']['items'];
 
 interface Props {
   product: Product;
@@ -13,7 +10,7 @@ interface Props {
 const ProductDetail: Component<Props> = (props) => {
   const p = props.product;
   const [drawingOpen, setDrawingOpen] = createSignal(false);
-  const text = () => t('productDetail.items')[p.id as ProductId];
+  const text = () => t('productDetail.items')[p.id];
   const drawingAlt = () => t('productDetail.drawingAlt', { name: p.name });
 
   return (
@@ -53,24 +50,6 @@ const ProductDetail: Component<Props> = (props) => {
                 <span>{t('productDetail.viewLarger')}</span>
               </div>
             </div>
-
-            <Show when={false}>
-              <a href={p.drawingFile} download="true" class="pd-drawing-dl">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                {p.drawingLabel}
-              </a>
-            </Show>
           </div>
         </div>
 

@@ -1,12 +1,9 @@
 import { Component, For } from 'solid-js';
 import { A } from '@solidjs/router';
 import type { ProductSection } from '../types';
-import type { Dictionary } from '../../../../locales/ko';
 import { setPage } from '../../../../GlobalState';
 import { t } from '../../../../i18n';
 import './ProductFeatureRow.css';
-
-type LineupId = keyof Dictionary['lineup']['items'];
 
 interface Props {
   product: ProductSection;
@@ -14,7 +11,7 @@ interface Props {
 
 const ProductFeatureRow: Component<Props> = (props) => {
   const p = props.product;
-  const text = () => t('lineup.items')[p.id as LineupId];
+  const text = () => t('lineup.items')[p.id];
 
   return (
     <A
