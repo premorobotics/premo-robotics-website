@@ -35,6 +35,7 @@
     "@ark-ui/solid": "^5.35.0",
     "@emailjs/browser": "^4.4.1",
     "@fontsource/pretendard": "^5.2.5",
+    "@solid-primitives/i18n": "^3.0.1",
     "@solidjs/router": "^0.16.1",
     "@supabase/supabase-js": "^2.108.2",
     "@tabler/icons-solidjs": "^3.44.0",
