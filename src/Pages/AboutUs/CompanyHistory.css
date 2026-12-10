@@ -1,5 +1,5 @@
 .history-section {
-  background: var(--gray-1);
+  background: var(--white);
 }
 
 /* ── Timeline: year column | events column ── */
@@ -56,7 +56,7 @@
   transition: background 0.2s;
 }
 .tl-event-inner:hover {
-  background: var(--white);
+  background: var(--gray-1);
 }
 
 .tl-event-meta {

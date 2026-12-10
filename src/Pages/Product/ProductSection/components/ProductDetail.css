@@ -8,11 +8,18 @@
 .pd--light {
   background: var(--white, #fff);
 }
-.pd--dark {
-  background: var(--black, #0a0a0f);
-}
+.pd--dark,
 .pd--gray {
-  background: var(--gray-1, #f5f7fa);
+  background: var(--white);
+}
+
+/* separate consecutive products with a hairline instead of colour bands */
+.pd + .pd {
+  padding-top: 0;
+}
+.pd + .pd .pd-inner {
+  padding-top: var(--section-gap);
+  border-top: 1px solid var(--gray-2);
 }
 
 .pd-inner {
@@ -342,7 +349,7 @@
 }
 .pd--gray .pd-tag {
   color: var(--gray-4);
-  background: var(--white);
+  background: var(--gray-1);
 }
 
 .pd--dark .pd-tag {

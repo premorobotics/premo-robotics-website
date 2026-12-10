@@ -382,7 +382,7 @@ section + section {
    CORE TECH (technology page, top)
 ═══════════════════════════════════════════════ */
 #core-tech {
-  background: var(--gray-1);
+  background: var(--white);
 }
 #core-tech > p {
   max-width: 640px;
@@ -448,7 +448,7 @@ section + section {
    CONTACT
 ═══════════════════════════════════════════════ */
 #contact {
-  background: var(--gray-1);
+  background: var(--white);
   min-height: calc(100vh - var(--nav-h));
 }
 
