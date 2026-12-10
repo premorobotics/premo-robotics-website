@@ -44,7 +44,7 @@
 .pd-hero-img {
   border-radius: var(--radius-xl);
   overflow: hidden;
-  background: var(--white);
+  background: var(--media-bg);
   border: 1px solid var(--gray-2);
   aspect-ratio: 4 / 3;
   display: flex;
@@ -71,7 +71,7 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   cursor: pointer;
-  background: var(--white);
+  background: var(--media-bg);
   border: 1px solid var(--gray-2, #e8ecf2);
   aspect-ratio: 16 / 7;
 }
@@ -203,7 +203,7 @@
 
 .pd--light .pd-name,
 .pd--gray .pd-name {
-  color: var(--black, #0a0a0f);
+  color: var(--text);
 }
 .pd--dark .pd-name {
   color: #fff;
@@ -385,7 +385,7 @@
 
 .pd-lightbox-inner {
   position: relative;
-  background: #fff;
+  background: var(--media-bg);
   border-radius: var(--radius-xl);
   overflow: hidden;
   max-width: 90vw;

@@ -44,6 +44,57 @@
   --font:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
     'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+
+  /* theme-aware surfaces */
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --nav-bg-solid: rgba(255, 255, 255, 0.98);
+  --hairline: rgba(17, 24, 39, 0.06);
+  --hover: rgba(17, 24, 39, 0.04);
+  --media-bg: #ffffff; /* product renders ship with white backgrounds */
+  --pinned-hover: #e3ecff;
+  --error-bg: #fef3f2;
+  --error-fg: #b42318;
+  --success-bg: #ecfdf3;
+  --success-fg: #067647;
+
+  color-scheme: light;
+}
+
+/* ═══════════════════════════════════════════════
+   DARK THEME — same token names, dark values
+═══════════════════════════════════════════════ */
+[data-theme='dark'] {
+  --blue: #3d7eff;
+  --blue-light: #6ea2ff;
+  --blue-dark: #2563eb;
+  --blue-faint: rgba(61, 126, 255, 0.14);
+
+  --white: #0e1117; /* page / card surface */
+  --black: #07090d; /* always-dark blocks (footer, hero) */
+  --gray-1: #171b23;
+  --gray-2: #262c38;
+  --gray-3: #7f8898;
+  --gray-4: #aab2c0;
+  --text: #edf0f5;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md:
+    0 4px 12px -2px rgba(0, 0, 0, 0.45), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg:
+    0 24px 48px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  --nav-bg: rgba(14, 17, 23, 0.78);
+  --nav-bg-solid: rgba(14, 17, 23, 0.98);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hover: rgba(255, 255, 255, 0.06);
+  --media-bg: #eef0f4; /* keep white-backed renders readable, slightly dimmed */
+  --pinned-hover: rgba(61, 126, 255, 0.2);
+  --error-bg: rgba(240, 68, 56, 0.12);
+  --error-fg: #fda29b;
+  --success-bg: rgba(18, 183, 106, 0.12);
+  --success-fg: #75e0a7;
+
+  color-scheme: dark;
 }
 
 *,
@@ -113,10 +164,10 @@ nav {
   gap: 24px;
   padding: 0 var(--gutter);
   height: var(--nav-h);
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--nav-bg);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(17, 24, 39, 0.06);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .nav-logo {
@@ -129,6 +180,10 @@ nav {
   display: block;
   height: 34px;
   width: auto !important;
+}
+/* the logo artwork is dark-on-light; lift its dark greys on dark backgrounds */
+[data-theme='dark'] .nav-logo img {
+  filter: brightness(1.9) saturate(0.9);
 }
 
 .nav-links {
@@ -154,7 +209,7 @@ nav {
 }
 .nav-links a:hover {
   color: var(--text);
-  background: rgba(17, 24, 39, 0.04);
+  background: var(--hover);
 }
 .nav-links a.active {
   color: var(--blue);
@@ -166,7 +221,7 @@ nav {
   align-items: center;
   gap: 6px;
   background: var(--text);
-  color: #fff;
+  color: var(--white);
   padding: 10px 20px;
   border-radius: var(--radius-pill);
   font-size: 14px;
@@ -178,6 +233,42 @@ nav {
 }
 .nav-cta:hover {
   background: var(--blue);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-2);
+  background: transparent;
+  color: var(--gray-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.theme-toggle:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.theme-toggle svg {
+  animation: themeIconIn 0.35s var(--ease);
+}
+@keyframes themeIconIn {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
+  }
 }
 
 .hamburger-btn {
@@ -218,7 +309,7 @@ nav {
   top: var(--nav-h);
   left: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--nav-bg-solid);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--gray-2);
   box-shadow: var(--shadow-lg);
@@ -261,7 +352,7 @@ nav {
   padding: 14px;
   text-align: center;
   background: var(--text);
-  color: #fff;
+  color: var(--white);
   border-radius: var(--radius-md);
   font-size: 15px;
   font-weight: 600;
@@ -566,12 +657,12 @@ a.contact-info-val:hover {
   border-radius: var(--radius-sm);
 }
 .form-msg--error {
-  color: #b42318;
-  background: #fef3f2;
+  color: var(--error-fg);
+  background: var(--error-bg);
 }
 .form-msg--success {
-  color: #067647;
-  background: #ecfdf3;
+  color: var(--success-fg);
+  background: var(--success-bg);
 }
 
 .form-submit {
@@ -604,6 +695,7 @@ a.contact-info-val:hover {
 ═══════════════════════════════════════════════ */
 footer {
   background: var(--black);
+  border-top: 1px solid var(--hairline);
   color: rgba(255, 255, 255, 0.6);
   padding: 72px var(--gutter) 40px;
 }
@@ -799,7 +891,7 @@ footer {
   background: var(--blue-faint);
 }
 .notice-table tbody tr.pinned:hover {
-  background: #e3ecff;
+  background: var(--pinned-hover);
 }
 .notice-table tbody tr.pinned td:first-child {
   color: var(--blue);
@@ -884,7 +976,7 @@ footer {
 }
 .page-btn.active {
   background: var(--text);
-  color: #fff;
+  color: var(--white);
 }
 
 @media (max-width: 720px) {
@@ -1213,7 +1305,7 @@ footer {
   right: 32px;
   z-index: 3000;
   background: var(--text);
-  color: #fff;
+  color: var(--white);
   padding: 14px 22px;
   border-radius: var(--radius-md);
   font-size: 14px;
