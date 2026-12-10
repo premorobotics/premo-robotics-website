@@ -1,5 +1,6 @@
 import { createSignal, Show } from 'solid-js';
 import emailjs from '@emailjs/browser';
+import { t } from '../../i18n';
 
 const emailService: string = import.meta.env.VITE_EMAIL_SERVICE;
 const templateService: string = import.meta.env.VITE_TEMPLATE_SERVICE;
@@ -46,15 +47,13 @@ export function Contact() {
     <section id="contact">
       <div class="contact-layout">
         <div class="contact-intro">
-          <span class="eyebrow">Contact</span>
+          <span class="eyebrow">{t('contact.eyebrow')}</span>
           <h2 class="section-title">
-            프로젝트를
+            {t('contact.title1')}
             <br />
-            시작하세요
+            {t('contact.title2')}
           </h2>
-          <p class="section-sub">
-            프리모 로보틱스의 전문가가 최적의 이송 솔루션을 제안해드립니다.
-          </p>
+          <p class="section-sub">{t('contact.sub')}</p>
 
           <div class="contact-info-list">
             <div class="contact-info-item">
@@ -72,7 +71,7 @@ export function Contact() {
                 </svg>
               </div>
               <div>
-                <div class="contact-info-label">이메일</div>
+                <div class="contact-info-label">{t('contact.emailLabel')}</div>
                 <a class="contact-info-val" href="mailto:premo@premorobo.com">
                   premo@premorobo.com
                 </a>
@@ -92,7 +91,7 @@ export function Contact() {
                 </svg>
               </div>
               <div>
-                <div class="contact-info-label">전화</div>
+                <div class="contact-info-label">{t('contact.phoneLabel')}</div>
                 <a class="contact-info-val" href="tel:031-8067-6652">
                   +82 031-8067-6652
                 </a>
@@ -113,12 +112,13 @@ export function Contact() {
                 </svg>
               </div>
               <div>
-                <div class="contact-info-label">주소</div>
+                <div class="contact-info-label">
+                  {t('contact.addressLabel')}
+                </div>
                 <div class="contact-info-val">
-                  경기도 의왕시 경수대로 257, 대영골든밸리 1006호, 16074
+                  {t('contact.address1')}
                   <br />
-                  경기도 수원시 권선구 산업로 198, 제 832호
-                  (델타원지식산업센터), 16648
+                  {t('contact.address2')}
                 </div>
               </div>
             </div>
@@ -152,41 +152,41 @@ export function Contact() {
         >
           <div class="form-row">
             <label class="form-field">
-              <span class="form-label">성함</span>
+              <span class="form-label">{t('contact.name')}</span>
               <input
                 class="form-input"
                 type="text"
-                placeholder="홍길동"
+                placeholder={t('contact.namePlaceholder')}
                 value={name()}
                 onInput={(e) => setName(e.target.value)}
               />
             </label>
             <label class="form-field">
-              <span class="form-label">회사명</span>
+              <span class="form-label">{t('contact.company')}</span>
               <input
                 class="form-input"
                 type="text"
-                placeholder="회사명을 입력해주세요"
+                placeholder={t('contact.companyPlaceholder')}
                 value={company()}
                 onInput={(e) => setCompany(e.target.value)}
               />
             </label>
           </div>
           <label class="form-field">
-            <span class="form-label">이메일</span>
+            <span class="form-label">{t('contact.email')}</span>
             <input
               class="form-input"
               type="email"
-              placeholder="name@company.com"
+              placeholder={t('contact.emailPlaceholder')}
               value={email()}
               onInput={(e) => setEmail(e.target.value)}
             />
           </label>
           <label class="form-field">
-            <span class="form-label">문의 내용</span>
+            <span class="form-label">{t('contact.message')}</span>
             <textarea
               class="form-textarea"
-              placeholder="도입 목적, 이송 거리·하중 등 공정 정보를 알려주시면 더 정확한 제안이 가능합니다."
+              placeholder={t('contact.messagePlaceholder')}
               value={description()}
               onInput={(e) => {
                 setDescription(e.target.value);
@@ -194,17 +194,13 @@ export function Contact() {
             ></textarea>
           </label>
           <Show when={showErrorMessage()}>
-            <p class="form-msg form-msg--error">
-              입력되지 않은 항목이 있습니다. 모든 필드를 확인해주세요.
-            </p>
+            <p class="form-msg form-msg--error">{t('contact.errorMissing')}</p>
           </Show>
           <Show when={completeMessage()}>
-            <p class="form-msg form-msg--success">
-              문의가 정상적으로 전송되었습니다.
-            </p>
+            <p class="form-msg form-msg--success">{t('contact.success')}</p>
           </Show>
           <button type="submit" class="form-submit" disabled={sending()}>
-            {sending() ? '전송 중…' : '문의 보내기'}
+            {sending() ? t('contact.sending') : t('contact.submit')}
           </button>
         </form>
       </div>

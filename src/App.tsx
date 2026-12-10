@@ -13,6 +13,7 @@ import { fetchNotices } from './Pages/hooks/useNotice';
 import { Pages } from './Pages/Pages';
 import { fetchDataRoom } from './Pages/hooks/useDataRoom';
 import { A, RouteSectionProps } from '@solidjs/router';
+import { t } from './i18n';
 
 export function App(props: RouteSectionProps) {
   let root: HTMLDivElement | undefined;
@@ -69,38 +70,38 @@ export function App(props: RouteSectionProps) {
           <div>
             <div class="footer-logo">PREMO ROBOTICS</div>
             <p class="footer-tagline">
-              제어 프로그램 없이 누구나 즉시 사용하는
+              {t('footer.tagline1')}
               <br />
-              국내 최초 지능형 이송 로봇 시스템
+              {t('footer.tagline2')}
             </p>
           </div>
           <div>
-            <div class="footer-heading">바로가기</div>
+            <div class="footer-heading">{t('footer.quickLinks')}</div>
             <ul class="footer-list">
               <li>
                 <A href="/technology" onClick={() => setPage('technology')}>
-                  핵심 기술
+                  {t('nav.technology')}
                 </A>
               </li>
               <li>
                 <A href="/product" onClick={() => setPage('product')}>
-                  제품
+                  {t('nav.products')}
                 </A>
               </li>
               <li>
                 <A href="/aboutUs" onClick={() => setPage('aboutUs')}>
-                  회사 소개
+                  {t('nav.company')}
                 </A>
               </li>
               <li>
                 <A href="/contact" onClick={() => setPage('contact')}>
-                  문의하기
+                  {t('nav.contact')}
                 </A>
               </li>
             </ul>
           </div>
           <div>
-            <div class="footer-heading">연락처</div>
+            <div class="footer-heading">{t('footer.contact')}</div>
             <ul class="footer-list">
               <li>
                 <a href="tel:031-8067-6652">031-8067-6652</a>
@@ -108,14 +109,15 @@ export function App(props: RouteSectionProps) {
               <li>
                 <a href="mailto:premo@premorobo.com">premo@premorobo.com</a>
               </li>
-              <li>경기도 의왕시 경수대로 257, 대영골든밸리 1006호</li>
+              <li>{t('footer.address')}</li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
           <div class="footer-copy">
-            © {new Date().getFullYear()} 주식회사 프리모 로보틱스. All rights
-            reserved.
+            {t('footer.copyright', {
+              year: String(new Date().getFullYear()),
+            })}
           </div>
         </div>
       </footer>

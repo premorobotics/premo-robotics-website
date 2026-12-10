@@ -4,6 +4,10 @@ import { apps, AppItem } from '../data/content';
 import { IMGS, ImgKey } from '../../assets/images';
 import { useReveal } from '../hooks/useReveal';
 import styles from './Applications.module.css';
+import { t } from '../../i18n';
+import type { Dictionary } from '../../locales/ko';
+
+type AppId = keyof Dictionary['applications']['items'];
 
 interface AppCardProps {
   item: AppItem;
@@ -12,19 +16,20 @@ interface AppCardProps {
 const AppCard: Component<AppCardProps> = (props) => {
   let cardRef!: HTMLDivElement;
   useReveal(() => cardRef);
+  const text = () => t('applications.items')[props.item.imgKey as AppId];
 
   return (
     <div ref={cardRef} class={`${styles.appCard} reveal`}>
       <div class={styles.appImg}>
         <img
           src={IMGS[props.item.imgKey as ImgKey]}
-          alt={props.item.title}
+          alt={text().title}
           loading="lazy"
         />
       </div>
       <div class={styles.appCardBody}>
-        <h4>{props.item.title}</h4>
-        <p>{props.item.desc}</p>
+        <h4>{text().title}</h4>
+        <p>{text().desc}</p>
       </div>
     </div>
   );
@@ -37,12 +42,9 @@ const Applications: Component = () => {
   return (
     <section id="applications">
       <div ref={headerRef} class={`${styles.appHeader} reveal`}>
-        <span class="eyebrow">Applications</span>
-        <h2 class="section-title">응용 분야</h2>
-        <p class="section-sub">
-          반도체, 식품, 연구기관 등 다양한 분야에서 Premo Robotics의 정밀 이송
-          시스템이 활용됩니다.
-        </p>
+        <span class="eyebrow">{t('applications.eyebrow')}</span>
+        <h2 class="section-title">{t('applications.title')}</h2>
+        <p class="section-sub">{t('applications.sub')}</p>
       </div>
 
       <div class={styles.appGrid}>

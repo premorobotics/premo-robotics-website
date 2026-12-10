@@ -1,44 +1,68 @@
+import { For } from 'solid-js';
+import { t } from '../../i18n';
+import type { Dictionary } from '../../locales/ko';
 import './CompanyNews.css';
 
+type NewsId = keyof Dictionary['news']['items'];
+
+const FEATURED: { id: NewsId; url: string; img: string } = {
+  id: 'zdnet',
+  url: 'https://zdnet.co.kr/view/?no=20250310155239',
+  img: '/images/article-image.png',
+};
+
+const ARTICLES: { id: NewsId; url: string }[] = [
+  { id: 'newspim', url: 'https://www.fnnews.com/news/202503100914403186' },
+  { id: 'kidd', url: 'https://kidd.co.kr/news/238818' },
+  { id: 'fnnews', url: 'https://www.fnnews.com/news/202410170937493114' },
+];
+
+const ArrowIcon = () => (
+  <svg
+    viewBox="0 0 12 12"
+    fill="none"
+    stroke="#0057ff"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line x1="2" y1="6" x2="10" y2="6" />
+    <polyline points="7,3 10,6 7,9" />
+  </svg>
+);
+
 export function CompanyNews() {
+  const item = (id: NewsId) => t('news.items')[id];
+
   return (
     <section class="news-section">
-      <span class="eyebrow">Newsroom</span>
-      <h2 class="section-title">언론 보도</h2>
-      <p class="section-sub">
-        프리모 로보틱스의 최신 소식과 기술을 국내 주요 매체에서 확인하세요.
-      </p>
+      <span class="eyebrow">{t('news.eyebrow')}</span>
+      <h2 class="section-title">{t('news.title')}</h2>
+      <p class="section-sub">{t('news.sub')}</p>
 
       <div class="news-layout">
         <a
           class="news-featured"
-          href="https://zdnet.co.kr/view/?no=20250310155239"
+          href={FEATURED.url}
           target="_blank"
           rel="noopener"
         >
           <div class="featured-visual">
             <img
-              src={'/images/article-image.png'}
-              alt="AW2025 프리모 로보틱스 부스"
+              src={FEATURED.img}
+              alt={t('news.featuredAlt')}
               loading="lazy"
             />
           </div>
           <div class="featured-body">
             <div class="featured-meta">
-              <span class="news-outlet">ZDNET</span>
-              <span class="news-date">2024. 3. 10</span>
+              <span class="news-outlet">{item(FEATURED.id).outlet}</span>
+              <span class="news-date">{item(FEATURED.id).date}</span>
             </div>
-            <div class="featured-title">
-              프리모 로보틱스, AW2025 고속정밀 이송 시스템 선봬
-            </div>
-            <div class="featured-desc">
-              프리모 로보틱스가 출품한 이번 전시품목은 무빙 마그넷 이송방식의
-              물류및 이송 솔루션인 PMMS와 PMXT다. PMMS는 장거리 이송이 끊임없이
-              가능하고 다수의 캐리어를 묶어서 제어하는 그룹 이송을 지원한다. PLC
-              하나로 장비나 PMMS를 제어한다.
-            </div>
+            <div class="featured-title">{item(FEATURED.id).title}</div>
+            <div class="featured-desc">{item(FEATURED.id).desc}</div>
             <span class="read-link">
-              기사 보기
+              {t('news.readMore')}
               <svg
                 viewBox="0 0 14 14"
                 fill="none"
@@ -55,107 +79,28 @@ export function CompanyNews() {
         </a>
 
         <div class="news-grid">
-          <a
-            class="news-card"
-            href="https://www.fnnews.com/news/202503100914403186"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="news-card-meta">
-              <span class="news-outlet">뉴스핌</span>
-              <span class="news-date">2025. 3. 10</span>
-            </div>
-            <div class="news-card-title">
-              프리모로보틱스, 고속정밀 이송 시스템 ‘최초 공개’
-            </div>
-            <div class="news-card-desc">
-              프리모 로보틱스는 코엑스에서 열리는 ‘2025
-              스마트공장·자동화산업전(AW 2025)'에 참여한다
-            </div>
-            <div class="news-card-footer">
-              <div class="arrow-icon">
-                <svg
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="#0057ff"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="2" y1="6" x2="10" y2="6" />
-                  <polyline points="7,3 10,6 7,9" />
-                </svg>
-              </div>
-            </div>
-          </a>
-
-          <a
-            class="news-card"
-            href="https://kidd.co.kr/news/238818"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="news-card-meta">
-              <span class="news-outlet">산업일보</span>
-              <span class="news-date">2024. 10. 25</span>
-            </div>
-            <div class="news-card-title">
-              분산 제어 기술 국산화… "수백 개 이송로봇 동시 제어"
-            </div>
-            <div class="news-card-desc">
-              병렬 컴퓨팅 기반 지능형 이송 시스템 전시. 구간별 분산 제어로 속도
-              저하 없이 전체 제조 라인 제어 가능, 이차전지 분야 중심 활용.
-            </div>
-            <div class="news-card-footer">
-              <div class="arrow-icon">
-                <svg
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="#0057ff"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="2" y1="6" x2="10" y2="6" />
-                  <polyline points="7,3 10,6 7,9" />
-                </svg>
-              </div>
-            </div>
-          </a>
-
-          <a
-            class="news-card"
-            href="https://www.fnnews.com/news/202410170937493114"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="news-card-meta">
-              <span class="news-outlet">파이낸셜 뉴스</span>
-              <span class="news-date">2024. 10. 17</span>
-            </div>
-            <div class="news-card-title">
-              프리모 로보틱스, '2024 로보월드' 참가
-            </div>
-            <div class="news-card-desc">
-              PC프로그램 없이 작동하는 PLC 기반 자체 분산제어 기술과 스마트
-              드라이버 LMD 1500을 선보였습니다
-            </div>
-            <div class="news-card-footer">
-              <div class="arrow-icon">
-                <svg
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="#0057ff"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="2" y1="6" x2="10" y2="6" />
-                  <polyline points="7,3 10,6 7,9" />
-                </svg>
-              </div>
-            </div>
-          </a>
+          <For each={ARTICLES}>
+            {(article) => (
+              <a
+                class="news-card"
+                href={article.url}
+                target="_blank"
+                rel="noopener"
+              >
+                <div class="news-card-meta">
+                  <span class="news-outlet">{item(article.id).outlet}</span>
+                  <span class="news-date">{item(article.id).date}</span>
+                </div>
+                <div class="news-card-title">{item(article.id).title}</div>
+                <div class="news-card-desc">{item(article.id).desc}</div>
+                <div class="news-card-footer">
+                  <div class="arrow-icon">
+                    <ArrowIcon />
+                  </div>
+                </div>
+              </a>
+            )}
+          </For>
         </div>
       </div>
     </section>

@@ -1,6 +1,10 @@
 import { Component, createSignal, For, Show } from 'solid-js';
 import type { Product } from '../types';
 import './ProductDetail.css';
+import { t } from '../../../../i18n';
+import type { Dictionary } from '../../../../locales/ko';
+
+type ProductId = keyof Dictionary['productDetail']['items'];
 
 interface Props {
   product: Product;
@@ -9,6 +13,8 @@ interface Props {
 const ProductDetail: Component<Props> = (props) => {
   const p = props.product;
   const [drawingOpen, setDrawingOpen] = createSignal(false);
+  const text = () => t('productDetail.items')[p.id as ProductId];
+  const drawingAlt = () => t('productDetail.drawingAlt', { name: p.name });
 
   return (
     <section id={p.id} class={`pd pd--${p.variant}`}>
@@ -28,9 +34,9 @@ const ProductDetail: Component<Props> = (props) => {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => e.key === 'Enter' && setDrawingOpen(true)}
-              aria-label={`${p.name} 도면 크게 보기`}
+              aria-label={t('productDetail.viewDrawing', { name: p.name })}
             >
-              <img src={p.drawingImg} alt={`${p.name} 도면`} />
+              <img src={p.drawingImg} alt={drawingAlt()} />
               <div class="pd-drawing-overlay">
                 <div class="pd-drawing-icon">
                   <svg
@@ -44,7 +50,7 @@ const ProductDetail: Component<Props> = (props) => {
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
                 </div>
-                <span>이미지 크게 보기</span>
+                <span>{t('productDetail.viewLarger')}</span>
               </div>
             </div>
 
@@ -72,13 +78,13 @@ const ProductDetail: Component<Props> = (props) => {
         <div class="pd-body">
           <h2 class="pd-name">{p.name}</h2>
           <div class="pd-subtitle">{p.subtitle}</div>
-          <p class="pd-tagline">{p.tagline}</p>
+          <p class="pd-tagline">{text().tagline}</p>
           <div class="pd-divider" />
-          <p class="pd-desc">{p.desc}</p>
+          <p class="pd-desc">{text().desc}</p>
 
           {/* 스펙 테이블 */}
           <div class="pd-spec-table">
-            <For each={p.specs}>
+            <For each={text().specs}>
               {(spec) => (
                 <div class="pd-spec-row">
                   <div class="pd-spec-label">{spec.label}</div>
@@ -90,7 +96,7 @@ const ProductDetail: Component<Props> = (props) => {
 
           {/* 태그 */}
           <div class="pd-tags">
-            <For each={p.tags}>
+            <For each={text().tags}>
               {(tag) => <span class="pd-tag">{tag}</span>}
             </For>
           </div>
@@ -104,13 +110,13 @@ const ProductDetail: Component<Props> = (props) => {
           onClick={() => setDrawingOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="도면 전체화면"
+          aria-label={t('productDetail.lightbox')}
         >
           <div class="pd-lightbox-inner" onClick={(e) => e.stopPropagation()}>
             <button
               class="pd-lightbox-close"
               onClick={() => setDrawingOpen(false)}
-              aria-label="닫기"
+              aria-label={t('productDetail.close')}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -124,7 +130,7 @@ const ProductDetail: Component<Props> = (props) => {
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             </button>
-            <img src={p.drawingImg} alt={`${p.name} 도면`} />
+            <img src={p.drawingImg} alt={drawingAlt()} />
             <a
               href={p.drawingFile}
               download="true"
@@ -143,7 +149,7 @@ const ProductDetail: Component<Props> = (props) => {
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              이미지 다운로드
+              {t('productDetail.download')}
             </a>
           </div>
         </div>

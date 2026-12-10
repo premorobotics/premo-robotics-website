@@ -2,6 +2,7 @@ import { createSignal, For, onMount, Show } from 'solid-js';
 import { Dialog, useDialog } from '@ark-ui/solid';
 import { ViewModal } from '../../Components/ViewModal';
 import { Portal } from 'solid-js/web';
+import { t } from '../../i18n';
 import { announcement, setAnnouncement } from '../../GlobalState';
 import { fetchNotices } from '../hooks/useNotice';
 
@@ -30,9 +31,9 @@ export function NoticeBoard() {
     <section id="notice">
       <div class="notice-header-row">
         <div class="notice-header-left">
-          <span class="eyebrow">Notice</span>
-          <h2 class="section-title">공지사항</h2>
-          <p class="section-sub">주식회사 프리모 로보틱스의 공지사항입니다.</p>
+          <span class="eyebrow">{t('notice.eyebrow')}</span>
+          <h2 class="section-title">{t('notice.title')}</h2>
+          <p class="section-sub">{t('notice.sub')}</p>
         </div>
 
         <button
@@ -46,7 +47,7 @@ export function NoticeBoard() {
             <rect x="3" y="11" width="18" height="11" rx="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          관리자 공지 등록
+          {t('notice.admin')}
         </button>
       </div>
 
@@ -54,10 +55,10 @@ export function NoticeBoard() {
         <table class="notice-table">
           <thead>
             <tr>
-              <th>번호</th>
-              <th>분류</th>
-              <th>제목</th>
-              <th>작성일</th>
+              <th>{t('board.no')}</th>
+              <th>{t('board.category')}</th>
+              <th>{t('board.title')}</th>
+              <th>{t('board.date')}</th>
             </tr>
           </thead>
           <tbody id="notice-tbody">
@@ -66,7 +67,7 @@ export function NoticeBoard() {
               fallback={
                 <tr>
                   <td colSpan={4}>
-                    <div class="notice-empty">등록된 공지사항이 없습니다.</div>
+                    <div class="notice-empty">{t('notice.empty')}</div>
                   </td>
                 </tr>
               }

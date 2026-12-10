@@ -4,6 +4,7 @@ import logo from '../assets/logo.png';
 import { A } from '@solidjs/router';
 import { IconMoon, IconSun } from '@tabler/icons-solidjs';
 import { theme, toggleTheme } from '../theme';
+import { locale, t, toggleLocale } from '../i18n';
 
 export function NavBar(props: {
   page: Pages;
@@ -11,13 +12,13 @@ export function NavBar(props: {
 }) {
   const [menuOpen, setMenuOpen] = createSignal(false);
 
-  const pageMeta: { page: Pages; label: string }[] = [
-    { page: 'technology', label: '핵심 기술' },
-    { page: 'product', label: '제품' },
-    { page: 'aboutUs', label: '회사 소개' },
-    { page: 'noticeBoard', label: '공지사항' },
-    { page: 'dataRoom', label: '자료실' },
-  ];
+  const pageMeta = [
+    { page: 'technology', label: 'nav.technology' },
+    { page: 'product', label: 'nav.products' },
+    { page: 'aboutUs', label: 'nav.company' },
+    { page: 'noticeBoard', label: 'nav.notice' },
+    { page: 'dataRoom', label: 'nav.resources' },
+  ] as const satisfies readonly { page: Pages; label: string }[];
 
   const currentPage = () => props.page;
 
@@ -53,7 +54,7 @@ export function NavBar(props: {
                 class={currentPage() === meta.page ? 'active' : ''}
                 style={{ cursor: 'pointer' }}
               >
-                {meta.label}
+                {t(meta.label)}
               </A>
             </li>
           )}
@@ -61,15 +62,25 @@ export function NavBar(props: {
       </ul>
 
       <div class="nav-actions">
+        {/* 한국어 / 영어 전환 */}
+        <button
+          type="button"
+          class="lang-toggle"
+          onClick={toggleLocale}
+          aria-label={t('nav.switchLang')}
+          title={t('nav.switchLangTitle')}
+        >
+          <span classList={{ active: locale() === 'ko' }}>KO</span>
+          <span classList={{ active: locale() === 'en' }}>EN</span>
+        </button>
+
         {/* 야간 / 라이트 모드 전환 */}
         <button
           type="button"
           class="theme-toggle"
           onClick={toggleTheme}
-          aria-label={
-            theme() === 'dark' ? '라이트 모드로 전환' : '야간 모드로 전환'
-          }
-          title={theme() === 'dark' ? '라이트 모드' : '야간 모드'}
+          aria-label={theme() === 'dark' ? t('nav.toLight') : t('nav.toDark')}
+          title={theme() === 'dark' ? t('nav.light') : t('nav.dark')}
         >
           <Show when={theme() === 'dark'} fallback={<IconMoon size={18} />}>
             <IconSun size={18} />
@@ -83,14 +94,14 @@ export function NavBar(props: {
           }}
           class="nav-cta"
         >
-          문의하기
+          {t('nav.contact')}
         </A>
 
         {/* 햄버거 버튼 (모바일) */}
         <button
           class={`hamburger-btn${menuOpen() ? ' open' : ''}`}
           onClick={() => setMenuOpen((v) => !v)}
-          aria-label="메뉴 열기"
+          aria-label={t('nav.openMenu')}
           aria-expanded={menuOpen()}
         >
           <span />
@@ -114,7 +125,7 @@ export function NavBar(props: {
                   href={`/${meta.page}`}
                   class={currentPage() === meta.page ? 'active' : ''}
                 >
-                  {meta.label}
+                  {t(meta.label)}
                 </A>
               </li>
             )}
@@ -127,7 +138,7 @@ export function NavBar(props: {
           }}
           class="mobile-cta"
         >
-          문의하기
+          {t('nav.contact')}
         </A>
       </div>
     </nav>

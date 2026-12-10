@@ -1,3 +1,8 @@
+/**
+ * 화면에 표시되는 문구(설명·태그·스펙 등)는 src/locales/ko.ts · en.ts 에서 관리합니다.
+ * 이 파일은 id·이미지 등 구조 데이터의 기준이며, 아래 텍스트 필드는
+ * 라우트에 연결되지 않은 레거시 컴포넌트에서만 사용됩니다.
+ */
 // src/data/content.ts
 
 export interface Product {

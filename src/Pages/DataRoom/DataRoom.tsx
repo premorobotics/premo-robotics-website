@@ -2,6 +2,7 @@ import { createSignal, For, onMount, Show } from 'solid-js';
 import { Dialog, useDialog } from '@ark-ui/solid';
 import { ViewModal } from '../../Components/ViewModal';
 import { Portal } from 'solid-js/web';
+import { t } from '../../i18n';
 import { dataRoomContent, setDataRoomContent } from '../../GlobalState';
 import { fetchDataRoom } from '../hooks/useDataRoom';
 import { Announcement } from '../NoticeBoard/NoticeBoard';
@@ -20,9 +21,9 @@ export function DataRoom() {
     <section id="notice">
       <div class="notice-header-row">
         <div class="notice-header-left">
-          <span class="eyebrow">Resources</span>
-          <h2 class="section-title">자료실</h2>
-          <p class="section-sub">주식회사 프리모 로보틱스의 자료실입니다.</p>
+          <span class="eyebrow">{t('dataRoom.eyebrow')}</span>
+          <h2 class="section-title">{t('dataRoom.title')}</h2>
+          <p class="section-sub">{t('dataRoom.sub')}</p>
         </div>
         <button
           class="admin-btn"
@@ -35,7 +36,7 @@ export function DataRoom() {
             <rect x="3" y="11" width="18" height="11" rx="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          관리자 자료 등록
+          {t('dataRoom.admin')}
         </button>
       </div>
 
@@ -43,10 +44,10 @@ export function DataRoom() {
         <table class="notice-table">
           <thead>
             <tr>
-              <th>번호</th>
-              <th>분류</th>
-              <th>제목</th>
-              <th>작성일</th>
+              <th>{t('board.no')}</th>
+              <th>{t('board.category')}</th>
+              <th>{t('board.title')}</th>
+              <th>{t('board.date')}</th>
             </tr>
           </thead>
           <tbody id="notice-tbody">
@@ -55,7 +56,7 @@ export function DataRoom() {
               fallback={
                 <tr>
                   <td colSpan={4}>
-                    <div class="notice-empty">등록된 자료가 없습니다.</div>
+                    <div class="notice-empty">{t('dataRoom.empty')}</div>
                   </td>
                 </tr>
               }

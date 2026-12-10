@@ -1,36 +1,31 @@
 import { createSignal } from 'solid-js';
+import { t } from '../../i18n';
+import type { Dictionary } from '../../locales/ko';
 import './Location.css';
+
+type OfficeId = keyof Dictionary['location']['offices'];
 
 export function Location() {
   const [activeOffice, setActiveOffice] = createSignal(0);
 
-  const offices = [
+  const offices: {
+    id: OfficeId;
+    postal: string;
+    mapImage: string;
+    naverUrl: string;
+  }[] = [
     {
       id: 'uiwang',
-      label: '의왕 본사',
-      name: '대영골든밸리',
-      address: '경기도 의왕시 경수대로 257',
-      detail: '대영골든밸리 1006호',
       postal: '16074',
       mapImage: '/images/map-uiwang.png',
-      mapAlt: '의왕 사무소 지도 - 경기도 의왕시 경수대로 257',
-      kakaoUrl:
-        'https://map.kakao.com/link/map/프리모 로보틱스 의왕,37.3447,126.9687',
       naverUrl:
         'https://map.naver.com/v5/search/' +
         encodeURIComponent('경기도 의왕시 경수대로 257 대영골든밸리'),
     },
     {
       id: 'suwon',
-      label: '수원 사무소',
-      name: '델타원지식산업센터',
-      address: '경기도 수원시 권선구 산업로 198',
-      detail: '델타원지식산업센터 832호',
       postal: '16648',
       mapImage: '/images/map-suwon.png',
-      mapAlt: '수원 사무소 지도 - 경기도 수원시 권선구 산업로 198',
-      kakaoUrl:
-        'https://map.kakao.com/link/map/프리모 로보틱스 수원,37.2480,127.0000',
       naverUrl:
         'https://map.naver.com/v5/search/' +
         encodeURIComponent(
@@ -43,14 +38,15 @@ export function Location() {
   const EMAIL = 'premo@premorobo.com';
 
   const office = () => offices[activeOffice()];
+  const text = (id: OfficeId) => t('location.offices')[id];
 
   return (
     <section id="location" class="location-section">
       <div class="location-inner">
         {/* ── 텍스트 패널 ── */}
         <div class="location-info">
-          <span class="eyebrow">Location</span>
-          <h2 class="section-title">찾아오시는 길</h2>
+          <span class="eyebrow">{t('location.eyebrow')}</span>
+          <h2 class="section-title">{t('location.title')}</h2>
 
           {/* 사무소 탭 */}
           <div class="office-tabs">
@@ -61,7 +57,7 @@ export function Location() {
                 type="button"
               >
                 <span class="office-tab-dot" />
-                {o.label}
+                {text(o.id).label}
               </button>
             ))}
           </div>
@@ -83,10 +79,12 @@ export function Location() {
                 </svg>
               </div>
               <div class="info-text">
-                <div class="info-label">주소</div>
-                <div class="info-value">{office().address}</div>
-                <div class="info-sub">{office().detail}</div>
-                <div class="info-sub">우편번호 {office().postal}</div>
+                <div class="info-label">{t('location.address')}</div>
+                <div class="info-value">{text(office().id).address}</div>
+                <div class="info-sub">{text(office().id).detail}</div>
+                <div class="info-sub">
+                  {t('location.postal', { code: office().postal })}
+                </div>
               </div>
             </div>
 
@@ -104,7 +102,7 @@ export function Location() {
                 </svg>
               </div>
               <div class="info-text">
-                <div class="info-label">전화</div>
+                <div class="info-label">{t('location.phone')}</div>
                 <a href={`tel:${TEL}`} class="info-value info-link">
                   {TEL}
                 </a>
@@ -126,7 +124,7 @@ export function Location() {
                 </svg>
               </div>
               <div class="info-text">
-                <div class="info-label">이메일</div>
+                <div class="info-label">{t('location.email')}</div>
                 <a href={`mailto:${EMAIL}`} class="info-value info-link">
                   {EMAIL}
                 </a>
@@ -154,7 +152,7 @@ export function Location() {
                 <polyline points="15 3 21 3 21 9" />
                 <line x1="10" y1="14" x2="21" y2="3" />
               </svg>
-              네이버맵으로 보기
+              {t('location.naverMap')}
             </a>
           </div>
         </div>
@@ -164,7 +162,7 @@ export function Location() {
           <div class="map-image-wrap">
             <img
               src={office().mapImage}
-              alt={office().mapAlt}
+              alt={text(office().id).mapAlt}
               class="map-screenshot"
             />
             {/* 이미지 없을 때 폴백 플레이스홀더 */}
@@ -197,7 +195,7 @@ export function Location() {
           </div>
           <div class="map-pin-label">
             <span class="map-pin-dot" />
-            프리모 로보틱스 · {office().name}
+            Premo Robotics · {text(office().id).name}
           </div>
         </div>
       </div>
