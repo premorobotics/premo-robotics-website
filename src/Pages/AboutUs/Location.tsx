@@ -29,7 +29,7 @@ export function Location() {
       naverUrl:
         'https://map.naver.com/v5/search/' +
         encodeURIComponent(
-          '경기도 수원시 권선구 산업로 198 델타원지식산업센터'
+          '경기도 수원시 권선구 산업로 155번길 205'
         ),
     },
   ];
