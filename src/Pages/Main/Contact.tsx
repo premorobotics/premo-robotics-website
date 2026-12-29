@@ -73,7 +73,7 @@ export function Contact() {
               <div>
                 <div class="contact-info-label">{t('contact.emailLabel')}</div>
                 <a class="contact-info-val" href="mailto:premo@premorobo.com">
-                  premo@premorobo.com
+                  sales@premorobo.com
                 </a>
               </div>
             </div>
